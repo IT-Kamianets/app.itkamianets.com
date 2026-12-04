@@ -19,6 +19,7 @@ const staticRoutes = [
 	'/docs/mobile-and-desktop',
 	'/docs/installation',
 	'/docs/architecture',
+	'/docs/mobile-first',
 	'/docs/security',
 	'/docs/examples',
 	'/development',

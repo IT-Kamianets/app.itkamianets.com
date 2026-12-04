@@ -189,7 +189,7 @@ The Vue starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, Vue Rout
 
 ### Angular mobile and desktop app
 
-A planned starter for Angular apps that ship to phones and computers: the Angular app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.
+A planned starter for Angular apps that ship to phones and computers: the Angular app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.
 
 | | |
 |---|---|
@@ -206,7 +206,7 @@ A planned starter for Angular apps that ship to phones and computers: the Angula
 
 ### React mobile and desktop app
 
-A planned starter for React apps that ship to phones and computers: the React app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.
+A planned starter for React apps that ship to phones and computers: the React app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.
 
 | | |
 |---|---|
@@ -223,7 +223,7 @@ A planned starter for React apps that ship to phones and computers: the React ap
 
 ### Vue mobile and desktop app
 
-A planned starter for Vue apps that ship to phones and computers: the Vue app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.
+A planned starter for Vue apps that ship to phones and computers: the Vue app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.
 
 | | |
 |---|---|

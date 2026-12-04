@@ -14,7 +14,7 @@ type DocsPage =
 	| 'overview'
 	| 'start'
 	| 'installation'
-	| 'architecture'
+	| 'architecture' | 'mobile'
 	| 'native'
 	| 'security'
 	| 'examples';
@@ -56,6 +56,7 @@ export class DocsComponent {
 		{ label: 'Build an app', path: '/docs/build-an-app' },
 		{ label: 'Installation', path: '/docs/installation' },
 		{ label: 'Architecture', path: '/docs/architecture' },
+		{ label: 'Mobile-first design', path: '/docs/mobile-first' },
 		{ label: 'Mobile and desktop', path: '/docs/mobile-and-desktop' },
 		{ label: 'Security', path: '/docs/security' },
 		{ label: 'Examples', path: '/docs/examples' },

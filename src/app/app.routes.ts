@@ -69,6 +69,7 @@ export const routes: Routes = [
 		{ path: 'docs/build-an-app', page: 'start' },
 		{ path: 'docs/installation', page: 'installation' },
 		{ path: 'docs/architecture', page: 'architecture' },
+		{ path: 'docs/mobile-first', page: 'mobile' },
 		{ path: 'docs/mobile-and-desktop', page: 'native' },
 		{ path: 'docs/security', page: 'security' },
 		{ path: 'docs/examples', page: 'examples' },

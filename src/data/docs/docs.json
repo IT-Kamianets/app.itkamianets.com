@@ -11,6 +11,10 @@
 						"text": "This is the **IT Kamianets App Framework**, also called **App ITKP**: the front-end family of the ITKP frameworks. It covers single-page apps, websites, and mobile and desktop apps, written in **Angular, React or Vue** and shipped from one web build to the web, Android and iOS (Capacitor) and Windows, macOS and Linux (Electron). Its back end is [API ITKP](https://api.itkamianets.com). Any team or GitHub organization can use it."
 					},
 					{
+						"type": "p",
+						"text": "App ITKP is a set of architecture rules, not one framework: Angular, React and Vue are options, and the rules stay the same. They stay close to the Angular templates in production (ngx-default, ngx-bos, ngx-horeca); where those disagree, the common best practice wins. ngx-prime and the React and Vue starters move to these rules next."
+					},
+					{
 						"type": "links",
 						"items": [
 							{
@@ -29,9 +33,14 @@
 								"text": "one project structure for Angular, React and Vue."
 							},
 							{
+								"label": "Mobile-first design",
+								"path": "/docs/mobile-first",
+								"text": "phone layouts first, and screens that do not scroll while in use."
+							},
+							{
 								"label": "Mobile and desktop",
 								"path": "/docs/mobile-and-desktop",
-								"text": "Capacitor for Android and iOS, Electron for desktop."
+								"text": "Capacitor for Android and iOS, Capawesome's Electron platform for desktop."
 							},
 							{
 								"label": "Security",
@@ -64,6 +73,10 @@
 					{
 						"type": "p",
 						"text": "A project is one or the other: a site does no browser-only work while it prerenders, and an app has no SSR server."
+					},
+					{
+						"type": "p",
+						"text": "Both kinds are single-page applications. SEO is required for every public page: it is prerendered with its final title, description, canonical URL, social tags, structured data and content, so a crawler that runs no JavaScript sees the whole page."
 					}
 				]
 			},
@@ -268,10 +281,92 @@
 				]
 			},
 			{
+				"title": "Talking to the API",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"The back end follows the [API ITKP REST rules](https://api.itkamianets.com/docs/rest-api), so the front end does not care whether it runs on waw or NestJS.",
+							"One `<feature>.api.ts` per feature wraps its resource routes under `/api/v1` and maps errors: it reads the problem `code` and shows a translated message, with field errors next to their fields.",
+							"Lists load page by page with the cursor the API returns; nothing loads a whole collection.",
+							"On the web the API's tokens live in `HttpOnly` cookies the app never reads; in Capacitor and Electron they live in secure storage. A `401` triggers one refresh, then sign-in."
+						]
+					}
+				]
+			},
+			{
 				"title": "Dependency graph",
 				"blocks": [
 					{
 						"type": "graph"
+					}
+				]
+			}
+		]
+	},
+	"mobile": {
+		"title": "Mobile-first design",
+		"lead": "Every screen is designed for a phone first, then widened.",
+		"sections": [
+			{
+				"title": "Phone first",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "App ITKP projects start at 375 px wide and add breakpoints upward (`sm:`, `md:`, `lg:` in Tailwind). The phone layout is the real layout, not a squeezed desktop, because most visitors and every Capacitor build see it first."
+					}
+				]
+			},
+			{
+				"title": "As little scrolling as possible",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**A screen in active use fits the viewport**: a dashboard, a form, a list with its actions, a chat or an editor does not scroll as a page.",
+							"**Only long content scrolls**, inside its own region: a long list, a message history, a document.",
+							"Heights use `100dvh`, not `100vh`, so mobile browser bars never cut the screen.",
+							"Sites are read top to bottom, so their pages scroll normally."
+						]
+					}
+				]
+			},
+			{
+				"title": "Within thumb reach",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Phones get a bottom navigation bar or a sticky bottom action; wide screens get a sidebar or a top bar.",
+							"The main action of a screen is visible without scrolling.",
+							"Touch targets are at least 44 px, nothing works only on hover, and swipe is only a shortcut for a visible control.",
+							"Content and bars respect `env(safe-area-inset-*)`, so notches and home indicators never hide them."
+						]
+					}
+				]
+			},
+			{
+				"title": "Forms, tables and dialogs",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Forms on phones: one column, labels above fields, the right `type`, `inputmode` and `autocomplete` on every field, errors next to the field, and submit reachable with the keyboard open.",
+							"Tables become cards or stacked rows on phones; dialogs become full screen or bottom sheets.",
+							"Every screen that loads data has a loading, an empty and an error state, and says when it is offline."
+						]
+					}
+				]
+			},
+			{
+				"title": "Checks",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Every change is checked at 375 px and at desktop width; a horizontal scroll bar on a phone is a bug.",
+							"On a mid-range phone: Largest Contentful Paint under 2.5 s, Interaction to Next Paint under 200 ms, Cumulative Layout Shift under 0.1."
+						]
 					}
 				]
 			}
@@ -286,11 +381,11 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "An App ITKP app is a web app first. Capacitor wraps the same build in Android and iOS projects, and Electron opens it in a desktop window. The app code does not fork per platform; a platform difference lives in one feature behind an interface."
+						"text": "An App ITKP app is a web app first. Capacitor wraps the same build in Android and iOS projects, and the Capacitor Electron platform from Capawesome wraps it for Windows, macOS and Linux. The app code does not fork per platform; a platform difference lives in one feature behind an interface."
 					},
 					{
 						"type": "code",
-						"code": "npm run build        # the web build in dist/\nnpx cap add android  # once: the Android project\nnpx cap add ios      # once, on macOS: the iOS project\nnpx cap sync         # copy the web build into both\nnpm run electron     # the desktop window"
+						"code": "npm run build                                      # the web build in dist/\nnpx cap add android                                # once: the Android project\nnpx cap add ios                                    # once, on macOS: the iOS project\nnpm install @capawesome/capacitor-electron\nnpx cap add @capawesome/capacitor-electron         # once: the desktop project\nnpx cap sync                                       # copy the web build into all of them\nnpx cap run @capawesome/capacitor-electron         # the desktop window"
 					}
 				]
 			},
@@ -301,9 +396,12 @@
 						"type": "ul",
 						"items": [
 							"Only apps ship to phones and desktop; sites stay on the web.",
-							"Capacitor and Electron are added when a repository needs them, not by default.",
-							"Electron serves the app from an `app://` protocol, not `file://`, with context isolation on, Node integration off and the sandbox on.",
-							"Tokens are stored in the platform's secure storage, not in plain files."
+							"Capacitor and the desktop platform are added when a repository needs them, but every app is written so it can ship without a rewrite.",
+							"On desktop, Capawesome's platform keeps the sandbox, context isolation, a strict Content Security Policy and validated IPC on; they cannot be turned off.",
+							"Native features go through Capacitor plugins behind the feature's own service, with a web fallback; pages never call a plugin directly.",
+							"Ready for native from day one: routes that work as deep links, the Android back button closes dialogs first, safe areas respected, nothing that relies on hover.",
+							"Tokens are stored in the platform's secure storage, not in plain files.",
+							"The generated `android/`, `ios/` and `electron/` folders are committed; each app has its own app id (`com.<org>.<app>`)."
 						]
 					}
 				]
@@ -313,7 +411,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The mobile and desktop constructors for Angular, React and Vue are planned. The Agent App ran on Android and Electron in its first version and returns to them with the Angular constructor."
+						"text": "The mobile and desktop constructors for Angular, React and Vue are planned and come after the Angular templates are aligned with the rules. The Agent App ran on Android and Electron in its first version and returns to them with the Angular constructor."
 					}
 				]
 			}

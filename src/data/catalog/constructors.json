@@ -371,7 +371,7 @@
 		"tagline": "One Angular build for the web, Android, iOS and desktop",
 		"status": "planned",
 		"repo": "ngx-capacitor",
-		"description": "A planned starter for Angular apps that ship to phones and computers: the Angular app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.",
+		"description": "A planned starter for Angular apps that ship to phones and computers: the Angular app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.",
 		"agentTypes": [
 			"A mobile app in the stores",
 			"A desktop app for a team",
@@ -393,7 +393,7 @@
 		],
 		"features": [
 			"Capacitor projects for Android and iOS, synced from the web build",
-			"An Electron shell with app://, context isolation, no Node integration and the sandbox",
+			"The Capacitor Electron platform from Capawesome for desktop, with its security defaults always on",
 			"Secure token storage per platform",
 			"CI that builds the web app and checks the native projects"
 		],
@@ -404,7 +404,7 @@
 			},
 			{
 				"path": "electron/",
-				"text": "the desktop shell"
+				"text": "the desktop project: main.ts and capacitor.electron.config.ts"
 			},
 			{
 				"path": "capacitor.config.ts",
@@ -423,7 +423,7 @@
 			"Install Node.js 24 LTS, then run npm install.",
 			"Set the app id and name in capacitor.config.ts.",
 			"Run npm run build, then npx cap sync, and open Android Studio or Xcode.",
-			"Run npm run electron for the desktop window."
+			"Run npx cap run @capawesome/capacitor-electron for the desktop window."
 		]
 	},
 	{
@@ -435,7 +435,7 @@
 		"tagline": "One React build for the web, Android, iOS and desktop",
 		"status": "planned",
 		"repo": "react-capacitor",
-		"description": "A planned starter for React apps that ship to phones and computers: the React app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.",
+		"description": "A planned starter for React apps that ship to phones and computers: the React app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.",
 		"agentTypes": [
 			"A mobile app in the stores",
 			"A desktop app for a team",
@@ -455,7 +455,7 @@
 		],
 		"features": [
 			"Capacitor projects for Android and iOS, synced from the web build",
-			"An Electron shell with app://, context isolation, no Node integration and the sandbox",
+			"The Capacitor Electron platform from Capawesome for desktop, with its security defaults always on",
 			"Secure token storage per platform",
 			"CI that builds the web app and checks the native projects"
 		],
@@ -466,7 +466,7 @@
 			},
 			{
 				"path": "electron/",
-				"text": "the desktop shell"
+				"text": "the desktop project: main.ts and capacitor.electron.config.ts"
 			},
 			{
 				"path": "capacitor.config.ts",
@@ -485,7 +485,7 @@
 			"Install Node.js 24 LTS, then run npm install.",
 			"Set the app id and name in capacitor.config.ts.",
 			"Run npm run build, then npx cap sync, and open Android Studio or Xcode.",
-			"Run npm run electron for the desktop window."
+			"Run npx cap run @capawesome/capacitor-electron for the desktop window."
 		]
 	},
 	{
@@ -497,7 +497,7 @@
 		"tagline": "One Vue build for the web, Android, iOS and desktop",
 		"status": "planned",
 		"repo": "vue-capacitor",
-		"description": "A planned starter for Vue apps that ship to phones and computers: the Vue app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.",
+		"description": "A planned starter for Vue apps that ship to phones and computers: the Vue app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.",
 		"agentTypes": [
 			"A mobile app in the stores",
 			"A desktop app for a team",
@@ -517,7 +517,7 @@
 		],
 		"features": [
 			"Capacitor projects for Android and iOS, synced from the web build",
-			"An Electron shell with app://, context isolation, no Node integration and the sandbox",
+			"The Capacitor Electron platform from Capawesome for desktop, with its security defaults always on",
 			"Secure token storage per platform",
 			"CI that builds the web app and checks the native projects"
 		],
@@ -528,7 +528,7 @@
 			},
 			{
 				"path": "electron/",
-				"text": "the desktop shell"
+				"text": "the desktop project: main.ts and capacitor.electron.config.ts"
 			},
 			{
 				"path": "capacitor.config.ts",
@@ -547,7 +547,7 @@
 			"Install Node.js 24 LTS, then run npm install.",
 			"Set the app id and name in capacitor.config.ts.",
 			"Run npm run build, then npx cap sync, and open Android Studio or Xcode.",
-			"Run npm run electron for the desktop window."
+			"Run npx cap run @capawesome/capacitor-electron for the desktop window."
 		]
 	}
 ]

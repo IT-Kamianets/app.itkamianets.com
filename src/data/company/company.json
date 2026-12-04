@@ -55,6 +55,10 @@
 			"title": "Архітектура",
 			"description": "Єдина структура проєкту App ITKP для Angular, React і Vue: сторінки, макети, фічі, спільний UI, токени теми і переклади."
 		},
+		"/docs/mobile-first": {
+			"title": "Дизайн від мобільного",
+			"description": "Правила мобільного дизайну App ITKP: спершу телефон, мінімум прокручування в застосунках, дії під великим пальцем, безпечні зони і форми для телефона."
+		},
 		"/docs/mobile-and-desktop": {
 			"title": "Мобільні та десктоп",
 			"description": "Як застосунок App ITKP виходить на Android та iOS через Capacitor і на Windows, macOS та Linux через Electron з одного вебзбирання."
@@ -97,15 +101,15 @@
 		},
 		"/constructors/ngx-capacitor": {
 			"title": "Мобільний і десктопний застосунок на Angular",
-			"description": "Одне збирання Angular для вебу, Android, iOS і десктопу. Запланований стартер для застосунків на Angular, що виходять на телефони і комп’ютери: стартер застосунку на Angular плюс проєкти Capacitor для Android і iOS та оболонка Electron для Windows, macOS і Linux, усе з одного вебзбирання."
+			"description": "Одне збирання Angular для вебу, Android, iOS і десктопу. Запланований стартер для застосунків на Angular, що виходять на телефони і комп'ютери."
 		},
 		"/constructors/react-capacitor": {
 			"title": "Мобільний і десктопний застосунок на React",
-			"description": "Одне збирання React для вебу, Android, iOS і десктопу. Запланований стартер для застосунків на React, що виходять на телефони і комп’ютери: стартер застосунку на React плюс проєкти Capacitor для Android і iOS та оболонка Electron для Windows, macOS і Linux, усе з одного вебзбирання."
+			"description": "Одне збирання React для вебу, Android, iOS і десктопу. Запланований стартер для застосунків на React, що виходять на телефони і комп'ютери."
 		},
 		"/constructors/vue-capacitor": {
 			"title": "Мобільний і десктопний застосунок на Vue",
-			"description": "Одне збирання Vue для вебу, Android, iOS і десктопу. Запланований стартер для застосунків на Vue, що виходять на телефони і комп’ютери: стартер застосунку на Vue плюс проєкти Capacitor для Android і iOS та оболонка Electron для Windows, macOS і Linux, усе з одного вебзбирання."
+			"description": "Одне збирання Vue для вебу, Android, iOS і десктопу. Запланований стартер для застосунків на Vue, що виходять на телефони і комп'ютери."
 		},
 		"/apps/webart-work": {
 			"title": "webart.work",
