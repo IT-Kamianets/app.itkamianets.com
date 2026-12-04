@@ -1,0 +1,404 @@
+{
+	"overview": {
+		"title": "Documentation",
+		"lead": "How the framework fits together, and how to build a site or app on it.",
+		"sections": [
+			{
+				"title": "Where to start",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "This is the **IT Kamianets App Framework**, also called **App ITKP**: the front-end family of the ITKP frameworks. It covers single-page apps, websites, and mobile and desktop apps, written in **Angular, React or Vue** and shipped from one web build to the web, Android and iOS (Capacitor) and Windows, macOS and Linux (Electron). Its back end is [API ITKP](https://api.itkamianets.com). Any team or GitHub organization can use it."
+					},
+					{
+						"type": "links",
+						"items": [
+							{
+								"label": "Build an app",
+								"path": "/docs/build-an-app",
+								"text": "pick a constructor, clone it, and add your pages and features."
+							},
+							{
+								"label": "Installation",
+								"path": "/docs/installation",
+								"text": "Node.js, the framework packages and the native tools."
+							},
+							{
+								"label": "Architecture",
+								"path": "/docs/architecture",
+								"text": "one project structure for Angular, React and Vue."
+							},
+							{
+								"label": "Mobile and desktop",
+								"path": "/docs/mobile-and-desktop",
+								"text": "Capacitor for Android and iOS, Electron for desktop."
+							},
+							{
+								"label": "Security",
+								"path": "/docs/security",
+								"text": "secrets, sign-in, storage and native shells."
+							},
+							{
+								"label": "Examples",
+								"path": "/docs/examples",
+								"text": "a page, a feature with its API file, and a translation."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"text": "Every App ITKP repository follows the same rules, written for people and AI agents alike: the kind of project, the stack, the folders, code, theme tokens, languages, API and auth, quality, native builds and delivery."
+					}
+				]
+			},
+			{
+				"title": "Two kinds of project",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Site**: prerendered at build time for search engines and readable without JavaScript. Examples: ngx-default, ngx-horeca, webart.work and the framework sites.",
+							"**App**: runs in the browser, usually behind a sign-in. Only apps ship to Android, iOS and desktop. Examples: ngx-bos and the Agent App."
+						]
+					},
+					{
+						"type": "p",
+						"text": "A project is one or the other: a site does no browser-only work while it prerenders, and an app has no SSR server."
+					}
+				]
+			},
+			{
+				"title": "What is in the framework",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Packages** (`@wawjs/*`): shared code per framework: core, HTTP, translations, data, UI and styles.",
+							"**Constructors**: starter repositories per framework and kind, from a landing site to a mobile and desktop app.",
+							"**Apps**: sites and apps built on the framework, listed as working examples."
+						]
+					},
+					{
+						"type": "packages"
+					}
+				]
+			},
+			{
+				"title": "Status",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "The Angular side is in production: the @wawjs/ngx-* packages are on npm and run webart.work, the ITKP framework sites and the ngx templates. The React and Vue UI libraries (react-prime, vue-prime) are published; their core packages and starters are planned. Capacitor and Electron starters are planned for all three frameworks."
+					}
+				]
+			}
+		]
+	},
+	"start": {
+		"title": "Build an app",
+		"lead": "From a starter repository to a running site or app with your own pages.",
+		"sections": [
+			{
+				"title": "1. Pick a constructor",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Choose the framework your team knows, then the kind: a **site** if search engines must read it, an **app** if people sign in to use it, and a **mobile and desktop app** if it must be in the stores or on a computer. The Constructors page lists them."
+					}
+				]
+			},
+			{
+				"title": "2. Clone it under your project's name",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "git clone https://github.com/WebArtWork/ngx-default my-site\ncd my-site\ngit remote set-url origin https://github.com/<org>/my-site\nnpm install\nnpm start"
+					}
+				]
+			},
+			{
+				"title": "3. Read AGENTS.md",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Every starter has an AGENTS.md: the rules of the framework plus what is specific to the starter. Your AI coding agent reads it first, so keep it current when you change a convention."
+					}
+				]
+			},
+			{
+				"title": "4. Add pages, layouts and features",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"A page per route in `src/app/pages/<page>/`. Pages render; they never call an API.",
+							"A feature per domain in `src/app/feature/<feature>/`: `<feature>.api.ts` for its calls, a service or store for its state, types, pure helpers and their specs.",
+							"UI used in more than one place in `src/app/shared/<name>/`.",
+							"Every visible string in `src/i18n/<lang>.json`, with the English text as the key."
+						]
+					}
+				]
+			},
+			{
+				"title": "5. Connect the back end",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Set `environment.apiUrl` to your API ITKP back end. A site calls the API only for visitor actions such as forms; an app loads its data at runtime and signs in with Firebase Authentication."
+					}
+				]
+			},
+			{
+				"title": "6. Build and deploy",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "npm run build\n# a site: publish the prerendered output with a CNAME\n# an app: publish dist/ with a 404.html fallback\n# phones and desktop: see Mobile and desktop"
+					},
+					{
+						"type": "p",
+						"text": "Change a framework package through a pull request on its repository. A package bug is first fixed in your project under `src/app/temporary/` with a note, then upstream."
+					}
+				]
+			}
+		]
+	},
+	"installation": {
+		"title": "Installation",
+		"lead": "What a project needs, and how framework packages are installed.",
+		"sections": [
+			{
+				"title": "Requirements",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Node.js 24 LTS and npm.",
+							"Angular 22 with TypeScript 6, React 19 or Vue 3 with TypeScript; Vite for React and Vue.",
+							"Android Studio for Android builds, Xcode on macOS for iOS builds.",
+							"Nothing extra for Electron: it installs with npm."
+						]
+					}
+				]
+			},
+			{
+				"title": "Framework packages",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Every package is on npm in the `@wawjs` scope. Install what the project needs, then read the package's AI.md in node_modules before using it."
+					},
+					{
+						"type": "install",
+						"packages": [
+							"ngx-core",
+							"ngx-translate",
+							"ngx-ui"
+						]
+					}
+				]
+			},
+			{
+				"title": "All packages",
+				"blocks": [
+					{
+						"type": "packages"
+					}
+				]
+			}
+		]
+	},
+	"architecture": {
+		"title": "Architecture",
+		"lead": "One project structure for Angular, React and Vue.",
+		"sections": [
+			{
+				"title": "Layers",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "styles         css-prime                      tokens and themes\npackages       @wawjs/ngx-*, react-*, vue-*   shared code per framework\nconstructors   ngx-default, ngx-bos, ...      starter repositories\nyour project   src/app/                       pages, layouts, features, shared UI\nnative shells  Capacitor, Electron            Android, iOS and desktop"
+					},
+					{
+						"type": "p",
+						"text": "Each layer uses only the layers above it. Code that two projects need moves into a package instead of being copied."
+					}
+				]
+			},
+			{
+				"title": "Project structure",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "src/\n  app/\n    pages/<page>/        one folder per route\n    layouts/<layout>/    topbar, footer, sidebar, guest, user\n    feature/<feature>/   API calls, state, types, helpers, guards, tests\n    shared/<name>/       UI used by more than one page or layout\n    app.<ext>, app.routes.<ext>, app.config.<ext>\n  data/<feature>/        bundled JSON content\n  i18n/<lang>.json       translations\n  environments/          public config only\n  styles/_theme.scss     design tokens\n  assets/                images, fonts, icons"
+					},
+					{
+						"type": "ul",
+						"items": [
+							"Pages and layouts render; API calls, parsing and business rules live in feature/.",
+							"A feature uses another feature only through its exported service or store.",
+							"shared/ holds UI only and gets data through inputs or props."
+						]
+					}
+				]
+			},
+			{
+				"title": "File names per framework",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Page: `landing.component.ts` in Angular, `landing.page.tsx` in React, `landing.page.vue` in Vue.",
+							"Feature: `<feature>.api.ts`, `<feature>.interface.ts`, `<feature>.utils.ts` everywhere; state in `<feature>.service.ts` (Angular) or `<feature>.store.ts` (React, Vue)."
+						]
+					}
+				]
+			},
+			{
+				"title": "Theme and languages",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"One set of tokens in `src/styles/_theme.scss` with the same names in every framework: `--c-primary`, `--c-bg-primary`, `--c-text` and the rest. No raw colors in components.",
+							"Light and dark mode through `html[data-mode='dark']`, set before first paint.",
+							"Translations are JSON maps keyed by the English text; IT Kamianets projects default to Ukrainian."
+						]
+					}
+				]
+			},
+			{
+				"title": "Dependency graph",
+				"blocks": [
+					{
+						"type": "graph"
+					}
+				]
+			}
+		]
+	},
+	"native": {
+		"title": "Mobile and desktop",
+		"lead": "One web build for Android, iOS and desktop.",
+		"sections": [
+			{
+				"title": "How it works",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "An App ITKP app is a web app first. Capacitor wraps the same build in Android and iOS projects, and Electron opens it in a desktop window. The app code does not fork per platform; a platform difference lives in one feature behind an interface."
+					},
+					{
+						"type": "code",
+						"code": "npm run build        # the web build in dist/\nnpx cap add android  # once: the Android project\nnpx cap add ios      # once, on macOS: the iOS project\nnpx cap sync         # copy the web build into both\nnpm run electron     # the desktop window"
+					}
+				]
+			},
+			{
+				"title": "Rules",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Only apps ship to phones and desktop; sites stay on the web.",
+							"Capacitor and Electron are added when a repository needs them, not by default.",
+							"Electron serves the app from an `app://` protocol, not `file://`, with context isolation on, Node integration off and the sandbox on.",
+							"Tokens are stored in the platform's secure storage, not in plain files."
+						]
+					}
+				]
+			},
+			{
+				"title": "Status",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "The mobile and desktop constructors for Angular, React and Vue are planned. The Agent App ran on Android and Electron in its first version and returns to them with the Angular constructor."
+					}
+				]
+			}
+		]
+	},
+	"security": {
+		"title": "Security",
+		"lead": "The rules every App ITKP site and app follows.",
+		"sections": [
+			{
+				"title": "Principles",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"The front end never holds a secret. Firebase web config and public keys are fine; API keys with power, service accounts and tokens for other services are not.",
+							"Guards protect routes, and the server still checks every request.",
+							"Storage access is wrapped in try/catch: private windows and some webviews block it.",
+							"Sites guard browser-only APIs, because they prerender."
+						]
+					}
+				]
+			},
+			{
+				"title": "Before release",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"No secrets, node_modules, dist or local tool settings in the repository.",
+							"The build and the tests pass, and the change is checked in a browser at phone and desktop width.",
+							"WCAG 2.2 AA contrast in both modes, keyboard access with visible focus, labels on every control."
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": {
+		"title": "Examples",
+		"lead": "A feature with its API file, a page that uses it, and a translation.",
+		"sections": [
+			{
+				"title": "A feature API file",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "All HTTP calls of a feature live in one file. This one wraps the waw CRUD routes of an API ITKP back end."
+					},
+					{
+						"type": "code",
+						"code": "// src/app/feature/order/order.api.ts\nimport { environment } from '../../../environments/environment';\nimport type { Order } from './order.interface';\n\nconst base = `${environment.apiUrl}/api/order`;\n\nexport async function fetchOrders(): Promise<Order[]> {\n\tconst response = await fetch(`${base}/get`, { credentials: 'include' });\n\tif (!response.ok) throw new Error(`Orders: ${response.status}`);\n\treturn (await response.json()) as Order[];\n}"
+					}
+				]
+			},
+			{
+				"title": "A page that renders it",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "The page asks the feature for data and renders it; it does not know the URL."
+					},
+					{
+						"type": "code",
+						"code": "// src/app/pages/orders/orders.component.ts (Angular)\n@Component({ templateUrl: './orders.component.html' })\nexport class OrdersComponent {\n\tprotected readonly orders = inject(OrderService).orders;\n}"
+					}
+				]
+			},
+			{
+				"title": "A translation",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "// src/i18n/ua.json\n{\n\t\"Orders\": \"Замовлення\",\n\t\"Save\": \"Зберегти\"\n}"
+					}
+				]
+			},
+			{
+				"title": "By package",
+				"blocks": [
+					{
+						"type": "examples"
+					}
+				]
+			}
+		]
+	}
+}

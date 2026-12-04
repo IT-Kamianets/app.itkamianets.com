@@ -1,0 +1,140 @@
+[
+	{
+		"slug": "webart-work",
+		"name": "webart.work",
+		"icon": "layers",
+		"tagline": "The Web Art Work company site",
+		"status": "released",
+		"description": "The company site of Web Art Work: services, solutions, pricing, startups and partners, prerendered on Angular 22 with the @wawjs packages, in Ukrainian and English.",
+		"url": "https://webart.work",
+		"repo": "webart.work",
+		"constructorSlug": "ngx-default",
+		"packages": [
+			"ngx-core",
+			"ngx-fabric",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"parts": [
+			{
+				"name": "services",
+				"text": "Service pages: websites, mobile apps, CRM, AI, Unity and blockchain."
+			},
+			{
+				"name": "pricing",
+				"text": "Pricing and proposals."
+			},
+			{
+				"name": "development",
+				"text": "The open development page with the team backlog."
+			}
+		],
+		"platforms": [
+			"Web"
+		],
+		"features": [
+			"Prerendered pages with SEO per page",
+			"Firebase sign-in for the open development page"
+		],
+		"roadmap": [
+			"Move components and services into shared/ and feature/, as the rules ask",
+			"Refresh its AGENTS.md: it still names Angular 21"
+		]
+	},
+	{
+		"slug": "itkp-sites",
+		"name": "ITKP framework sites",
+		"icon": "layers",
+		"tagline": "The documentation sites of the five ITKP frameworks",
+		"status": "released",
+		"description": "One Angular site per framework, each cloned from the one before: a catalog of packages, constructors and products, docs, a generated packages.md for AI agents, and an open development page. All are prerendered and served from GitHub Pages.",
+		"url": "https://ai.itkamianets.com",
+		"repo": "https://github.com/IT-Kamianets/ai.itkamianets.com",
+		"constructorSlug": "ngx-default",
+		"packages": [
+			"ngx-default",
+			"ngx-core",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"parts": [
+			{
+				"name": "ai.itkamianets.com",
+				"text": "AI ITKP: agents, providers and tools.",
+				"url": "https://ai.itkamianets.com"
+			},
+			{
+				"name": "api.itkamianets.com",
+				"text": "API ITKP: back-end APIs on waw.",
+				"url": "https://api.itkamianets.com"
+			},
+			{
+				"name": "3d.itkamianets.com",
+				"text": "3D ITKP: the Unity engine packages.",
+				"url": "https://3d.itkamianets.com"
+			},
+			{
+				"name": "chain.itkamianets.com",
+				"text": "Chain ITKP: Cosmos SDK chains and modules.",
+				"url": "https://chain.itkamianets.com"
+			},
+			{
+				"name": "app.itkamianets.com",
+				"text": "App ITKP: this site.",
+				"url": "https://app.itkamianets.com"
+			}
+		],
+		"platforms": [
+			"Web"
+		],
+		"features": [
+			"Catalog pages generated from JSON, checked by a validator on every build",
+			"Ukrainian by default, English as the second language"
+		],
+		"roadmap": [
+			"Share the catalog pages through a package instead of copying them between sites"
+		]
+	},
+	{
+		"slug": "agent-app",
+		"name": "Agent App",
+		"icon": "code",
+		"tagline": "The app that drives an AI ITKP agent",
+		"status": "in-progress",
+		"description": "A browser app on the ngx-default template: Google sign-in, projects saved to the account and a streaming chat with an AI agent, its tool calls and approvals. It is the AI ITKP app starter, and the first App ITKP project meant for phones and desktop.",
+		"url": "",
+		"repo": "https://github.com/IT-Kamianets/ai-constructor-app",
+		"constructorSlug": "ngx-default",
+		"packages": [
+			"ngx-default",
+			"ngx-core",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"parts": [
+			{
+				"name": "connect",
+				"text": "Connects to an agent by address and token, and checks its schema version."
+			},
+			{
+				"name": "projects",
+				"text": "Projects and sessions saved per account in Firestore."
+			},
+			{
+				"name": "session",
+				"text": "The streaming chat with tool calls and approvals."
+			}
+		],
+		"platforms": [
+			"Web",
+			"Android, iOS and desktop: planned"
+		],
+		"features": [
+			"Specs for the agent client, the stream parser and the transcript model",
+			"Capacitor and Electron were removed in version 0.2 and come back with the mobile and desktop constructor"
+		],
+		"roadmap": [
+			"Ship to Android, iOS and desktop from the same build"
+		]
+	}
+]

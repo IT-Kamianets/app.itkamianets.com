@@ -1,0 +1,201 @@
+<section
+	class="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-20"
+	aria-labelledby="framework-title"
+>
+	<div>
+		<p class="ds-mono ds-muted mb-4">App ITKP</p>
+		<h1 id="framework-title" class="ds-display">
+			{{ 'Build sites and apps in Angular, React or Vue' | tr }}
+		</h1>
+		<p class="ds-lead mt-5 max-w-[38ch]">
+			{{
+				'One project structure for three frameworks, shared @wawjs packages, and starters that ship one web build to the web, Android, iOS and desktop.'
+					| tr
+			}}
+		</p>
+		<div class="mt-6">
+			<a class="ds-btn ds-btn-primary ds-btn-lg" routerLink="/packages">
+				<span>{{ 'Browse packages' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<p class="ds-supporting mt-6 max-w-[48ch]">
+			{{ 'Runs webart.work and the ITKP framework sites in production. React and Vue starters are being rebuilt.' | tr }}
+		</p>
+	</div>
+
+	<div class="framework-art ds-card" aria-hidden="true"></div>
+</section>
+
+<!-- The one idea: modules plug into a small runtime -->
+<section class="border-y border-[var(--border)] bg-[var(--panel)]" aria-labelledby="engine-title">
+	<div
+		class="container-x grid grid-cols-[minmax(0,1fr)] gap-8 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20"
+	>
+		<div>
+			<h2 id="engine-title" class="ds-section-title">{{ 'One structure, three frameworks' | tr }}</h2>
+			<p class="ds-lead mt-4 max-w-[36ch]">
+				{{
+					'Pages, layouts, features and shared UI sit in the same folders whether the project is Angular, React or Vue, so people and AI agents find things in the same place.'
+						| tr
+				}}
+			</p>
+			<ol
+				class="m-0 mt-8 grid list-none gap-x-6 gap-y-3 p-0 leading-7 sm:grid-cols-[9rem_minmax(0,1fr)]"
+			>
+				<li class="contents">
+					<span class="ds-mono">pages/</span>
+					<span class="ds-muted">{{ 'render; they never call an API' | tr }}</span>
+				</li>
+				<li class="contents">
+					<span class="ds-mono">feature/</span>
+					<span class="ds-muted">{{ 'holds API calls, state, rules and tests' | tr }}</span>
+				</li>
+				<li class="contents">
+					<span class="ds-mono">@wawjs/*</span>
+					<span class="ds-muted">{{ 'holds what two projects need' | tr }}</span>
+				</li>
+			</ol>
+			<a class="ds-btn ds-btn-outline mt-6" routerLink="/docs">
+				{{ 'Read the docs' | tr }}
+			</a>
+		</div>
+		<app-code-block [code]="structure" />
+	</div>
+</section>
+
+<!-- Layers -->
+<section aria-labelledby="layers-title">
+	<div class="container-x grid gap-8 py-12 lg:py-20">
+		<div>
+			<h2 id="layers-title" class="ds-section-title">
+				{{ 'Three layers, one direction' | tr }}
+			</h2>
+			<p class="ds-lead mt-4 max-w-[30ch]">
+				{{ 'Each layer builds on the one below it.' | tr }}
+			</p>
+		</div>
+		<ol class="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
+			<li class="ds-card">
+				<div class="grid gap-3 p-5 sm:p-6">
+					<code class="ds-mono ds-muted">@wawjs/*</code>
+					<h3 class="text-base">{{ 'Framework packages' | tr }}</h3>
+					<p class="ds-supporting">
+						{{ 'Shared code for Angular, React and Vue: core, HTTP, translations, UI and styles.' | tr }}
+					</p>
+				</div>
+			</li>
+			<li class="ds-card">
+				<div class="grid gap-3 p-5 sm:p-6">
+					<code class="ds-mono ds-muted">ngx-default</code>
+					<h3 class="text-base">{{ 'Constructors' | tr }}</h3>
+					<p class="ds-supporting">
+						{{ 'A starter repository per framework and kind: site or app.' | tr }}
+					</p>
+				</div>
+			</li>
+			<li class="ds-card">
+				<div class="grid gap-3 p-5 sm:p-6">
+					<code class="ds-mono ds-muted">src/app/</code>
+					<h3 class="text-base">{{ 'Your project' | tr }}</h3>
+					<p class="ds-supporting">
+						{{ 'Your pages, features and content stay in your repository.' | tr }}
+					</p>
+				</div>
+			</li>
+		</ol>
+	</div>
+</section>
+
+<!-- Packages -->
+<section class="border-y border-[var(--border)] bg-[var(--panel)]" aria-labelledby="packages-title">
+	<div class="container-x py-12 lg:py-20">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<h2 id="packages-title" class="ds-section-title">{{ 'Packages' | tr }}</h2>
+			<a class="ds-btn ds-btn-ghost" routerLink="/packages">
+				<span>{{ 'All packages' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<ul class="ds-card m-0 mt-8 list-none p-0">
+			@for (item of packages; track item.slug) {
+				@if (!$first) {
+					<li class="ds-divider" aria-hidden="true"></li>
+				}
+				<li>
+					<a
+						class="row-link ds-plain md:grid-cols-[11rem_minmax(0,1fr)_1.25rem]"
+						[routerLink]="['/packages', item.slug]"
+					>
+						<span class="ds-mono font-medium">{{ item.name }}</span>
+						<span class="ds-supporting">{{ item.summary | tr }}</span>
+						<app-icon
+							class="hidden text-[var(--muted-foreground)] md:inline-flex"
+							name="arrow-right"
+						/>
+					</a>
+				</li>
+			}
+		</ul>
+	</div>
+</section>
+
+<!-- Apps and constructors -->
+<section aria-labelledby="apps-title">
+	<div class="container-x py-12 lg:py-20">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<h2 id="apps-title" class="ds-section-title">{{ 'Apps and constructors' | tr }}</h2>
+			<a class="ds-btn ds-btn-ghost" routerLink="/apps">
+				<span>{{ 'All apps' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<div class="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-2 lg:gap-8">
+			<ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-1">
+				@for (item of apps; track item.slug) {
+					<li class="ds-card">
+						<a class="tile-link ds-plain" [routerLink]="['/apps', item.slug]">
+							<span class="icon-tile"><app-icon [name]="item.icon" /></span>
+							<span class="text-base font-medium">{{ item.name }}</span>
+							<span class="ds-supporting">{{ item.tagline | tr }}</span>
+						</a>
+					</li>
+				}
+				@for (item of constructors; track item.slug) {
+					<li class="ds-card">
+						<a class="tile-link ds-plain" [routerLink]="['/constructors', item.slug]">
+							<span class="icon-tile"><app-icon [name]="item.icon" /></span>
+							<span class="text-base font-medium">{{ item.name | tr }}</span>
+							<span class="ds-supporting"
+								>{{ 'Constructor' | tr }}: {{ item.tagline | tr }}</span
+							>
+						</a>
+					</li>
+				}
+			</ul>
+			<div class="min-w-0">
+				<p class="ds-supporting mb-3">{{ 'One web build, every platform' | tr }}</p>
+				<app-code-block [code]="platforms" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Closing action -->
+<section class="border-t border-[var(--border)] bg-[var(--panel)]" aria-labelledby="start-title">
+	<div class="container-x flex flex-wrap items-center justify-between gap-6 py-12 lg:py-16">
+		<h2 id="start-title" class="ds-section-title">{{ 'Start with the docs' | tr }}</h2>
+		<div class="flex flex-wrap gap-3">
+			<a class="ds-btn ds-btn-primary ds-btn-lg" routerLink="/docs/build-an-app">{{
+				'Build an app' | tr
+			}}</a>
+			<a
+				class="ds-btn ds-btn-outline ds-btn-lg"
+				[href]="orgUrl"
+				rel="noopener"
+				target="_blank"
+				>{{ 'View on GitHub' | tr }}</a
+			>
+		</div>
+	</div>
+</section>

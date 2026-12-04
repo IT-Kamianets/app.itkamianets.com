@@ -1,0 +1,1776 @@
+[
+	{
+		"slug": "css-prime",
+		"name": "css-prime",
+		"group": "Styles",
+		"status": "released",
+		"summary": "The framework-neutral styling engine behind ngx-prime and vue-prime: design tokens, theme presets, component styles and helpers, published as the @wawjs/css-prime-* packages.",
+		"purpose": "css-prime continues the last MIT-licensed PrimeUIX code (0.7.0) after the upstream repository was archived. It holds what the Prime component libraries share: the theme engine that turns design tokens into CSS variables, the Aura, Lara, Material and Nora presets, the style of every component, and small DOM, motion, form and locale helpers. Angular and Vue libraries build on it, so a theme written once works in both.",
+		"dependencies": [],
+		"version": "1.1.0",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/css-prime",
+		"packageId": "@wawjs/css-prime-styles",
+		"install": "npm install @wawjs/css-prime-styled @wawjs/css-prime-styles @wawjs/css-prime-themes @wawjs/css-prime-utils",
+		"requirements": [
+			"A component library that consumes it: ngx-prime or vue-prime",
+			"Install only the packages your integration needs"
+		],
+		"usage": "You rarely import css-prime directly. Install @wawjs/css-prime-themes next to ngx-prime or vue-prime, pass a preset such as Aura to the library config, and use definePreset from @wawjs/css-prime-themes to change tokens.",
+		"current": [
+			"Nine packages on npm under @wawjs: forms, headless, locale, mcp, motion, styled, styles, themes and utils.",
+			"All packages are at 1.1.0 except headless, which is experimental at 0.1.0.",
+			"ngx-prime 22.0.6 and vue-prime 4.5.5 depend on css-prime-styled, css-prime-styles and css-prime-utils.",
+			"Four theme presets ship in css-prime-themes: Aura, Lara, Material and Nora."
+		],
+		"features": [
+			"css-prime-styled: the theme engine. It turns presets into CSS variables, handles dark mode and CSS layers.",
+			"css-prime-themes: the Aura, Lara, Material and Nora presets plus definePreset, updatePreset and palette helpers.",
+			"css-prime-styles: the style definitions of every component, from accordion to tree.",
+			"css-prime-utils: DOM, object and event helpers used by all the other packages.",
+			"css-prime-motion, css-prime-forms and css-prime-locale: animation, form and localization helpers.",
+			"css-prime-mcp: a Model Context Protocol server that gives coding agents the css-prime reference.",
+			"css-prime-headless: experimental headless helpers (0.1.0)."
+		],
+		"examples": [
+			"Give an Angular app and a Vue app the same brand colors from one preset.",
+			"Switch a whole app from Aura to Material by changing one import."
+		],
+		"roadmap": [
+			"Tick off the release checklist in ROADMAP.md: it still lists phases that the 1.x releases already finished.",
+			"Map the library variables (--p-*) to the App ITKP theme tokens (--c-*) and to html[data-mode=dark].",
+			"Decide whether react-prime moves from its CSS themes to css-prime.",
+			"Make headless stable or drop it."
+		],
+		"related": [
+			"ngx-prime",
+			"vue-prime",
+			"react-prime"
+		],
+		"optional": [
+			"@wawjs/css-prime-mcp: add it to your coding agent if you write themes or component styles."
+		],
+		"api": [
+			{
+				"name": "definePreset(...presets)",
+				"text": "Builds a new preset from a base preset and your token overrides."
+			},
+			{
+				"name": "updatePreset(...presets)",
+				"text": "Changes tokens of the active preset at runtime."
+			},
+			{
+				"name": "updatePrimaryPalette(palette)",
+				"text": "Replaces the primary color palette at runtime."
+			},
+			{
+				"name": "updateSurfacePalette(palette)",
+				"text": "Replaces the surface (background) palette at runtime."
+			},
+			{
+				"name": "usePreset(...presets)",
+				"text": "Switches the app to another preset."
+			},
+			{
+				"name": "@wawjs/css-prime-themes/aura",
+				"text": "The default preset; lara, material and nora are imported the same way."
+			},
+			{
+				"name": "Theme, ThemeService (css-prime-styled)",
+				"text": "The theme store and event service that component libraries build on."
+			}
+		],
+		"example": "import { definePreset } from '@wawjs/css-prime-themes';\nimport Aura from '@wawjs/css-prime-themes/aura';\n\nexport const Brand = definePreset(Aura, {\n\tsemantic: {\n\t\tprimary: {\n\t\t\t50: '{indigo.50}',\n\t\t\t500: '{indigo.500}',\n\t\t\t900: '{indigo.900}'\n\t\t}\n\t}\n});\n\n// Angular: provideNgxPrime({ theme: { preset: Brand } })\n// Vue: app.use(PrimeVue, { theme: { preset: Brand } })"
+	},
+	{
+		"slug": "ngx-core",
+		"name": "ngx-core",
+		"group": "Angular",
+		"status": "released",
+		"summary": "The base of every Angular app in the family: SSR-safe storage, page metadata, OS detection, an event emitter, DOM helpers, signal resources and common pipes.",
+		"purpose": "Apps keep needing the same small services: save a value in localStorage without breaking prerender, set the title and Open Graph tags per route, show the right download button for the visitor's OS. ngx-core gives each of them one guarded implementation, configured once with provideNgxCore(). It depends on no other framework package, so every other ngx package can build on it.",
+		"dependencies": [],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-core",
+		"install": "npm install @wawjs/ngx-core",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later"
+		],
+		"usage": "Add provideNgxCore() to the application providers with store and meta settings, then inject StoreService, MetaService, OsService or EmitterService where needed. Import the standalone pipes and directives one by one.",
+		"current": [
+			"Published on npm as @wawjs/ngx-core 22.0.17, built from the ngx-packages monorepo.",
+			"Used by the ngx-default, ngx-bos, ngx-horeca and ngx-design templates and by the webart.work site.",
+			"MetaService writes title, description, Open Graph, Twitter and itemprop tags, and can read them from route data when applyFromRoutes is on.",
+			"OsService detects the OS and form factor on the server from request headers and refines it in the browser with User-Agent Client Hints.",
+			"No unit tests yet; behaviour is checked in the ngx-core-app demo."
+		],
+		"features": [
+			"StoreService: async get, set, getJson, setJson, remove and clear with a key prefix, safe during SSR.",
+			"ngxResource(): Angular resource() with optional caching through StoreService in network-first, cache-first or store-only mode.",
+			"MetaService and MetaGuard: page title, description, image, robots and link tags.",
+			"OsService signals such as name(), formFactor(), isWindows(), isMetaQuest() and isXr(), plus the pure detectOs() helper.",
+			"EmitterService: named app events and task completion flags.",
+			"Pipes arr, mongodate, number, page, safe, search, splice and split, and the clickOutside directive."
+		],
+		"examples": [
+			"A prerendered site that sets SEO tags for each route from route data.",
+			"A download page that shows the Windows, macOS or Meta Quest build first, depending on the visitor.",
+			"A settings screen that keeps user choices in localStorage under an app prefix."
+		],
+		"roadmap": [
+			"Add unit tests for StoreService, ngxResource and detectOs.",
+			"Point the package.json repository field to ngx-packages; it still names the old WebArtWork/ngx-core repository."
+		],
+		"related": [
+			"ngx-http",
+			"ngx-translate",
+			"ngx-ui",
+			"ngx-crud"
+		],
+		"optional": [
+			"Use MetaGuard only when a route needs a guard; route data with applyFromRoutes covers most sites."
+		],
+		"api": [
+			{
+				"name": "provideNgxCore(config)",
+				"text": "Registers the package with store and meta settings."
+			},
+			{
+				"name": "StoreService",
+				"text": "SSR-safe key-value storage over localStorage, with JSON helpers and a key prefix."
+			},
+			{
+				"name": "ngxResource(options)",
+				"text": "A signal resource that can read from and cache into StoreService under a key."
+			},
+			{
+				"name": "MetaService",
+				"text": "Sets title, description, image and robots, and mirrors them to Open Graph and Twitter tags."
+			},
+			{
+				"name": "OsService",
+				"text": "Signals with the detected operating system, version and form factor."
+			},
+			{
+				"name": "EmitterService",
+				"text": "Emits and listens to named app events as Observables."
+			}
+		],
+		"example": "import { provideNgxCore } from '@wawjs/ngx-core';\n\nexport const appConfig = {\n\tproviders: [\n\t\tprovideNgxCore({\n\t\t\tstore: { prefix: 'app' },\n\t\t\tmeta: {\n\t\t\t\tapplyFromRoutes: true,\n\t\t\t\tdefaults: { title: 'My app', description: 'Angular app' },\n\t\t\t},\n\t\t}),\n\t],\n};\n\n// In a component or service\nconst os = inject(OsService);\nconst store = inject(StoreService);\n\nif (os.isWindows()) {\n\tawait store.set('download', 'windows');\n}"
+	},
+	{
+		"slug": "ngx-http",
+		"name": "ngx-http",
+		"group": "Angular",
+		"status": "released",
+		"summary": "HTTP calls with a shared base URL and headers, signal HTTP resources, and a network service that tracks whether the API is reachable.",
+		"purpose": "An app that talks to an API ITKP back end needs the same setup everywhere: one base URL, auth headers that survive a reload, a way to retry after an error and to know when the device is offline. ngx-http wraps Angular HttpClient with that setup, configured once with provideNgxHttp(). ngx-crud builds its collections on top of it.",
+		"dependencies": [
+			"ngx-core"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-http",
+		"install": "npm install @wawjs/ngx-http",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later",
+			"Angular HttpClient (provideHttpClient)"
+		],
+		"usage": "Add provideNgxHttp() with the API URL and optional network probe settings. Use ngxHttpResource() for reads in components, and HttpService for posts, updates and deletes.",
+		"current": [
+			"Published on npm as @wawjs/ngx-http 22.0.17, built from the ngx-packages monorepo.",
+			"Used by the ngx-bos and ngx-horeca templates.",
+			"Headers and a URL set at runtime are kept in localStorage and restored on the next start; removeUrl() returns to the configured URL.",
+			"NetworkService pauses its periodic checks while the page is hidden.",
+			"No unit tests yet; behaviour is checked in the ngx-http-app demo."
+		],
+		"features": [
+			"HttpService get, post, put, patch and delete, returning Observables with optional callbacks.",
+			"ngxHttpResource(): Angular httpResource() that applies the shared base URL and headers.",
+			"Shared headers with set(), header() and remove(), for example an auth token.",
+			"Global error handlers in HttpService.errors that can retry the original request.",
+			"Request locking with lock() and unlock() to hold requests during a token refresh.",
+			"NetworkService signals status(), isOnline() and latencyMs(), with recheckNow()."
+		],
+		"examples": [
+			"An admin app that sets the Authorization header after sign-in and shows an offline banner.",
+			"A site page that loads a list from the API with ngxHttpResource() and renders it once the value arrives."
+		],
+		"roadmap": [
+			"Replace the any types in HttpService method signatures with generics.",
+			"Add unit tests for header persistence, error retry and NetworkService."
+		],
+		"related": [
+			"ngx-core",
+			"ngx-crud",
+			"ngx-socket"
+		],
+		"optional": [
+			"Configure network.pingUrl to probe your own health endpoint instead of the default check."
+		],
+		"api": [
+			{
+				"name": "provideNgxHttp(config)",
+				"text": "Registers the package with http (url, headers) and network settings."
+			},
+			{
+				"name": "ngxHttpResource(request, options?)",
+				"text": "A signal HTTP GET resource that uses the shared base URL and headers."
+			},
+			{
+				"name": "HttpService",
+				"text": "get, post, put, patch and delete against the configured API URL."
+			},
+			{
+				"name": "HttpService.set(key, value)",
+				"text": "Sets a shared header for all later requests and keeps it after a reload."
+			},
+			{
+				"name": "HttpService.errors",
+				"text": "A list of error handlers; a handler can call retry() to repeat the request."
+			},
+			{
+				"name": "NetworkService",
+				"text": "Signals with the connection status and latency, and recheckNow() for a manual check."
+			}
+		],
+		"example": "import { provideHttpClient } from '@angular/common/http';\nimport { HttpService, ngxHttpResource, provideNgxHttp } from '@wawjs/ngx-http';\n\nexport const appConfig = {\n\tproviders: [\n\t\tprovideHttpClient(),\n\t\tprovideNgxHttp({\n\t\t\thttp: { url: 'https://api.example.com', headers: {} },\n\t\t}),\n\t],\n};\n\n// In a component\nreadonly projects = ngxHttpResource<Project[]>(() => '/api/project/get', {\n\tdefaultValue: [],\n});\n\nprivate readonly _http = inject(HttpService);\n\nsignIn(token: string): void {\n\tthis._http.set('Authorization', 'Bearer ' + token);\n}"
+	},
+	{
+		"slug": "ngx-translate",
+		"name": "ngx-translate",
+		"group": "Angular",
+		"status": "released",
+		"summary": "Runtime translations and language state on signals: a translate directive, a service with placeholder interpolation, language detection and persistence.",
+		"purpose": "Framework sites and apps switch language without a reload and prerender each language for SEO. ngx-translate keeps the active language and every translated text as signals, loads JSON files from the i18n folders and remembers the visitor's choice. Pages with a lot of text load their own files only when they open.",
+		"dependencies": [
+			"ngx-core"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-translate",
+		"install": "npm install @wawjs/ngx-translate",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later"
+		],
+		"usage": "Add provideTranslate() with the default language, the language list and the i18n folder or inline translations. Mark text in templates with the translate directive, or call TranslateService.translate() in code.",
+		"current": [
+			"Published on npm as @wawjs/ngx-translate 22.0.17, built from the ngx-packages monorepo.",
+			"Used by the ngx-default, ngx-bos, ngx-horeca and ngx-design templates and by the webart.work site.",
+			"Accepts object maps, Translate[] lists and compact string arrays ordered like the default language file.",
+			"getFileTranslations() lists the texts that come from files, without custom texts set at runtime.",
+			"No unit tests yet; behaviour is checked in the ngx-translate-app demo."
+		],
+		"features": [
+			"The translate directive with [vars] for {{key}} placeholders.",
+			"TranslateService.translate() returns a signal that updates when the language changes.",
+			"loadExtraTranslations() for per-page i18n folders loaded on demand.",
+			"setOne() and setMany() to lay custom texts over the file texts.",
+			"LanguageService: active and default language, language registry and persistence.",
+			"detectLanguage picks the first language from the browser or the time zone when nothing is saved.",
+			"provideLanguage() for apps that need language state without translations."
+		],
+		"examples": [
+			"A prerendered site in English and Ukrainian that loads article texts only on article pages.",
+			"An admin app with a language switch in the top bar that remembers the choice."
+		],
+		"roadmap": [
+			"Settle one translation file format for all templates: object maps keyed by the English text, as the App ITKP rules choose, instead of compact arrays.",
+			"Add unit tests for payload parsing, interpolation and language detection."
+		],
+		"related": [
+			"ngx-translate-firebase",
+			"ngx-core",
+			"ngx-ui"
+		],
+		"optional": [
+			"Add ngx-translate-firebase to let editors override texts from an admin page."
+		],
+		"api": [
+			{
+				"name": "provideTranslate(config)",
+				"text": "Registers languages, the default language, i18n folders and inline translations."
+			},
+			{
+				"name": "[translate] directive",
+				"text": "Translates an element's text; [vars] fills {{key}} placeholders."
+			},
+			{
+				"name": "TranslateService.translate(text)",
+				"text": "Returns a signal with the text in the active language."
+			},
+			{
+				"name": "TranslateService.setLanguage(code)",
+				"text": "Switches the language and loads its translations."
+			},
+			{
+				"name": "TranslateService.loadExtraTranslations(paths)",
+				"text": "Loads extra i18n folders or files, for example for one page."
+			},
+			{
+				"name": "LanguageService",
+				"text": "Active language signal, language list, validation and persistence."
+			},
+			{
+				"name": "provideLanguage(config)",
+				"text": "Language state only, without translations."
+			}
+		],
+		"example": "import { provideTranslate } from '@wawjs/ngx-translate';\n\nexport const appConfig = {\n\tproviders: [\n\t\tprovideTranslate({\n\t\t\tdefaultLanguage: 'en',\n\t\t\tlanguages: ['en', 'ua'],\n\t\t\tdetectLanguage: true,\n\t\t\ttranslations: {\n\t\t\t\ten: { Save: 'Save', counter: 'You have {{count}} items' },\n\t\t\t\tua: { Save: 'Зберегти', counter: 'У вас {{count}} елементів' },\n\t\t\t},\n\t\t}),\n\t],\n};\n\n// In a template\n// <button translate=\"Save\"></button>\n// <p translate=\"counter\" [vars]=\"{ count: 5 }\"></p>"
+	},
+	{
+		"slug": "ngx-translate-firebase",
+		"name": "ngx-translate-firebase",
+		"group": "Angular",
+		"status": "in-progress",
+		"summary": "Custom translations stored in Firestore on top of ngx-translate: a service, a translation key selector and a ready admin page.",
+		"purpose": "Translation files ship with the build, so changing a phrase means a new release. ngx-translate-firebase lets an editor override any text from an admin page: entries live in a Firestore collection and are laid over the file texts at runtime with TranslateService.setOne(). The package never imports the Firebase SDK; the app passes in its own Firestore helpers.",
+		"dependencies": [
+			"ngx-core",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-translate-firebase",
+		"install": "npm install @wawjs/ngx-translate-firebase",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later",
+			"A Firebase project with Firestore, set up by the app, and security rules for the translations collection"
+		],
+		"usage": "Add provideTranslateFirebase() after provideTranslate(), with a firestore function that returns the Firestore helpers. Mount translateFirebaseRoutes on a guarded admin route. List in folders every i18n folder that pages load on demand.",
+		"current": [
+			"Published on npm as @wawjs/ngx-translate-firebase 22.0.17 on 2026-11-21, its first release.",
+			"Works in the ngx-translate-firebase-app demo with an in-memory Firestore stand-in.",
+			"No template or site uses it yet, and it has no unit tests.",
+			"Nothing reads Firestore during SSR."
+		],
+		"features": [
+			"TranslateFirebaseService: add, save, upsert and remove entries, with an entries signal that stays in sync.",
+			"Custom texts are applied with setOne(), so file texts for other keys stay intact.",
+			"wtranslate-key-select: picks a key from the translation files and emits its file texts for prefilling.",
+			"An admin page with a table of entries and a modal form, mounted with translateFirebaseRoutes.",
+			"Lazy Firestore setup: the firestore function can load the Firebase SDK on first use, and ready() can wait for sign-in."
+		],
+		"examples": [
+			"A marketing site where a manager fixes a headline in Ukrainian without a new deploy."
+		],
+		"roadmap": [
+			"Use it in a real site or template, such as ngx-default, to move it to released.",
+			"Add unit tests for the service with the in-memory Firestore from the demo.",
+			"Document sample Firestore security rules for the translations collection."
+		],
+		"related": [
+			"ngx-translate",
+			"ngx-ui",
+			"ngx-core"
+		],
+		"optional": [
+			"Set autoLoad to false to read the custom texts only when the admin page opens.",
+			"Change collection to keep the entries somewhere other than the translations collection."
+		],
+		"api": [
+			{
+				"name": "provideTranslateFirebase(config)",
+				"text": "Registers the Firestore helpers, collection, i18n folders and auto-load setting."
+			},
+			{
+				"name": "TranslateFirebaseService",
+				"text": "Loads, adds, saves, upserts and removes custom translation entries."
+			},
+			{
+				"name": "TranslateFirebaseService.entries",
+				"text": "A signal with every custom entry: source text and text per language."
+			},
+			{
+				"name": "translateFirebaseRoutes",
+				"text": "Routes for the admin page; the app adds its own guard."
+			},
+			{
+				"name": "TranslateKeySelectComponent",
+				"text": "wtranslate-key-select: a select of keys from the translation files."
+			}
+		],
+		"example": "import { provideTranslate } from '@wawjs/ngx-translate';\nimport { provideTranslateFirebase } from '@wawjs/ngx-translate-firebase';\n\nexport const appConfig = {\n\tproviders: [\n\t\tprovideTranslate({ defaultLanguage: 'en', languages: ['en', 'ua'], folder: '/i18n/' }),\n\t\tprovideTranslateFirebase({\n\t\t\tfirestore: async () => {\n\t\t\t\tconst fs = await import('firebase/firestore');\n\t\t\t\treturn {\n\t\t\t\t\tdb: fs.getFirestore(),\n\t\t\t\t\tcollection: fs.collection,\n\t\t\t\t\tdoc: fs.doc,\n\t\t\t\t\tgetDocs: fs.getDocs,\n\t\t\t\t\taddDoc: fs.addDoc,\n\t\t\t\t\tsetDoc: fs.setDoc,\n\t\t\t\t\tdeleteDoc: fs.deleteDoc,\n\t\t\t\t};\n\t\t\t},\n\t\t\tfolders: ['/i18n/', '/i18n/articles/'],\n\t\t}),\n\t],\n};\n\n// app.routes.ts\nexport const routes: Routes = [\n\t{\n\t\tpath: 'admin/translations',\n\t\tcanActivate: [adminGuard],\n\t\tloadChildren: () =>\n\t\t\timport('@wawjs/ngx-translate-firebase').then((m) => m.translateFirebaseRoutes),\n\t},\n];"
+	},
+	{
+		"slug": "ngx-ui",
+		"name": "ngx-ui",
+		"group": "Angular",
+		"status": "released",
+		"summary": "The Angular component library of the family: about 30 accessible components, modal, alert and confirm services, a theme service with design tokens, and a startup screen.",
+		"purpose": "Every app needs buttons, inputs, selects, tables, modals and a dark mode, and they should look and behave the same across templates. ngx-ui provides them with BEM styles driven by CSS custom properties, so an app restyles them through its own tokens without Tailwind. Components follow WAI-ARIA patterns for keyboard and screen reader users.",
+		"dependencies": [
+			"ngx-core",
+			"ngx-translate"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-ui",
+		"install": "npm install @wawjs/ngx-ui",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later",
+			"@angular/cdk 22 or later"
+		],
+		"usage": "Add provideNgxUi() with the theme modes, density and radius, and include node_modules/@wawjs/ngx-ui/styles.css in angular.json before the app styles. Import each component or directive where it is used, and inject ModalService, AlertService or ConfirmService for dialogs.",
+		"current": [
+			"Published on npm as @wawjs/ngx-ui 22.0.17, built from the ngx-packages monorepo.",
+			"Used by the ngx-default, ngx-bos, ngx-horeca and ngx-design templates and by the webart.work site.",
+			"The only package in ngx-packages with tests: 9 Vitest specs with axe-core accessibility checks.",
+			"An accessibility pass against WCAG 2.2 AA covers modal, select, menu, tabs, accordion, table, input, tooltip and alert.",
+			"ButtonComponent is deprecated in favour of the wbutton directive on native buttons and links."
+		],
+		"features": [
+			"Form controls: winput, wselect, wtoggle, ngx-file and a lightweight weditor.",
+			"Data display: wtable, wcard, wtag, wbadge, wavatar, wchip, wtimeline, worderlist, wmetergroup and wprogressbar.",
+			"Navigation: wtabs, waccordion, wmenu, wmenubar, wbreadcrumb and wlink for email, phone and messenger links.",
+			"ModalService, AlertService and ConfirmService, plus the wtooltip and wconfirmPopup directives.",
+			"ThemeService: light and dark mode, density and radius, saved between visits and written as CSS custom properties.",
+			"A styles.css token baseline for SSR and CSS-only setups.",
+			"A startup screen with provideStartup() and provideStartupTask() that waits for language, theme or user data before showing the app."
+		],
+		"examples": [
+			"An admin app with a data table, a modal edit form and a confirm before delete.",
+			"A site with a theme switch and brand colours set through lightTokens and darkTokens."
+		],
+		"roadmap": [
+			"Remove the deprecated ButtonComponent in the next major release.",
+			"Extend specs to every interactive component, not only the nine covered today."
+		],
+		"related": [
+			"ngx-core",
+			"ngx-translate",
+			"ngx-crud",
+			"ngx-form",
+			"ngx-prime"
+		],
+		"optional": [
+			"Use ngx-tinymce instead of weditor when you need a full rich text editor.",
+			"Override tokens on a section with CSS custom properties, such as --c-primary, instead of internal classes."
+		],
+		"api": [
+			{
+				"name": "provideNgxUi(config)",
+				"text": "Registers the theme: modes, density, radius and token overrides."
+			},
+			{
+				"name": "ThemeService",
+				"text": "Mode, density and radius signals with setMode(), setDensity(), setRadius() and nextTheme()."
+			},
+			{
+				"name": "ModalService.show(options)",
+				"text": "Opens a component in a modal; extra options are passed to it as properties."
+			},
+			{
+				"name": "AlertService",
+				"text": "Shows toast alerts: info, success, warning, error and question."
+			},
+			{
+				"name": "ConfirmService.confirm(options)",
+				"text": "Asks the user to confirm with accept and reject callbacks."
+			},
+			{
+				"name": "ButtonDirective",
+				"text": "button[wbutton] or a[wbutton]: styled native buttons and links."
+			},
+			{
+				"name": "TableComponent",
+				"text": "wtable: sortable, paged data table with row actions."
+			},
+			{
+				"name": "provideStartupTask(name, task)",
+				"text": "Adds work the startup screen waits for before the app is shown."
+			}
+		],
+		"example": "import { AlertService, ConfirmService, provideNgxUi } from '@wawjs/ngx-ui';\n\nexport const appConfig = {\n\tproviders: [\n\t\tprovideNgxUi({\n\t\t\tmode: 'light',\n\t\t\tmodes: ['light', 'dark'],\n\t\t\tdensity: 'comfortable',\n\t\t\tradius: 'rounded',\n\t\t\tlightTokens: { primary: '#2563eb' },\n\t\t}),\n\t],\n};\n\n// In a component\nprivate readonly _alert = inject(AlertService);\nprivate readonly _confirm = inject(ConfirmService);\n\nremove(): void {\n\tthis._confirm.confirm({\n\t\tmessage: 'Delete this project?',\n\t\taccept: () => this._alert.success({ text: 'Project deleted' }),\n\t});\n}"
+	},
+	{
+		"slug": "ngx-crud",
+		"name": "ngx-crud",
+		"group": "Angular",
+		"status": "released",
+		"summary": "Signal-based CRUD collections for API documents with local cache, optimistic updates and an offline mutation queue, plus a reusable CRUD table.",
+		"purpose": "Admin apps on an API ITKP back end repeat the same code for every collection: fetch a page, create, update, delete, keep the list in sync and survive a lost connection. ngx-crud puts that in one base class, CrudService. A feature service extends it with the collection name and gets signals, caching and retries; CrudComponent turns it into a table with edit and delete actions.",
+		"dependencies": [
+			"ngx-core",
+			"ngx-http",
+			"ngx-ui"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-crud",
+		"install": "npm install @wawjs/ngx-crud",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later",
+			"An API with waw-style CRUD routes, such as one built on API ITKP"
+		],
+		"usage": "Add provideNgxCore() and provideNgxCrud() with the API URL. Create a service per collection that extends CrudService with the collection name, then read documents() or getSignal() in components and call create, update and delete.",
+		"current": [
+			"Published on npm as @wawjs/ngx-crud 22.0.17, built from the ngx-packages monorepo.",
+			"Used by the ngx-bos template for its user and file features.",
+			"Only connection failures are retried; rejected mutations roll back their optimistic change and leave the queue.",
+			"getSignal() and the signal helpers are safe inside computed() and effect().",
+			"No unit tests yet; behaviour is checked in the ngx-crud-app demo."
+		],
+		"features": [
+			"CrudService get, fetch, create, update, unique and delete, returning Observables.",
+			"documents and documentSignals signals, with getSignal(), getSignals() and getFieldSignals() for lookups.",
+			"Local cache through StoreService, scoped to the signed-in user with checkUser().",
+			"An offline mutation queue that replays when the network is back.",
+			"Hooks beforeCreate, afterCreate, beforeUpdate, afterUpdate, beforeDelete and afterDelete for collection-specific logic.",
+			"CrudComponent with TableConfig: a paged table with create, edit and delete buttons."
+		],
+		"examples": [
+			"The users page of the ngx-bos admin template.",
+			"A field app that records orders offline and sends them when the connection returns."
+		],
+		"roadmap": [
+			"Add unit tests for the mutation queue, rollback and paging.",
+			"Show a full feature service built on CrudService in the ngx-bos documentation."
+		],
+		"related": [
+			"ngx-http",
+			"ngx-core",
+			"ngx-ui",
+			"ngx-form",
+			"ngx-bos"
+		],
+		"optional": [
+			"Use signalFields in the CRUD config to build field signals for fast lookups."
+		],
+		"api": [
+			{
+				"name": "provideNgxCrud(config)",
+				"text": "Registers the HTTP and network settings used by CRUD services."
+			},
+			{
+				"name": "CrudService<Document>",
+				"text": "Base class for a collection: CRUD calls, signals, cache and offline queue."
+			},
+			{
+				"name": "documents",
+				"text": "A signal with the loaded documents of the collection."
+			},
+			{
+				"name": "getSignal(docOrId)",
+				"text": "A writable signal for one document, created on first use."
+			},
+			{
+				"name": "checkUser(userId)",
+				"text": "Scopes the cached collection to the current user."
+			},
+			{
+				"name": "CrudComponent",
+				"text": "Base for CRUD table pages configured with TableConfig."
+			}
+		],
+		"example": "import { Service } from '@angular/core';\nimport { CrudDocument, CrudService } from '@wawjs/ngx-crud';\n\nexport interface Project extends CrudDocument<Project> {\n\tname: string;\n}\n\n@Service()\nexport class ProjectService extends CrudService<Project> {\n\tconstructor() {\n\t\tsuper({ name: 'project' });\n\t}\n}\n\n// In a component\nreadonly projectService = inject(ProjectService);\nreadonly projects = this.projectService.documents;\n\nngOnInit(): void {\n\tthis.projectService.get().subscribe();\n}\n\nadd(name: string): void {\n\tthis.projectService.create({ name } as Project).subscribe();\n}"
+	},
+	{
+		"slug": "ngx-form",
+		"name": "ngx-form",
+		"group": "Angular",
+		"status": "released",
+		"summary": "Schema-driven dynamic forms for Angular: a JSON form schema, a renderer built on Angular Signal Forms, and promise-based form modals.",
+		"purpose": "Admin panels need many similar forms, and writing each one by hand is slow. ngx-form describes a form as data: a list of components with a name, a key, props and validation flags. FormService turns that schema into a signal form, and the wform component renders it with field templates the app registers once (Input, Select, File and so on). The same schema can open in a modal and resolve a Promise with the submitted values. Schemas can also be stored in the API through the form CRUD service, so admins can edit forms without a release.",
+		"dependencies": [
+			"ngx-core",
+			"ngx-crud",
+			"ngx-http",
+			"ngx-ui"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-form",
+		"install": "npm install @wawjs/ngx-form",
+		"requirements": [
+			"Angular 22 or later, including @angular/forms with Signal Forms",
+			"@wawjs/ngx-core, @wawjs/ngx-crud, @wawjs/ngx-http and @wawjs/ngx-ui 22.0.17 or later",
+			"Node.js 24 and npm 11 or later"
+		],
+		"usage": "Add provideNgxForm() to the app providers. Register a template for each field type with FormService.addTemplateComponent, then render a schema with <wform [config]=\"schema\" (wSubmit)=\"save($event)\" />, or call FormService.modal(schema) to show it in a modal.",
+		"current": [
+			"Published on npm as @wawjs/ngx-form 22.0.17, built from the ngx-packages monorepo.",
+			"Builds one Signal Forms tree per formId and applies the required flag from the schema as a validator.",
+			"FormService extends CrudService for the form collection, so schemas can live in the API.",
+			"Used by the ngx-bos template and by the @wawjs/ngx-bos package for its user, form and file screens.",
+			"Has a demo app, ngx-form-app, in the monorepo."
+		],
+		"features": [
+			"Declarative schema: FormInterface with nested FormComponentInterface items (name, key, props, required, disabled, hidden, disabledWhen).",
+			"Field templates registered by name, so the package never renders raw inputs and the app keeps its own look.",
+			"Promise-based modals: modal() for one or more schemas with buttons, modalDocs() to edit documents as JSON in an Ace field.",
+			"Replaceable modal components and modal service through provideNgxForm config.",
+			"reset(), getProp() and setProp() to change values and field props at runtime."
+		],
+		"examples": [
+			"The ngx-bos admin forms for users, clients and custom form schemas.",
+			"A settings modal that returns the edited values as a Promise."
+		],
+		"roadmap": [
+			"Add Vitest specs for FormService: schema to model, validators, reset and modal resolve.",
+			"Support more validators from the schema than required, such as min, max and pattern.",
+			"Ship a default set of field templates so a new app does not have to register its own first."
+		],
+		"related": [
+			"ngx-ui",
+			"ngx-crud",
+			"ngx-ace",
+			"ngx-tinymce",
+			"ngx-bos"
+		],
+		"optional": [
+			"Register Ace and Tinymce field templates when forms need code or rich text fields."
+		],
+		"api": [
+			{
+				"name": "provideNgxForm(config?)",
+				"text": "Registers the package config; optional appId, modalService and replacement modal components."
+			},
+			{
+				"name": "FormService.form(schema, initial?)",
+				"text": "Returns the signal form for a schema (id, model, form, schema), created once per formId."
+			},
+			{
+				"name": "FormService.modal(schema, buttons?, submition?)",
+				"text": "Opens the schema in a modal and resolves with the submitted values or the current values on close."
+			},
+			{
+				"name": "FormService.addTemplateComponent(name, template)",
+				"text": "Registers the TemplateRef that renders fields of the given component name."
+			},
+			{
+				"name": "FormService.reset(formId, next?)",
+				"text": "Resets a form model to its defaults merged with new values."
+			},
+			{
+				"name": "<wform>",
+				"text": "Standalone renderer: config input, submition input, wChange and wSubmit outputs."
+			},
+			{
+				"name": "FormInterface",
+				"text": "Schema type: formId, title, class and a tree of components."
+			}
+		],
+		"example": "import { Component, inject } from '@angular/core';\nimport { FormComponent, FormInterface, FormService } from '@wawjs/ngx-form';\n\n@Component({\n\tselector: 'app-profile-form',\n\timports: [FormComponent],\n\ttemplate: `<wform [config]=\"schema\" (wSubmit)=\"save($event)\" />`,\n})\nexport class ProfileFormComponent {\n\tprivate readonly _formService = inject(FormService);\n\n\treadonly schema: FormInterface = {\n\t\tformId: 'profile',\n\t\ttitle: 'Profile',\n\t\tcomponents: [\n\t\t\t{ name: 'Input', key: 'name', required: true, props: { label: 'Name' } },\n\t\t\t{ name: 'Input', key: 'email', props: { label: 'Email', type: 'email' } },\n\t\t],\n\t};\n\n\tsave(values: Record<string, unknown>): void {\n\t\tconsole.log(values);\n\t}\n\n\tasync edit(): Promise<void> {\n\t\tconst values = await this._formService.modal<Record<string, unknown>>(this.schema);\n\t\tconsole.log(values);\n\t}\n}"
+	},
+	{
+		"slug": "ngx-socket",
+		"name": "ngx-socket",
+		"group": "Angular",
+		"status": "released",
+		"summary": "A Socket.IO client service for Angular: one configured connection, event listeners that survive reconnects and emits queued until the socket is ready.",
+		"purpose": "Live features such as chats, notifications and dashboards need one socket per app, not one per component. ngx-socket keeps that connection in SocketService, configured with provideNgxSocket(). The app passes in the io factory, so socket.io-client can be loaded lazily and the package does not touch the network during SSR.",
+		"dependencies": [],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-socket",
+		"install": "npm install @wawjs/ngx-socket",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later",
+			"socket.io-client installed by the app, and a Socket.IO server"
+		],
+		"usage": "Add provideNgxSocket() with the socket URL and the io function from socket.io-client. Inject SocketService, subscribe with on() and remove the listener on destroy with the function it returns.",
+		"current": [
+			"Published on npm as @wawjs/ngx-socket 22.0.17, built from the ngx-packages monorepo.",
+			"Configured in the ngx-bos template with a lazily loaded socket.io-client; no ngx-bos screen uses it yet.",
+			"Has no dependency on other framework packages.",
+			"No unit tests yet; behaviour is checked in the ngx-socket-app demo."
+		],
+		"features": [
+			"on(event, callback) returns a function that removes the listener.",
+			"Listeners added before the connection are attached once it opens.",
+			"emit(event, message, room?) queues messages while the socket reconnects.",
+			"setUrl() switches the server at runtime; disconnect() closes the connection.",
+			"SSR-safe: the socket only connects in the browser."
+		],
+		"examples": [
+			"A support chat in an admin app that receives new messages live.",
+			"An order screen in a restaurant that updates when the kitchen marks a dish ready."
+		],
+		"roadmap": [
+			"Use it in a real feature of ngx-bos, such as live notifications.",
+			"Add unit tests with a fake io factory.",
+			"Offer a signal or Observable wrapper for events next to the callback API."
+		],
+		"related": [
+			"ngx-http",
+			"ngx-crud",
+			"ngx-rtc"
+		],
+		"optional": [
+			"Pass Socket.IO client options, such as transports, in socket.opts."
+		],
+		"api": [
+			{
+				"name": "provideNgxSocket(config)",
+				"text": "Registers the socket URL, port, client options and the io factory."
+			},
+			{
+				"name": "SocketService.on(event, callback)",
+				"text": "Listens to an event; returns a function that removes the listener."
+			},
+			{
+				"name": "SocketService.off(event, callback?)",
+				"text": "Removes one listener or every listener of an event."
+			},
+			{
+				"name": "SocketService.emit(event, message, room?)",
+				"text": "Sends a message, queued while the socket is not connected."
+			},
+			{
+				"name": "SocketService.setUrl(url)",
+				"text": "Connects to another server at runtime."
+			},
+			{
+				"name": "SocketService.disconnect()",
+				"text": "Closes the connection."
+			}
+		],
+		"example": "import { DestroyRef, inject } from '@angular/core';\nimport { provideNgxSocket, SocketService } from '@wawjs/ngx-socket';\nimport { io } from 'socket.io-client';\n\nexport const appConfig = {\n\tproviders: [provideNgxSocket({ socket: { url: 'https://api.example.com' }, io })],\n};\n\n// In a component\nprivate readonly _socket = inject(SocketService);\n\nconstructor() {\n\tconst off = this._socket.on('message', (message) => console.log(message));\n\tinject(DestroyRef).onDestroy(off);\n}\n\nsend(text: string): void {\n\tthis._socket.emit('message', { text });\n}"
+	},
+	{
+		"slug": "ngx-datetime",
+		"name": "ngx-datetime",
+		"group": "Angular",
+		"status": "in-progress",
+		"summary": "Date and time helpers for Angular: a TimeService for formatting, time zones and date math, and accessible calendar and date picker components.",
+		"purpose": "Booking forms, reports and schedules need the same date math and a date picker that works with a keyboard. ngx-datetime keeps the math in one TimeService on top of Angular DatePipe and ships a calendar and a picker that follow the WAI-ARIA grid and dialog patterns, with single dates, times and ranges.",
+		"dependencies": [
+			"ngx-core"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-datetime",
+		"install": "npm install @wawjs/ngx-datetime",
+		"requirements": [
+			"Angular 22 or later, with RxJS 7.5 or later",
+			"Node.js 24 and npm 11 or later"
+		],
+		"usage": "Add provideNgxDatetime() with optional format, time zone, locale and first day of week. Inject TimeService for date math, and use ngx-datetime-picker in forms with two-way binding on value.",
+		"current": [
+			"Published on npm as @wawjs/ngx-datetime 22.0.17, built from the ngx-packages monorepo.",
+			"No template or site uses it yet, so it stays in progress.",
+			"The calendar and picker implement keyboard navigation, a focus-trapped panel, Escape to close and focus restore.",
+			"No unit tests yet; behaviour is checked in the ngx-datetime-app demo."
+		],
+		"features": [
+			"formatDate() with a default format and time zone from the config.",
+			"Start and end of day, week, month and year, with a locale-aware first day of week.",
+			"Add and subtract days, months, years, hours, minutes and seconds.",
+			"Differences in days, hours and minutes, isSameDay(), week numbers and leap years.",
+			"ngx-datetime-picker modes: date, time, datetime, date-range and datetime-range, with min, max and disabled dates.",
+			"ngx-datetime-calendar for an inline month grid with single or range selection."
+		],
+		"examples": [
+			"A booking form that picks a check-in and check-out range and blocks taken dates.",
+			"A report filter that sets the current month with startOfMonth() and endOfMonth()."
+		],
+		"roadmap": [
+			"Use the picker in a template, such as the ngx-bos admin forms, to move the package to released.",
+			"Add unit tests for TimeService date math and time zone handling.",
+			"Translate weekday and month names through ngx-translate instead of the config arrays."
+		],
+		"related": [
+			"ngx-form",
+			"ngx-ui",
+			"ngx-core"
+		],
+		"optional": [
+			"Set firstDayOfWeek or sundayFirstRegions in the config to control where weeks start."
+		],
+		"api": [
+			{
+				"name": "provideNgxDatetime(config?)",
+				"text": "Registers default format, time zone, locale, names and first day of week."
+			},
+			{
+				"name": "TimeService.formatDate(date, format?, timezone?)",
+				"text": "Formats a date with Angular DatePipe rules."
+			},
+			{
+				"name": "TimeService.startOfMonth(date) / endOfMonth(date)",
+				"text": "Month boundaries; the same helpers exist for day, week and year."
+			},
+			{
+				"name": "TimeService.addDays(date, days)",
+				"text": "Date arithmetic; similar helpers exist for months, years, hours, minutes and seconds."
+			},
+			{
+				"name": "DatetimePickerComponent",
+				"text": "ngx-datetime-picker: a date, time or range picker bound with [(value)]."
+			},
+			{
+				"name": "DatetimeCalendarComponent",
+				"text": "ngx-datetime-calendar: an inline, keyboard-operable month calendar."
+			}
+		],
+		"example": "import { DatetimePickerComponent, DatetimeRangeValue, provideNgxDatetime, TimeService } from '@wawjs/ngx-datetime';\n\nexport const appConfig = {\n\tproviders: [provideNgxDatetime()],\n};\n\n// In a component (imports: [DatetimePickerComponent])\n// <ngx-datetime-picker mode=\"date-range\" label=\"Stay\" [(value)]=\"stay\" />\nprivate readonly _time = inject(TimeService);\n\nreadonly stay = signal<DatetimeRangeValue>({\n\tstart: this._time.startOfMonth(new Date()),\n\tend: this._time.endOfMonth(new Date()),\n});\n\nlabel(date: Date): string {\n\treturn this._time.formatDate(date, 'd MMMM y');\n}"
+	},
+	{
+		"slug": "ngx-map",
+		"name": "ngx-map",
+		"group": "Angular",
+		"status": "in-progress",
+		"summary": "Google Maps and address search for Angular: a map component, an address field with autocomplete and a geocoding service over a Photon API.",
+		"purpose": "Business apps often need a delivery address or a point on a map. ngx-map wraps @angular/google-maps in a lib-map component with markers and click-to-place, and adds lib-address: a search field that suggests addresses as the user types and can open a map picker. Address lookups go through a Photon-compatible endpoint (by default /api/proton on your own API), so the app does not need a paid geocoding key. The map remembers the last user location in localStorage.",
+		"dependencies": [
+			"ngx-core",
+			"ngx-http",
+			"ngx-ui"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-map",
+		"install": "npm install @wawjs/ngx-map",
+		"requirements": [
+			"Angular 22 or later with @angular/google-maps",
+			"The Google Maps JavaScript API loaded by the app, with its own key",
+			"A Photon-compatible geocoding endpoint, by default /api/proton on the back end",
+			"@wawjs/ngx-core, @wawjs/ngx-http and @wawjs/ngx-ui 22.0.17 or later"
+		],
+		"usage": "Install the package with @angular/google-maps and load the Google Maps script in the app. Add provideNgxMap({ photonUrl }) to the providers, then use <lib-map> to show markers and <lib-address [(address)]=\"address\"> for address input.",
+		"current": [
+			"Published on npm as @wawjs/ngx-map 22.0.17, built from the ngx-packages monorepo, with a demo app ngx-map-app.",
+			"lib-map renders markers, emits clicks and selected markers, and can place a marker on click.",
+			"lib-address suggests addresses from Photon and returns a structured GeoAddress (street, city, region, zip, country, lat, lng).",
+			"Geolocation and localStorage access are guarded for SSR and locked-down browsers.",
+			"No template or site imports it yet: ngx-bos lists it in package.json but does not use it."
+		],
+		"features": [
+			"MapComponent (lib-map): center, zoom, size, markers, placeMarkerOnClick, markerSelected and mapClick.",
+			"AddressComponent (lib-address): two-way address model, wChange output and a labeled map picker button.",
+			"MapService: getPredictions, reverseGeocode and reverseGeoAddress over a Photon endpoint.",
+			"Config: photonUrl, predictionLimit, lastCenterStorageKey and resolveUserLocation."
+		],
+		"examples": [
+			"A delivery address field in an order form.",
+			"A list of stores or venues shown as markers on one map."
+		],
+		"roadmap": [
+			"Use it in a real app (an ngx-bos customer or order screen) or drop it from the ngx-bos dependencies.",
+			"Move markers from the deprecated google.maps.Marker (MapMarker) to advanced markers.",
+			"Document the expected /api/proton proxy on the API side and add a waw module for it.",
+			"Add Vitest specs for MapService address mapping."
+		],
+		"related": [
+			"ngx-ui",
+			"ngx-http",
+			"ngx-form"
+		],
+		"optional": [
+			"Set resolveUserLocation to false to skip the browser geolocation prompt."
+		],
+		"api": [
+			{
+				"name": "provideNgxMap(config?)",
+				"text": "Sets photonUrl, predictionLimit, lastCenterStorageKey and resolveUserLocation."
+			},
+			{
+				"name": "<lib-map>",
+				"text": "Google map with center, zoom, height, width, markers and placeMarkerOnClick inputs, mapClick and markerSelected outputs."
+			},
+			{
+				"name": "<lib-address>",
+				"text": "Address search field with a two-way address model, label, placeholder and a wChange output."
+			},
+			{
+				"name": "MapService.getPredictions(text)",
+				"text": "Returns up to predictionLimit GeoAddress suggestions for the typed text."
+			},
+			{
+				"name": "MapService.reverseGeoAddress(lat, lng)",
+				"text": "Returns the nearest GeoAddress for a point, or null."
+			},
+			{
+				"name": "GeoAddress",
+				"text": "Address type: address, street, city, district, region, zip, country, lat and lng."
+			}
+		],
+		"example": "import { Component, signal } from '@angular/core';\nimport { AddressComponent, GeoAddress, LibMapMarker, MapComponent } from '@wawjs/ngx-map';\n\n@Component({\n\tselector: 'app-delivery',\n\timports: [MapComponent, AddressComponent],\n\ttemplate: `\n\t\t<lib-address label=\"Delivery address\" (wChange)=\"pick($event)\" />\n\t\t<lib-map [center]=\"center()\" [markers]=\"markers()\" height=\"320px\" />\n\t`,\n})\nexport class DeliveryComponent {\n\treadonly center = signal({ lat: 48.6845, lng: 26.5853 });\n\treadonly markers = signal<LibMapMarker[]>([]);\n\n\tpick(address: GeoAddress): void {\n\t\tconst position = { lat: address.lat, lng: address.lng };\n\t\tthis.center.set(position);\n\t\tthis.markers.set([{ id: 'delivery', position, title: address.address }]);\n\t}\n}"
+	},
+	{
+		"slug": "ngx-rtc",
+		"name": "ngx-rtc",
+		"group": "Angular",
+		"status": "in-progress",
+		"summary": "A small WebRTC helper for Angular: one service for the camera and microphone stream and for peer connections with offers, answers and ICE candidates.",
+		"purpose": "Video calls need the same WebRTC steps every time: get the local stream, create a peer per participant, exchange an offer and an answer, add ICE candidates and clean up. RtcService keeps those steps in one SSR-safe place and tracks peers by id. Signaling is left to the app, for example over ngx-socket.",
+		"dependencies": [],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-rtc",
+		"install": "npm install @wawjs/ngx-rtc",
+		"requirements": [
+			"Angular 22 or later",
+			"A browser with WebRTC and camera and microphone permission",
+			"A signaling channel of your own, such as Socket.IO through ngx-socket"
+		],
+		"usage": "Add provideNgxRtc() to the providers. Call initLocalStream() to get the camera and microphone, createPeer(id) for each participant, then send the result of createOffer or createAnswer through your signaling channel and pass the other side's answer and candidates back in.",
+		"current": [
+			"Published on npm as @wawjs/ngx-rtc 22.0.17, built from the ngx-packages monorepo, with a demo app ngx-rtc-app.",
+			"RtcService covers local stream, peer creation, offer, answer, remote answer, ICE candidates and cleanup.",
+			"Every browser call throws or returns early during SSR.",
+			"Not used by any template or site yet."
+		],
+		"features": [
+			"One local MediaStream shared by all peers.",
+			"Peers stored by id; creating a peer with the same id closes the old one first.",
+			"closePeer(id) and closeAll(), which also stops the local tracks."
+		],
+		"examples": [
+			"A one-to-one video call with signaling over ngx-socket."
+		],
+		"roadmap": [
+			"Add config for ICE servers (STUN and TURN) and media constraints; today it always asks for video and audio and uses no ICE servers.",
+			"Expose remote streams and connection state as signals.",
+			"Ship a signaling helper for ngx-socket and a working call example.",
+			"Add Vitest specs with mocked RTCPeerConnection."
+		],
+		"related": [
+			"ngx-socket"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "provideNgxRtc()",
+				"text": "Registers the package; the config has no options yet."
+			},
+			{
+				"name": "RtcService.initLocalStream()",
+				"text": "Asks for camera and microphone once and returns the shared MediaStream."
+			},
+			{
+				"name": "RtcService.createPeer(id)",
+				"text": "Creates an RTCPeerConnection for the id and adds the local tracks."
+			},
+			{
+				"name": "RtcService.createOffer(id)",
+				"text": "Creates an offer, sets it as the local description and returns it."
+			},
+			{
+				"name": "RtcService.createAnswer(id, offer)",
+				"text": "Applies the remote offer and returns the local answer."
+			},
+			{
+				"name": "RtcService.setRemoteAnswer(id, answer)",
+				"text": "Applies the answer from the other side."
+			},
+			{
+				"name": "RtcService.addIceCandidate(id, candidate)",
+				"text": "Adds an ICE candidate to the peer and logs a warning if it fails."
+			},
+			{
+				"name": "RtcService.closeAll()",
+				"text": "Closes all peers and stops the local stream."
+			}
+		],
+		"example": "import { Service, inject } from '@angular/core';\nimport { RtcService } from '@wawjs/ngx-rtc';\n\n@Service()\nexport class CallService {\n\tprivate readonly _rtc = inject(RtcService);\n\n\tasync call(peerId: string, send: (offer: RTCSessionDescriptionInit) => void): Promise<void> {\n\t\tawait this._rtc.initLocalStream();\n\t\tconst peer = await this._rtc.createPeer(peerId);\n\t\tpeer.ontrack = (event) => console.log('remote stream', event.streams[0]);\n\t\tsend(await this._rtc.createOffer(peerId));\n\t}\n\n\tasync onAnswer(peerId: string, answer: RTCSessionDescriptionInit): Promise<void> {\n\t\tawait this._rtc.setRemoteAnswer(peerId, answer);\n\t}\n\n\thangUp(): void {\n\t\tthis._rtc.closeAll();\n\t}\n}"
+	},
+	{
+		"slug": "ngx-ace",
+		"name": "ngx-ace",
+		"group": "Angular",
+		"status": "released",
+		"summary": "The Ace code editor for Angular: a component with a two-way value, a directive for direct control and lazy loading of modes and themes.",
+		"purpose": "Admin screens sometimes need to edit code, JSON or templates. ngx-ace loads ace-builds only in the browser, so pages still prerender, and loads each language mode and theme only when it is first used. The ace component binds the text with [(value)]; the [ace] directive gives full access to the editor instance.",
+		"dependencies": [],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-ace",
+		"install": "npm install @wawjs/ngx-ace",
+		"requirements": [
+			"Angular 22 or later",
+			"ace-builds, installed with the package"
+		],
+		"usage": "Add provideNgxAce({ mode, theme }) to the providers for app-wide defaults. Put <ace [(value)]=\"code\" mode=\"javascript\" /> in a template. For other languages, register a loader with registerAceMode before the editor first uses it.",
+		"current": [
+			"Published on npm as @wawjs/ngx-ace 22.0.17, built from the ngx-packages monorepo, with a demo app ngx-ace-app.",
+			"Used by the ngx-bos template, which registers its Ace modes and themes at startup, and by the Ace form field in @wawjs/ngx-bos.",
+			"Ships loaders for the text and javascript modes and the github and clouds themes.",
+			"Returns null instead of loading Ace on the server."
+		],
+		"features": [
+			"AceComponent (ace): value model, mode, theme, readOnly, disabled, config and ariaLabel inputs.",
+			"AceDirective ([ace]) for direct use of the editor instance.",
+			"Editor events as outputs: change, blur, focus, copy, paste and cursor, selection and session changes.",
+			"registerAceMode and registerAceTheme for lazy, per-language loading."
+		],
+		"examples": [
+			"Editing documents as JSON in the ngx-form modalDocs dialog.",
+			"A code field in an admin form."
+		],
+		"roadmap": [
+			"Widen the component mode and theme input types beyond text, javascript, github and clouds, so registered modes type-check.",
+			"Replace the any types around the Ace instance with the ace-builds types.",
+			"Add Vitest specs for the loader."
+		],
+		"related": [
+			"ngx-form",
+			"ngx-tinymce",
+			"ngx-bos"
+		],
+		"optional": [
+			"Pass useWorker: false in the config when the app does not serve Ace worker files."
+		],
+		"api": [
+			{
+				"name": "provideNgxAce(config?)",
+				"text": "Sets default Ace options for every editor; provideAce is an alias."
+			},
+			{
+				"name": "<ace>",
+				"text": "Editor component with a two-way value and mode, theme, readOnly, disabled and ariaLabel inputs."
+			},
+			{
+				"name": "[ace]",
+				"text": "Directive that creates the editor on any element and exposes the same inputs and events."
+			},
+			{
+				"name": "registerAceMode(mode, loader)",
+				"text": "Registers a dynamic import for a language mode, loaded on first use."
+			},
+			{
+				"name": "registerAceTheme(theme, loader)",
+				"text": "Registers a dynamic import for a theme, loaded on first use."
+			},
+			{
+				"name": "AceConfigInterface",
+				"text": "The Ace editor options accepted by the provider and the config input."
+			}
+		],
+		"example": "import { Component, signal } from '@angular/core';\nimport { AceComponent, registerAceMode } from '@wawjs/ngx-ace';\n\nregisterAceMode('json', () => import('ace-builds/src-noconflict/mode-json'));\n\n@Component({\n\tselector: 'app-script-editor',\n\timports: [AceComponent],\n\ttemplate: `<ace [(value)]=\"code\" mode=\"javascript\" theme=\"github\" ariaLabel=\"Script\" />`,\n})\nexport class ScriptEditorComponent {\n\treadonly code = signal('console.log(\"Hello\");');\n}"
+	},
+	{
+		"slug": "ngx-fabric",
+		"name": "ngx-fabric",
+		"group": "Angular",
+		"status": "released",
+		"summary": "Fabric.js canvas for Angular, plus a ready image crop editor in a modal that returns a base64 image.",
+		"purpose": "Avatars, product photos and banners need cropping before upload. ngx-fabric gives a fabric component and directive for canvas work, and a crop editor that can move, zoom, rotate, flip and skew the photo inside a fixed frame, with undo and redo. The editor opens through FabricCropModalService and calls onCrop with the result. injectFabricCropModalService loads the editor code only when the user opens it.",
+		"dependencies": [
+			"ngx-ui"
+		],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-fabric",
+		"install": "npm install @wawjs/ngx-fabric",
+		"requirements": [
+			"Angular 22 or later",
+			"@wawjs/ngx-ui 22.0.17 or later, for the modal",
+			"fabric 7, installed with the package"
+		],
+		"usage": "Get a lazy opener with injectFabricCropModalService() in a field initializer. When the user picks a photo, await it and call open({ image, aspectRatio, onCrop }). Use result.base64 to upload or show the cropped image.",
+		"current": [
+			"Published on npm as @wawjs/ngx-fabric 22.0.17, built from the ngx-packages monorepo, with a demo app ngx-fabric-app.",
+			"Used by webart.work for avatar cropping and by the file field in @wawjs/ngx-bos.",
+			"The crop result is rendered from the canvas, so rotation and skew are kept in the output.",
+			"All toolbar strings can be replaced through labels, so the editor can be translated."
+		],
+		"features": [
+			"FabricComponent (fabric) and FabricDirective for canvas work with data, zoom, size and mouse and drag events.",
+			"Crop editor: move, zoom, rotate 90 degrees, flip, skew, undo, redo and keyboard control.",
+			"Output options: aspectRatio, format (png, jpeg, webp), quality, outputWidth, outputHeight and maxEdge.",
+			"Toolbar groups (rotate, flip, skew, history) can be turned off with tools."
+		],
+		"examples": [
+			"A square avatar crop on a profile page.",
+			"Cropping product images to a fixed size before upload."
+		],
+		"roadmap": [
+			"Remove the deprecated FabricCropResult.source field in the next major line.",
+			"Add Vitest specs for the crop output size and format logic."
+		],
+		"related": [
+			"ngx-ui",
+			"ngx-bos"
+		],
+		"optional": [
+			"Pass labels with translated strings when the app is not in English."
+		],
+		"api": [
+			{
+				"name": "provideNgxFabric(config?)",
+				"text": "Sets default Fabric canvas options; provideFabric is an alias."
+			},
+			{
+				"name": "injectFabricCropModalService()",
+				"text": "Returns a function that lazily loads FabricCropModalService on first call."
+			},
+			{
+				"name": "FabricCropModalService.open(options)",
+				"text": "Opens the crop editor in an ngx-ui modal and returns the Modal handle."
+			},
+			{
+				"name": "FabricCropModalOptions",
+				"text": "image, title, aspectRatio, format, quality, output size, maxEdge, tools, labels, onCrop and onCancel."
+			},
+			{
+				"name": "FabricCropResult",
+				"text": "The cropped image: base64, format, width and height."
+			},
+			{
+				"name": "<fabric>",
+				"text": "Canvas component with data, zoom, width, height and disabled inputs and canvas events."
+			}
+		],
+		"example": "import { Component } from '@angular/core';\nimport { FabricCropResult, injectFabricCropModalService } from '@wawjs/ngx-fabric';\n\n@Component({\n\tselector: 'app-avatar-picker',\n\ttemplate: `<input type=\"file\" accept=\"image/*\" (change)=\"pick($event)\" aria-label=\"Avatar\" />`,\n})\nexport class AvatarPickerComponent {\n\tprivate readonly _cropper = injectFabricCropModalService();\n\n\tasync pick(event: Event): Promise<void> {\n\t\tconst file = (event.target as HTMLInputElement).files?.[0];\n\t\tif (!file) return;\n\n\t\tconst cropper = await this._cropper();\n\t\tcropper.open({\n\t\t\timage: file,\n\t\t\ttitle: 'Crop your avatar',\n\t\t\taspectRatio: 1,\n\t\t\tformat: 'webp',\n\t\t\tmaxEdge: 512,\n\t\t\tonCrop: (result: FabricCropResult) => console.log(result.base64),\n\t\t});\n\t}\n}"
+	},
+	{
+		"slug": "ngx-tinymce",
+		"name": "ngx-tinymce",
+		"group": "Angular",
+		"status": "released",
+		"summary": "The TinyMCE rich text editor for Angular as a form control, loaded from your own assets only in the browser.",
+		"purpose": "Content editors need rich text for articles, product descriptions and emails. The tinymce component implements ControlValueAccessor, so it works with Angular forms, and loads the TinyMCE script from a URL you control instead of the TinyMCE cloud. Defaults for every editor come from the provider; each instance can override them.",
+		"dependencies": [],
+		"version": "22.0.17",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-packages",
+		"packageId": "@wawjs/ngx-tinymce",
+		"install": "npm install @wawjs/ngx-tinymce",
+		"requirements": [
+			"Angular 22 or later with @angular/forms",
+			"The TinyMCE files served by the app, by default from ./assets/tinymce/tinymce.min.js"
+		],
+		"usage": "Copy the TinyMCE build into the app assets. Add provideNgxTinymce({ baseURL, fileName, config }) to the providers, then bind <tinymce [(ngModel)]=\"html\" /> or use it with a form control.",
+		"current": [
+			"Published on npm as @wawjs/ngx-tinymce 22.0.17, built from the ngx-packages monorepo, with a demo app ngx-tinymce-app.",
+			"Used by the ngx-bos template and by the Tinymce form field in @wawjs/ngx-bos.",
+			"Does not bundle TinyMCE: the app serves the script and the package injects it on first use."
+		],
+		"features": [
+			"TinymceComponent (tinymce) as a ControlValueAccessor with placeholder, inline, disabled, delay, ariaLabel and loading inputs.",
+			"ready output with the editor instance.",
+			"Provider defaults (baseURL, fileName, config, delay) merged with a per-instance config input.",
+			"Switches between design and readonly mode when disabled changes."
+		],
+		"examples": [
+			"An article body field in an admin panel."
+		],
+		"roadmap": [
+			"Support Angular Signal Forms directly, as ngx-form already does.",
+			"Document which TinyMCE versions and licenses are supported for self-hosting.",
+			"Add Vitest specs for config merging and script loading."
+		],
+		"related": [
+			"ngx-ace",
+			"ngx-form",
+			"ngx-bos"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "provideNgxTinymce(config?)",
+				"text": "Sets baseURL, fileName, default editor config and delay; provideTinymce is an alias."
+			},
+			{
+				"name": "<tinymce>",
+				"text": "Rich text form control with config, placeholder, inline, disabled, delay, ariaLabel and loading inputs."
+			},
+			{
+				"name": "ready",
+				"text": "Output that emits the TinyMCE editor once it is initialized."
+			},
+			{
+				"name": "TinymceConfig",
+				"text": "Provider config type: baseURL, fileName, config and delay."
+			},
+			{
+				"name": "TINYMCE_CONFIG",
+				"text": "Injection token holding the provider config."
+			}
+		],
+		"example": "// app.config.ts\nimport { provideNgxTinymce } from '@wawjs/ngx-tinymce';\n\nexport const appConfig = {\n\tproviders: [\n\t\tprovideNgxTinymce({\n\t\t\tbaseURL: '/assets/tinymce/',\n\t\t\tfileName: 'tinymce.min.js',\n\t\t\tconfig: { menubar: false },\n\t\t}),\n\t],\n};\n\n// article-editor.component.ts\nimport { Component } from '@angular/core';\nimport { FormsModule } from '@angular/forms';\nimport { TinymceComponent } from '@wawjs/ngx-tinymce';\n\n@Component({\n\tselector: 'app-article-editor',\n\timports: [FormsModule, TinymceComponent],\n\ttemplate: `<tinymce [(ngModel)]=\"body\" placeholder=\"Write the article\" ariaLabel=\"Article\" />`,\n})\nexport class ArticleEditorComponent {\n\tbody = '<p>Hello</p>';\n}"
+	},
+	{
+		"slug": "ngx-prime",
+		"name": "ngx-prime",
+		"group": "Angular",
+		"status": "released",
+		"summary": "An MIT-licensed Angular 22 UI library with about 90 components, continued from the last open PrimeNG v21 code and styled by css-prime.",
+		"purpose": "When PrimeNG stopped being MIT-licensed after v21, Web Art Work kept the v21.1.9 code and moved it to Angular 22 as ngx-prime. It gives Angular apps a full component set (tables, forms, overlays, menus, charts) without a license change later. Its versions follow Angular: ngx-prime 22 is for Angular 22. It is the larger alternative to ngx-ui.",
+		"dependencies": [
+			"css-prime"
+		],
+		"version": "22.0.6",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-prime",
+		"packageId": "@wawjs/ngx-prime",
+		"install": "npm install @wawjs/ngx-prime @wawjs/css-prime-themes",
+		"requirements": [
+			"Angular 22.1 (core, common, forms, router, platform-browser)",
+			"@angular/cdk and @angular/aria 22.1",
+			"RxJS 7",
+			"A theme preset from @wawjs/css-prime-themes"
+		],
+		"usage": "Add provideNgxPrime with a theme preset to app.config.ts, then import each component from its own entry point, for example @wawjs/ngx-prime/button, into the standalone components that use it.",
+		"current": [
+			"Published on npm as @wawjs/ngx-prime 22.0.6 for Angular 22.1.",
+			"About 90 component entry points, from accordion and table to tree and toast.",
+			"Inputs and outputs moved to input(), output() and model(); host listeners moved to host metadata.",
+			"Eleven native-element directives added as the start of the v23 deprecation track.",
+			"Some components use @angular/aria patterns (accordion, listbox, menu, selectbutton, tabs, toolbar).",
+			"@wawjs/ngx-prime-mcp 22.0.6 gives coding agents the component reference.",
+			"No App ITKP template uses it yet; ngx-default, ngx-bos and ngx-horeca use ngx-ui."
+		],
+		"features": [
+			"Data: table with sorting, filters, paging, selection and virtual scroll; tree, treetable, dataview, paginator.",
+			"Forms: inputtext, select, multiselect, autocomplete, datepicker, inputnumber, password, checkbox, toggleswitch and more.",
+			"Overlays: dialog, drawer, popover, confirmdialog, confirmpopup, toast and tooltip.",
+			"Menus and navigation: menubar, megamenu, tieredmenu, breadcrumb, tabs, stepper.",
+			"Themes from css-prime presets, with dark mode, CSS layers and pass-through attributes on every part.",
+			"Standalone imports per component, so an app ships only what it uses."
+		],
+		"examples": [
+			"An admin screen with a filterable data table and a dialog form.",
+			"Toast messages and confirm dialogs shared across a whole app."
+		],
+		"roadmap": [
+			"Finish deprecating the components that native-element directives replace (v23 track).",
+			"Adopt @angular/aria in more components and run a WCAG 2.2 AA sweep.",
+			"Fix the docs that still say npm install ngx-prime instead of @wawjs/ngx-prime.",
+			"Build the ngx-ui-kit adapter so an app can switch between ngx-ui and ngx-prime."
+		],
+		"related": [
+			"css-prime",
+			"ngx-ui",
+			"vue-prime",
+			"react-prime"
+		],
+		"optional": [
+			"quill: needed only by the editor component.",
+			"chart.js: needed only by the chart component.",
+			"@wawjs/ngx-prime-mcp: component reference for coding agents."
+		],
+		"api": [
+			{
+				"name": "provideNgxPrime(config)",
+				"text": "Sets the theme, ripple, translations, z-index and input variant for the whole app."
+			},
+			{
+				"name": "@wawjs/ngx-prime/<component>",
+				"text": "One entry point per component, for example button, table, dialog or select."
+			},
+			{
+				"name": "MessageService",
+				"text": "Adds and clears toast messages from any part of the app."
+			},
+			{
+				"name": "ConfirmationService",
+				"text": "Opens confirm dialogs and popups from code."
+			},
+			{
+				"name": "DialogService",
+				"text": "Opens a component inside a dynamic dialog."
+			},
+			{
+				"name": "pt and unstyled inputs",
+				"text": "Pass attributes to inner elements or drop the theme styles of a component."
+			}
+		],
+		"example": "// app.config.ts\nimport { ApplicationConfig } from '@angular/core';\nimport { provideNgxPrime } from '@wawjs/ngx-prime/config';\nimport { MessageService } from '@wawjs/ngx-prime/api';\nimport Aura from '@wawjs/css-prime-themes/aura';\n\nexport const appConfig: ApplicationConfig = {\n\tproviders: [provideNgxPrime({ theme: { preset: Aura } }), MessageService]\n};\n\n// save.component.ts\nimport { Component, inject } from '@angular/core';\nimport { ButtonModule } from '@wawjs/ngx-prime/button';\nimport { ToastModule } from '@wawjs/ngx-prime/toast';\n\n@Component({\n\tselector: 'app-save',\n\timports: [ButtonModule, ToastModule],\n\ttemplate: `<p-toast /><p-button label=\"Save\" (onClick)=\"save()\" />`\n})\nexport class SaveComponent {\n\tprivate readonly messages = inject(MessageService);\n\n\tsave(): void {\n\t\tthis.messages.add({ severity: 'success', summary: 'Saved' });\n\t}\n}"
+	},
+	{
+		"slug": "ngx-default",
+		"name": "ngx-default",
+		"group": "Angular",
+		"status": "released",
+		"summary": "The support package of the ngx-default site template: SEO helpers for route meta, canonical URLs and title suffixes.",
+		"purpose": "The ngx-default template is a prerendered business site. Code that every site built from it needs, but that is not page design, lives in this package so sites can update it with npm. Today that is SEO: building route meta from a company profile with per-page overrides, and keeping the canonical link and URL tags in sync with the router. Pages, content and styles stay in the app.",
+		"dependencies": [
+			"ngx-core"
+		],
+		"version": "22.0.5",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-default",
+		"packageId": "@wawjs/ngx-default",
+		"install": "npm install @wawjs/ngx-default",
+		"requirements": [
+			"Angular 22 with @angular/router and @angular/platform-browser",
+			"@wawjs/ngx-core 22.0.9 or later, for MetaService and route meta"
+		],
+		"usage": "Add provideNgxDefaultSeo({ siteUrl }) to the providers, build each route's data.meta with buildRouteMeta(profile, path), and call CanonicalService.initialize() once from the root component.",
+		"current": [
+			"Published on npm as @wawjs/ngx-default 22.0.5; the source lives in projects/ngx-default of the template repository.",
+			"Used by the ngx-default template in app.config.ts, app.routes.ts, the root component and its company SEO service.",
+			"Ships AI guidance for agents (architecture, SEO, content pages and decision records) with the package."
+		],
+		"features": [
+			"buildRouteMeta: title, description, image and robots for a path from the company profile and its page overrides.",
+			"CanonicalService: updates the canonical link and URL meta after every navigation.",
+			"URL and title helpers: buildCanonicalUrl, buildAbsoluteUrl, buildSeoTitleSuffix and stripTitleSuffix."
+		],
+		"examples": [
+			"A company site generated from ngx-default with SEO text per page in its company profile."
+		],
+		"roadmap": [
+			"Move more shared site code from the template into the package as sites need it, such as sitemap generation.",
+			"Add Vitest specs for the SEO utilities."
+		],
+		"related": [
+			"ngx-core",
+			"ngx-horeca",
+			"ngx-ui",
+			"ngx-translate"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "provideNgxDefaultSeo({ siteUrl })",
+				"text": "Sets the site origin used for canonical and absolute URLs."
+			},
+			{
+				"name": "CanonicalService.initialize()",
+				"text": "Starts keeping the canonical link in sync with the current route."
+			},
+			{
+				"name": "buildRouteMeta(profile, path)",
+				"text": "Returns the route data.meta for a path from the profile defaults and page overrides."
+			},
+			{
+				"name": "buildCanonicalUrl(siteUrl, url)",
+				"text": "Joins the site origin and a route URL into a canonical URL."
+			},
+			{
+				"name": "buildAbsoluteUrl(siteUrl, value)",
+				"text": "Turns a relative path, such as an image, into an absolute URL."
+			},
+			{
+				"name": "DefaultSeoProfile",
+				"text": "Profile shape: name, siteUrl, defaultSeo and pageSeo."
+			}
+		],
+		"example": "import { Routes } from '@angular/router';\nimport { buildRouteMeta, DefaultSeoProfile, provideNgxDefaultSeo } from '@wawjs/ngx-default';\n\nconst profile: DefaultSeoProfile = {\n\tname: 'My Company',\n\tsiteUrl: 'https://example.com',\n\tdefaultSeo: { title: 'My Company', description: 'What we do', image: '/assets/og.png', robots: 'index, follow' },\n\tpageSeo: { '/contacts': { title: 'Contacts' } },\n};\n\nexport const routes: Routes = [\n\t{\n\t\tpath: 'contacts',\n\t\tloadComponent: () => import('./pages/contacts/contacts.component').then((m) => m.ContactsComponent),\n\t\tdata: { meta: buildRouteMeta(profile, '/contacts') },\n\t},\n];\n\nexport const seoProviders = [provideNgxDefaultSeo({ siteUrl: profile.siteUrl })];"
+	},
+	{
+		"slug": "ngx-bos",
+		"name": "ngx-bos",
+		"group": "Angular",
+		"status": "released",
+		"summary": "The support package of the ngx-bos business app template: config, users and roles, guards, file uploads, form field components and admin pages for CRM apps.",
+		"purpose": "ngx-bos is a browser-only CRM and business operating system template. The parts every BOS app repeats live in this package: the signed-in user and roles, route guards, user and client admin pages, a file library with crop, the form schema pages and the field components (Input, Select, File, Button, Ace, Tinymce) that ngx-form renders. Each business app keeps its own routes, dashboards, entities and branding.",
+		"dependencies": [
+			"ngx-core",
+			"ngx-crud",
+			"ngx-ace",
+			"ngx-fabric",
+			"ngx-form",
+			"ngx-http",
+			"ngx-tinymce",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"version": "22.0.7",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-bos",
+		"packageId": "@wawjs/ngx-bos",
+		"install": "npm install @wawjs/ngx-bos",
+		"requirements": [
+			"Angular 22 with @angular/cdk, @angular/forms and @angular/router",
+			"The @wawjs/ngx-* packages listed in its peer dependencies, and libphonenumber-js",
+			"An API ITKP back end with user, file and form endpoints"
+		],
+		"usage": "Add ngxBosProvide({ appId, url, roles, userForm }) to the providers, protect routes with authenticatedGuard, guestGuard and adminsGuard, and mount filesRoutes, formsRoutes and the users and clients routes in the app's route table.",
+		"current": [
+			"Published on npm as @wawjs/ngx-bos 22.0.7; the source lives in projects/ngx-bos of the template repository.",
+			"Used by the ngx-bos template for config, the user service, form components and admin pages.",
+			"UserService extends CrudService and handles the current user, roles, profile updates, password change and logout.",
+			"The file field crops images with ngx-fabric before upload."
+		],
+		"features": [
+			"ngxBosProvide (alias provideNgxBos) with appId, url, cdnUrl, roles, userFields, userForm, signPath, profilePath and defaultUserThumb.",
+			"Functional guards: authenticatedGuard, guestGuard and adminsGuard.",
+			"Admin pages with routes: users, clients, files, forms and a single form editor.",
+			"Form field components for ngx-form: Input, Select, File, Button, Ace and Tinymce, listed in FORM_COMPONENTS.",
+			"UserSelectorComponent, FileSelectorComponent, UserPreviewComponent and a phone formatting pipe."
+		],
+		"examples": [
+			"A CRM with customers, orders, products and tasks built from the ngx-bos template."
+		],
+		"roadmap": [
+			"Replace APP_INITIALIZER in the package form component registration with provideAppInitializer, as the template already does.",
+			"Update the README package line (it still says 22.0.6).",
+			"Add Vitest specs for UserService roles and the guards."
+		],
+		"related": [
+			"ngx-form",
+			"ngx-crud",
+			"ngx-fabric",
+			"ngx-ace",
+			"ngx-tinymce",
+			"ngx-ui"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "ngxBosProvide(config?)",
+				"text": "Registers the BOS config; unset fields fall back to DEFAULT_NGX_BOS_CONFIG. provideNgxBos is an alias."
+			},
+			{
+				"name": "UserService",
+				"text": "Current user signal, users list, role(), hasAnyRole(), updateMe(), changePassword() and logout()."
+			},
+			{
+				"name": "authenticatedGuard, guestGuard, adminsGuard",
+				"text": "Functional route guards for signed-in users, guests and admins."
+			},
+			{
+				"name": "filesRoutes, formsRoutes",
+				"text": "Ready route arrays for the file library and the form schema admin."
+			},
+			{
+				"name": "FORM_COMPONENTS, FORM_TEMPLATE_COMPONENTS",
+				"text": "Names and components of the built-in ngx-form field types."
+			},
+			{
+				"name": "NGX_BOS_CONFIG",
+				"text": "Injection token with the resolved BOS config."
+			}
+		],
+		"example": "import { ApplicationConfig } from '@angular/core';\nimport { provideRouter, Routes } from '@angular/router';\nimport { adminsGuard, authenticatedGuard, filesRoutes, formsRoutes, ngxBosProvide } from '@wawjs/ngx-bos';\n\nconst routes: Routes = [\n\t{ path: 'files', canActivate: [authenticatedGuard], children: filesRoutes },\n\t{ path: 'forms', canActivate: [adminsGuard], children: formsRoutes },\n];\n\nexport const appConfig: ApplicationConfig = {\n\tproviders: [\n\t\tprovideRouter(routes),\n\t\tngxBosProvide({\n\t\t\tappId: 'my-crm',\n\t\t\turl: 'https://api.example.com',\n\t\t\troles: ['manager', 'operator'],\n\t\t}),\n\t],\n};"
+	},
+	{
+		"slug": "ngx-horeca",
+		"name": "ngx-horeca",
+		"group": "Angular",
+		"status": "released",
+		"summary": "The support package of the ngx-horeca site template: typed content services for menus, dishes, events, rooms, offers and other hospitality data.",
+		"purpose": "ngx-horeca is a prerendered site template for restaurants, cafes, hotels, venues and spas. This package holds the content model those sites share: interfaces and signal services for articles, discounts, dishes and dish categories, events, exhibits, jobs, products, staff profiles, questions, quests, reviews, rooms and rules. Each service takes fallback data from the app, can load extra translations in the browser, and exposes its items as signals. Pages and design stay in the app.",
+		"dependencies": [
+			"ngx-translate"
+		],
+		"version": "22.0.4",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/ngx-horeca",
+		"packageId": "@wawjs/ngx-horeca",
+		"install": "npm install @wawjs/ngx-horeca",
+		"requirements": [
+			"Angular 22",
+			"@wawjs/ngx-translate 22.0.9 or later, for per-feature translations"
+		],
+		"usage": "At startup, seed each service with the app's local data, for example DishService.setFallbackDishes(dishes). Pages then read signals such as dishService.dishes() and use the dish utilities to build menu sections.",
+		"current": [
+			"Published on npm as @wawjs/ngx-horeca 22.0.4; the source lives in projects/ngx-horeca of the template repository.",
+			"Used across the ngx-horeca template: about 30 files import it, and its content service seeds all fourteen services at startup.",
+			"Favorite dishes are stored in localStorage only in the browser and hydrated after the first render, so prerendered markup matches."
+		],
+		"features": [
+			"Fourteen content features, each with an interface and a signal service: Article, Discount, Dish, DishCategory, EventItem, Exhibit, Job, Product, Profile, Question, Quest, Review, Room and Rule.",
+			"Fallback data per service and optional /data/<feature>/i18n translations loaded in the browser.",
+			"Dish menu utilities: toDishCard, filterDishesByMenuPage, filterCategoriesByDishes, findDishCategoryPath and toDishSections.",
+			"buildSlug for stable slugs from names."
+		],
+		"examples": [
+			"A restaurant site with a menu, daily specials and favorites.",
+			"A hotel site with rooms, rules, offers and reviews."
+		],
+		"roadmap": [
+			"Add Vitest specs for the dish utilities and buildSlug.",
+			"Share the common fallback and translation logic between the fourteen services instead of repeating it."
+		],
+		"related": [
+			"ngx-default",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "DishService",
+				"text": "dishes and favoriteDishes signals, setFallbackDishes(), resolveDishes(), toggleDishFavorite() and loadTranslations()."
+			},
+			{
+				"name": "DishCategoryService",
+				"text": "Category tree signals for menu navigation, seeded with setFallbackCategories()."
+			},
+			{
+				"name": "toDishSections(categories, dishes, flatCategories)",
+				"text": "Groups dishes into menu sections by category."
+			},
+			{
+				"name": "filterDishesByMenuPage(dishes, page)",
+				"text": "Filters dishes for a menu page such as favorites, seasonal or daily menu."
+			},
+			{
+				"name": "EventService, RoomService, ReviewService",
+				"text": "Signal services for events, rooms and reviews, each with a setFallback method."
+			},
+			{
+				"name": "buildSlug(source, prefix, index)",
+				"text": "Builds a slug from a name, with a prefix and index fallback."
+			}
+		],
+		"example": "import { Component, inject } from '@angular/core';\nimport { DishService, type Dish } from '@wawjs/ngx-horeca';\n\nconst dishes: Dish[] = [];\n\n@Component({\n\tselector: 'app-menu',\n\ttemplate: `\n\t\t@for (dish of dishService.dishes(); track dish.slug) {\n\t\t\t<button type=\"button\" (click)=\"dishService.toggleDishFavorite(dish.slug)\">{{ dish.name }}</button>\n\t\t}\n\t`,\n})\nexport class MenuComponent {\n\treadonly dishService = inject(DishService);\n\n\tconstructor() {\n\t\tthis.dishService.setFallbackDishes(dishes);\n\t\tthis.dishService.loadTranslations();\n\t}\n}"
+	},
+	{
+		"slug": "react-core",
+		"name": "react-core",
+		"group": "React",
+		"status": "planned",
+		"summary": "Planned: the React counterpart of ngx-core, ngx-http and ngx-translate, so React apps get the same storage, metadata, HTTP and translation helpers as Angular apps.",
+		"purpose": "The App ITKP rules give React apps shared @wawjs/react-* packages, the way Angular apps have @wawjs/ngx-*. react-core is the planned first one. It would bring the ideas of ngx-core, ngx-http and ngx-translate to hooks: a guarded storage wrapper, page metadata for prerendered sites, an API client with a base URL from the environment, and translations keyed by the English text. No code exists yet; the repository name WebArtWork/react-core is planned.",
+		"dependencies": [],
+		"version": "",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/react-core",
+		"packageId": "",
+		"install": "",
+		"requirements": [
+			"React 19 and TypeScript",
+			"Vite, as in the App ITKP React stack"
+		],
+		"usage": "Not available yet. Until it exists, React apps keep these helpers in their own feature folders, as the App ITKP rules describe.",
+		"current": [],
+		"features": [
+			"Storage helpers wrapped in try/catch, safe in private windows and webviews.",
+			"Page title, description and social tags for prerendered sites.",
+			"An API client that reads its base URL from the environment and wraps waw CRUD endpoints.",
+			"Translations from src/i18n/<lang>.json, keyed by the English text."
+		],
+		"examples": [
+			"A React site that shares its translation files and API with an Angular app."
+		],
+		"roadmap": [
+			"Create the WebArtWork/react-core repository with Vite library mode, TypeScript strict and Vitest.",
+			"Port the store, metadata, HTTP and translation helpers from ngx-core, ngx-http and ngx-translate as hooks.",
+			"Use it in the rebuilt react-default template.",
+			"Publish @wawjs/react-core on npm."
+		],
+		"related": [
+			"ngx-core",
+			"ngx-http",
+			"ngx-translate",
+			"react-prime",
+			"vue-core"
+		],
+		"optional": [],
+		"api": [],
+		"example": ""
+	},
+	{
+		"slug": "react-prime",
+		"name": "react-prime",
+		"group": "React",
+		"status": "in-progress",
+		"summary": "An MIT-licensed React UI library with about 90 components, continued from the last open PrimeReact 10.9.9 code.",
+		"purpose": "react-prime keeps the MIT-licensed PrimeReact 10.9.9 code alive after upstream changed direction. It is the UI library the App ITKP rules name for React apps. Unlike ngx-prime and vue-prime, it still uses the PrimeReact 10 CSS themes, not css-prime.",
+		"dependencies": [],
+		"version": "1.0.2",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/react-prime",
+		"packageId": "@wawjs/react-prime",
+		"install": "npm install @wawjs/react-prime",
+		"requirements": [
+			"React 17, 18 or 19 and react-dom",
+			"react-transition-group (installed with it)"
+		],
+		"usage": "Import a theme CSS file once, wrap the app in PrimeReactProvider, then import each component from its own path, for example @wawjs/react-prime/button.",
+		"current": [
+			"Published on npm as @wawjs/react-prime 1.0.2.",
+			"One entry point per component plus api and hooks; 56 theme CSS files under resources/themes.",
+			"The documentation site still shows primereact import paths; replace them with @wawjs/react-prime.",
+			"No App ITKP template uses it yet, and it has no roadmap file."
+		],
+		"features": [
+			"Data: datatable with sorting, filters, paging and selection; tree, treetable, dataview, paginator.",
+			"Forms: inputtext, dropdown, multiselect, autocomplete, calendar, inputnumber, password, checkbox and more.",
+			"Overlays: dialog, sidebar, overlaypanel, confirmdialog, toast and tooltip.",
+			"Styled mode with ready themes, or unstyled mode with pass-through props for Tailwind.",
+			"Hooks such as useMountEffect and useEventListener in @wawjs/react-prime/hooks."
+		],
+		"examples": [
+			"A React admin page with a data table and a toast after saving."
+		],
+		"roadmap": [
+			"Rebrand the docs: import paths, install steps and examples.",
+			"Write a roadmap and an AGENTS.md, as ngx-prime has.",
+			"Decide whether to move to css-prime themes so React, Angular and Vue share one theme.",
+			"Use it in the rebuilt react-default template."
+		],
+		"related": [
+			"react-core",
+			"ngx-prime",
+			"vue-prime",
+			"css-prime"
+		],
+		"optional": [
+			"chart.js: needed only by the chart component.",
+			"quill: needed only by the editor component."
+		],
+		"api": [
+			{
+				"name": "PrimeReactProvider",
+				"text": "Wraps the app and sets ripple, locale, z-index, unstyled mode and pass-through options."
+			},
+			{
+				"name": "PrimeReactContext",
+				"text": "Reads or changes those options from a component."
+			},
+			{
+				"name": "@wawjs/react-prime/<component>",
+				"text": "One entry point per component, for example button, datatable, dialog or toast."
+			},
+			{
+				"name": "Toast ref .show()",
+				"text": "Shows one or more toast messages through a ref to the Toast component."
+			},
+			{
+				"name": "confirmDialog(options)",
+				"text": "Opens a confirm dialog from code."
+			},
+			{
+				"name": "@wawjs/react-prime/resources/themes/<theme>/theme.css",
+				"text": "The CSS theme files, for example lara-light-cyan."
+			}
+		],
+		"example": "import { useRef } from 'react';\nimport { PrimeReactProvider } from '@wawjs/react-prime/api';\nimport { Button } from '@wawjs/react-prime/button';\nimport { Toast } from '@wawjs/react-prime/toast';\nimport '@wawjs/react-prime/resources/themes/lara-light-cyan/theme.css';\n\nexport function App() {\n\tconst toast = useRef<Toast>(null);\n\n\treturn (\n\t\t<PrimeReactProvider>\n\t\t\t<Toast ref={toast} />\n\t\t\t<Button\n\t\t\t\tlabel=\"Save\"\n\t\t\t\tonClick={() => toast.current?.show({ severity: 'success', summary: 'Saved' })}\n\t\t\t/>\n\t\t</PrimeReactProvider>\n\t);\n}"
+	},
+	{
+		"slug": "vue-core",
+		"name": "vue-core",
+		"group": "Vue",
+		"status": "planned",
+		"summary": "Planned: the Vue counterpart of ngx-core, ngx-http and ngx-translate, so Vue apps get the same storage, metadata, HTTP and translation helpers as Angular apps.",
+		"purpose": "The App ITKP rules give Vue apps shared @wawjs/vue-* packages, the way Angular apps have @wawjs/ngx-*. vue-core is the planned first one. It would bring the ideas of ngx-core, ngx-http and ngx-translate to composables and Pinia: a guarded storage wrapper, page metadata for prerendered sites, an API client with a base URL from the environment, and translations keyed by the English text. No code exists yet; the repository name WebArtWork/vue-core is planned.",
+		"dependencies": [],
+		"version": "",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/vue-core",
+		"packageId": "",
+		"install": "",
+		"requirements": [
+			"Vue 3 and TypeScript",
+			"Vite and Pinia, as in the App ITKP Vue stack"
+		],
+		"usage": "Not available yet. Until it exists, Vue apps keep these helpers in their own feature folders, as the App ITKP rules describe.",
+		"current": [],
+		"features": [
+			"Storage helpers wrapped in try/catch, safe in private windows and webviews.",
+			"Page title, description and social tags for prerendered sites.",
+			"An API client that reads its base URL from the environment and wraps waw CRUD endpoints.",
+			"Translations from src/i18n/<lang>.json, keyed by the English text."
+		],
+		"examples": [
+			"A Vue site that shares its translation files and API with an Angular app."
+		],
+		"roadmap": [
+			"Create the WebArtWork/vue-core repository with Vite library mode, TypeScript strict and Vitest.",
+			"Port the store, metadata, HTTP and translation helpers from ngx-core, ngx-http and ngx-translate as composables.",
+			"Use it in the rebuilt vue-default template.",
+			"Publish @wawjs/vue-core on npm."
+		],
+		"related": [
+			"ngx-core",
+			"ngx-http",
+			"ngx-translate",
+			"vue-prime",
+			"react-core"
+		],
+		"optional": [],
+		"api": [],
+		"example": ""
+	},
+	{
+		"slug": "vue-prime",
+		"name": "vue-prime",
+		"group": "Vue",
+		"status": "in-progress",
+		"summary": "An MIT-licensed Vue 3 UI library with 80+ components, continued from the last open PrimeVue 4.5.5 code and styled by css-prime.",
+		"purpose": "vue-prime keeps the MIT-licensed PrimeVue 4.5.5 code alive after upstream changed direction. It is the UI library the App ITKP rules name for Vue apps. It shares css-prime with ngx-prime, so Angular and Vue apps can use the same theme presets.",
+		"dependencies": [
+			"css-prime"
+		],
+		"version": "4.5.5",
+		"license": "MIT",
+		"repo": "https://github.com/WebArtWork/vue-prime",
+		"packageId": "@wawjs/vue-prime",
+		"install": "npm install @wawjs/vue-prime @wawjs/css-prime-themes",
+		"requirements": [
+			"Vue 3.5 or later",
+			"A theme preset from @wawjs/css-prime-themes"
+		],
+		"usage": "Install the plugin from @wawjs/vue-prime/config with a theme preset, then import each component from its own path, for example @wawjs/vue-prime/button.",
+		"current": [
+			"Published on npm as @wawjs/vue-prime 4.5.5, with core, icons, forms, metadata, mcp, nuxt-module and auto-import-resolver packages at the same version.",
+			"Depends on css-prime-styled, css-prime-styles and css-prime-utils 1.1.",
+			"Documentation site at webartwork.github.io/vue-prime.",
+			"No App ITKP template uses it yet. The repository still has .claude/settings.local.json committed."
+		],
+		"features": [
+			"Data: datatable with sorting, filters, paging and selection; tree, treetable, dataview, paginator.",
+			"Forms: inputtext, select, multiselect, autocomplete, datepicker, inputnumber, password and more, plus @wawjs/vue-prime-forms for validation.",
+			"Overlays: dialog, drawer, popover, confirmdialog, toast and tooltip.",
+			"Theme presets from css-prime, with dark mode and pass-through attributes.",
+			"A Nuxt module and an auto-import resolver for unplugin-vue-components."
+		],
+		"examples": [
+			"A Vue admin page with a data table and a toast after saving.",
+			"A Nuxt site that loads only the components it uses."
+		],
+		"roadmap": [
+			"Remove .claude/settings.local.json from the repository.",
+			"Write a roadmap and an AGENTS.md, as ngx-prime has.",
+			"Use it in the rebuilt vue-default template with the App ITKP theme tokens."
+		],
+		"related": [
+			"css-prime",
+			"vue-core",
+			"ngx-prime",
+			"react-prime"
+		],
+		"optional": [
+			"@wawjs/vue-prime-nuxt-module: setup for Nuxt projects.",
+			"@wawjs/vue-prime-auto-import-resolver: imports components on demand with unplugin-vue-components.",
+			"@wawjs/vue-prime-forms: form state and validation for vue-prime inputs."
+		],
+		"api": [
+			{
+				"name": "PrimeVue plugin (@wawjs/vue-prime/config)",
+				"text": "app.use(PrimeVue, { theme: { preset } }) sets the theme and global options."
+			},
+			{
+				"name": "@wawjs/vue-prime/<component>",
+				"text": "One entry point per component, for example button, datatable, dialog or toast."
+			},
+			{
+				"name": "ToastService and useToast()",
+				"text": "Register the service once, then add toast messages from any component."
+			},
+			{
+				"name": "ConfirmationService and useConfirm()",
+				"text": "Register the service once, then open confirm dialogs from code."
+			},
+			{
+				"name": "DialogService and useDialog()",
+				"text": "Opens a component inside a dynamic dialog."
+			},
+			{
+				"name": "pt and unstyled",
+				"text": "Pass attributes to inner elements or drop the theme styles."
+			}
+		],
+		"example": "// main.ts\nimport { createApp } from 'vue';\nimport PrimeVue from '@wawjs/vue-prime/config';\nimport ToastService from '@wawjs/vue-prime/toastservice';\nimport Aura from '@wawjs/css-prime-themes/aura';\nimport App from './app.vue';\n\nconst app = createApp(App);\napp.use(PrimeVue, { theme: { preset: Aura } });\napp.use(ToastService);\napp.mount('#app');\n\n// save-button.vue (script setup)\nimport Button from '@wawjs/vue-prime/button';\nimport { useToast } from '@wawjs/vue-prime/usetoast';\n\nconst toast = useToast();\nconst save = () => toast.add({ severity: 'success', summary: 'Saved', life: 3000 });"
+	}
+]

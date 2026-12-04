@@ -1,0 +1,553 @@
+[
+	{
+		"slug": "ngx-default",
+		"name": "Angular site",
+		"icon": "layers",
+		"kind": "angular",
+		"target": "site",
+		"tagline": "A prerendered landing site on Angular 22",
+		"status": "released",
+		"repo": "ngx-default",
+		"description": "The starter for marketing and business sites: Angular 22 with SSR prerendering, Tailwind CSS 4 and Material Icons. The site owns its pages, content and company profile; shared behavior comes from the @wawjs/ngx-default package. Every ITKP framework site starts here.",
+		"agentTypes": [
+			"A company or product landing site",
+			"A documentation site with a catalog",
+			"A personal or portfolio site"
+		],
+		"examples": [
+			"ai.itkamianets.com",
+			"api.itkamianets.com",
+			"3d.itkamianets.com",
+			"chain.itkamianets.com",
+			"app.itkamianets.com"
+		],
+		"packages": [
+			"ngx-default",
+			"ngx-core",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"optional": [
+			"ngx-http",
+			"ngx-form"
+		],
+		"platforms": [
+			"Web"
+		],
+		"features": [
+			"Every route prerendered to static HTML for search engines",
+			"Titles, descriptions, social images, sitemap and robots.txt per page from company.json",
+			"Light and dark mode set before first paint",
+			"Ukrainian and English through JSON translations",
+			"Deployed to GitHub Pages; no server needed"
+		],
+		"contents": [
+			{
+				"path": "src/app/pages/",
+				"text": "the landing page and a not-found page to start from"
+			},
+			{
+				"path": "src/data/company/company.json",
+				"text": "the company profile and the SEO text of every page"
+			},
+			{
+				"path": "src/i18n/",
+				"text": "translations"
+			},
+			{
+				"path": "tools/seo/",
+				"text": "the static SEO step that runs after the build"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<project>.<domain>"
+		],
+		"setup": [
+			"Clone WebArtWork/ngx-default under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Fill src/data/company/company.json: name, site URL, contacts and the SEO text of every page.",
+			"Build your pages in src/app/pages/ and run npm start.",
+			"Run npm run build, then publish dist/app/browser to GitHub Pages with a CNAME."
+		]
+	},
+	{
+		"slug": "ngx-horeca",
+		"name": "HoReCa site",
+		"icon": "layers",
+		"kind": "angular",
+		"target": "site",
+		"tagline": "A site for restaurants, cafés and hotels",
+		"status": "released",
+		"repo": "ngx-horeca",
+		"description": "The starter for hospitality businesses: a warm, prerendered Angular 22 site with menus, rooms, events, bookings and reviews. HoReCa contracts and services come from @wawjs/ngx-horeca; the site owns its content.",
+		"agentTypes": [
+			"A restaurant or café with a menu and orders",
+			"A hotel with rooms and booking",
+			"A bar, bakery or spa"
+		],
+		"examples": [],
+		"packages": [
+			"ngx-horeca",
+			"ngx-core",
+			"ngx-http",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"optional": [
+			"ngx-form",
+			"ngx-map"
+		],
+		"platforms": [
+			"Web"
+		],
+		"features": [
+			"More than thirty ready pages: menu, dishes, rooms, events, gallery, team, reviews, jobs and more",
+			"Visitor forms sent to an API ITKP back end",
+			"Prerendered pages with SEO per page",
+			"Firebase rules and indexes included for the admin data"
+		],
+		"contents": [
+			{
+				"path": "src/app/pages/",
+				"text": "the HoReCa pages"
+			},
+			{
+				"path": "src/app/feature/content/",
+				"text": "the bridge between the site content and the package contracts"
+			},
+			{
+				"path": "firestore.rules",
+				"text": "Firestore rules for the admin area"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<venue>.<domain>"
+		],
+		"setup": [
+			"Clone WebArtWork/ngx-horeca under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Read AGENTS.md first; your AI agent reads it too.",
+			"Replace the content and company profile with the venue's own, and turn off the pages it does not need.",
+			"Run npm run build and publish the prerendered output."
+		]
+	},
+	{
+		"slug": "ngx-bos",
+		"name": "Business app",
+		"icon": "code",
+		"kind": "angular",
+		"target": "app",
+		"tagline": "A CRM and business operating system on Angular 22",
+		"status": "released",
+		"repo": "ngx-bos",
+		"description": "The starter for browser apps behind a sign-in: guest, user and admin areas, customers, orders, products and tasks, on the WAW services and an API ITKP back end. Reusable BOS contracts, guards and pages come from @wawjs/ngx-bos; each business owns its routes, roles and dashboards.",
+		"agentTypes": [
+			"A CRM for a small business",
+			"An admin panel for a site or shop",
+			"An internal tool with roles"
+		],
+		"examples": [],
+		"packages": [
+			"ngx-bos",
+			"ngx-core",
+			"ngx-http",
+			"ngx-crud",
+			"ngx-form",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"optional": [
+			"ngx-socket",
+			"ngx-map",
+			"ngx-ace",
+			"ngx-fabric",
+			"ngx-tinymce",
+			"ngx-datetime"
+		],
+		"platforms": [
+			"Web",
+			"Android, iOS and desktop: planned"
+		],
+		"features": [
+			"Browser-only and zoneless; no SSR",
+			"Sign-in, roles and guarded routes",
+			"Offline-aware CRUD with cached collections",
+			"Dynamic forms from schemas stored in the API",
+			"Development proxy to the API in proxy.conf.json"
+		],
+		"contents": [
+			{
+				"path": "src/app/pages/",
+				"text": "guest, user and admin pages: customers, orders, products, tasks"
+			},
+			{
+				"path": "src/environments/",
+				"text": "the API address and public settings"
+			},
+			{
+				"path": "projects/ngx-bos/",
+				"text": "the @wawjs/ngx-bos package source"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<business>-app"
+		],
+		"setup": [
+			"Clone WebArtWork/ngx-bos under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Read AGENTS.md first; your AI agent reads it too.",
+			"Point environment.url at your API ITKP back end; npm start proxies /api to it.",
+			"Add your business routes, roles and dashboards under src/.",
+			"Run npm run build and deploy dist/ with a 404.html fallback."
+		]
+	},
+	{
+		"slug": "ngx-prime-default",
+		"name": "Admin app on ngx-prime",
+		"icon": "code",
+		"kind": "angular",
+		"target": "app",
+		"tagline": "An Angular 22 admin template on ngx-prime",
+		"status": "in-progress",
+		"repo": "ngx-prime-default.webart.work",
+		"description": "A free admin template built with the ngx-prime component library and css-prime themes: layout, menu, dashboards and data pages. It shows how an app looks when it uses ngx-prime instead of ngx-ui. Not yet aligned with the App ITKP project structure.",
+		"agentTypes": [
+			"An admin dashboard",
+			"A data-heavy internal app"
+		],
+		"examples": [],
+		"packages": [
+			"ngx-prime",
+			"css-prime"
+		],
+		"optional": [],
+		"platforms": [
+			"Web"
+		],
+		"features": [
+			"Layout with a sidebar, topbar and menu",
+			"Dashboards, tables, forms and charts from ngx-prime",
+			"Themes and dark mode from css-prime"
+		],
+		"contents": [
+			{
+				"path": "src/",
+				"text": "the admin app"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<project>-admin"
+		],
+		"setup": [
+			"Clone WebArtWork/ngx-prime-default.webart.work under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Run npm start and replace the demo pages with your own."
+		]
+	},
+	{
+		"slug": "react-default",
+		"name": "React app",
+		"icon": "code",
+		"kind": "react",
+		"target": "app",
+		"tagline": "A React single-page app on Vite and TypeScript",
+		"status": "planned",
+		"repo": "react-default",
+		"description": "The React starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, React Router, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.",
+		"agentTypes": [
+			"A web app behind a sign-in",
+			"A team that prefers React to Angular"
+		],
+		"examples": [],
+		"packages": [
+			"react-core",
+			"react-prime"
+		],
+		"optional": [
+			"css-prime"
+		],
+		"platforms": [
+			"Web",
+			"Android, iOS and desktop: planned"
+		],
+		"features": [
+			"The same project structure as the Angular starters",
+			"Theme tokens with light and dark mode",
+			"JSON translations with the English text as the key",
+			"Sign-in and calls to an API ITKP back end"
+		],
+		"contents": [
+			{
+				"path": "src/app/",
+				"text": "pages, layouts, features and shared UI"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<project>-app"
+		],
+		"setup": [
+			"Clone WebArtWork/react-default under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Run npm run dev and build your pages in src/app/pages/."
+		]
+	},
+	{
+		"slug": "vue-default",
+		"name": "Vue app",
+		"icon": "code",
+		"kind": "vue",
+		"target": "app",
+		"tagline": "A Vue single-page app on Vite and TypeScript",
+		"status": "planned",
+		"repo": "vue-default",
+		"description": "The Vue starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, Vue Router and Pinia, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.",
+		"agentTypes": [
+			"A web app behind a sign-in",
+			"A team that prefers Vue to Angular"
+		],
+		"examples": [],
+		"packages": [
+			"vue-core",
+			"vue-prime"
+		],
+		"optional": [
+			"css-prime"
+		],
+		"platforms": [
+			"Web",
+			"Android, iOS and desktop: planned"
+		],
+		"features": [
+			"The same project structure as the Angular starters",
+			"Theme tokens with light and dark mode",
+			"JSON translations with the English text as the key",
+			"Sign-in and calls to an API ITKP back end"
+		],
+		"contents": [
+			{
+				"path": "src/app/",
+				"text": "pages, layouts, features and shared UI"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<project>-app"
+		],
+		"setup": [
+			"Clone WebArtWork/vue-default under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Run npm run dev and build your pages in src/app/pages/."
+		]
+	},
+	{
+		"slug": "ngx-capacitor",
+		"name": "Angular mobile and desktop app",
+		"icon": "code",
+		"kind": "angular",
+		"target": "app",
+		"tagline": "One Angular build for the web, Android, iOS and desktop",
+		"status": "planned",
+		"repo": "ngx-capacitor",
+		"description": "A planned starter for Angular apps that ship to phones and computers: the Angular app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.",
+		"agentTypes": [
+			"A mobile app in the stores",
+			"A desktop app for a team",
+			"An app that controls something on the local network, such as an AI agent"
+		],
+		"examples": [],
+		"packages": [
+			"ngx-core",
+			"ngx-http",
+			"ngx-translate",
+			"ngx-ui"
+		],
+		"optional": [],
+		"platforms": [
+			"Web",
+			"Android (Capacitor)",
+			"iOS (Capacitor)",
+			"Windows, macOS and Linux (Electron)"
+		],
+		"features": [
+			"Capacitor projects for Android and iOS, synced from the web build",
+			"An Electron shell with app://, context isolation, no Node integration and the sandbox",
+			"Secure token storage per platform",
+			"CI that builds the web app and checks the native projects"
+		],
+		"contents": [
+			{
+				"path": "android/, ios/",
+				"text": "the Capacitor projects"
+			},
+			{
+				"path": "electron/",
+				"text": "the desktop shell"
+			},
+			{
+				"path": "capacitor.config.ts",
+				"text": "app id, name and the web build folder"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<project>-app"
+		],
+		"setup": [
+			"Clone WebArtWork/ngx-capacitor under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Set the app id and name in capacitor.config.ts.",
+			"Run npm run build, then npx cap sync, and open Android Studio or Xcode.",
+			"Run npm run electron for the desktop window."
+		]
+	},
+	{
+		"slug": "react-capacitor",
+		"name": "React mobile and desktop app",
+		"icon": "code",
+		"kind": "react",
+		"target": "app",
+		"tagline": "One React build for the web, Android, iOS and desktop",
+		"status": "planned",
+		"repo": "react-capacitor",
+		"description": "A planned starter for React apps that ship to phones and computers: the React app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.",
+		"agentTypes": [
+			"A mobile app in the stores",
+			"A desktop app for a team",
+			"An app that controls something on the local network, such as an AI agent"
+		],
+		"examples": [],
+		"packages": [
+			"react-core",
+			"react-prime"
+		],
+		"optional": [],
+		"platforms": [
+			"Web",
+			"Android (Capacitor)",
+			"iOS (Capacitor)",
+			"Windows, macOS and Linux (Electron)"
+		],
+		"features": [
+			"Capacitor projects for Android and iOS, synced from the web build",
+			"An Electron shell with app://, context isolation, no Node integration and the sandbox",
+			"Secure token storage per platform",
+			"CI that builds the web app and checks the native projects"
+		],
+		"contents": [
+			{
+				"path": "android/, ios/",
+				"text": "the Capacitor projects"
+			},
+			{
+				"path": "electron/",
+				"text": "the desktop shell"
+			},
+			{
+				"path": "capacitor.config.ts",
+				"text": "app id, name and the web build folder"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<project>-app"
+		],
+		"setup": [
+			"Clone WebArtWork/react-capacitor under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Set the app id and name in capacitor.config.ts.",
+			"Run npm run build, then npx cap sync, and open Android Studio or Xcode.",
+			"Run npm run electron for the desktop window."
+		]
+	},
+	{
+		"slug": "vue-capacitor",
+		"name": "Vue mobile and desktop app",
+		"icon": "code",
+		"kind": "vue",
+		"target": "app",
+		"tagline": "One Vue build for the web, Android, iOS and desktop",
+		"status": "planned",
+		"repo": "vue-capacitor",
+		"description": "A planned starter for Vue apps that ship to phones and computers: the Vue app starter plus Capacitor projects for Android and iOS and an Electron shell for Windows, macOS and Linux, all from the same web build. Electron serves the app from an app:// protocol with context isolation and the sandbox on.",
+		"agentTypes": [
+			"A mobile app in the stores",
+			"A desktop app for a team",
+			"An app that controls something on the local network, such as an AI agent"
+		],
+		"examples": [],
+		"packages": [
+			"vue-core",
+			"vue-prime"
+		],
+		"optional": [],
+		"platforms": [
+			"Web",
+			"Android (Capacitor)",
+			"iOS (Capacitor)",
+			"Windows, macOS and Linux (Electron)"
+		],
+		"features": [
+			"Capacitor projects for Android and iOS, synced from the web build",
+			"An Electron shell with app://, context isolation, no Node integration and the sandbox",
+			"Secure token storage per platform",
+			"CI that builds the web app and checks the native projects"
+		],
+		"contents": [
+			{
+				"path": "android/, ios/",
+				"text": "the Capacitor projects"
+			},
+			{
+				"path": "electron/",
+				"text": "the desktop shell"
+			},
+			{
+				"path": "capacitor.config.ts",
+				"text": "app id, name and the web build folder"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": [
+			"<project>-app"
+		],
+		"setup": [
+			"Clone WebArtWork/vue-capacitor under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Set the app id and name in capacitor.config.ts.",
+			"Run npm run build, then npx cap sync, and open Android Studio or Xcode.",
+			"Run npm run electron for the desktop window."
+		]
+	}
+]
