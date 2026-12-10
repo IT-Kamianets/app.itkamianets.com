@@ -1,0 +1,31 @@
+# IT Kamianets App Framework
+
+Also called App ITKP.
+
+> The front-end framework family: single-page apps, websites, and mobile and desktop apps in Angular, React or Vue. Shared packages on npm in the @wawjs scope (ngx-* for Angular, react-* and vue-* for React and Vue, css-prime for styles), one project structure for all three frameworks (pages, layouts, feature, shared, data, i18n), and starter repositories per framework and kind. One web build ships to the web, Android and iOS (Capacitor) and desktop (Electron). The back end is API ITKP.
+
+## Start here
+
+- [packages.md](https://app.itkamianets.com/packages.md): every package with its purpose, usage, dependencies, API and install instructions, plus the constructors and apps. Read this first when choosing packages.
+
+## Docs
+
+- [Build an app](https://app.itkamianets.com/docs/build-an-app): pick a constructor, clone it under your project's name, read AGENTS.md, add pages, features and translations, connect the API and deploy.
+- [Installation](https://app.itkamianets.com/docs/installation): Node.js 24 LTS, Angular 22, React 19 or Vue 3, @wawjs packages from npm, Android Studio and Xcode for native builds.
+- [Architecture](https://app.itkamianets.com/docs/architecture): layers, the shared project structure, file names per framework, theme tokens and translations.
+- [Mobile-first design](https://app.itkamianets.com/docs/mobile-first): phone layout first (375 px), screens in active use fit the viewport and only long content scrolls, `100dvh`, bottom navigation on phones, 44 px targets, safe areas, phone forms, tables as cards, loading, empty, error and offline states, Core Web Vitals targets.
+- [Mobile and desktop](https://app.itkamianets.com/docs/mobile-and-desktop): Capacitor for Android and iOS and the Capacitor Electron platform from Capawesome (`@capawesome/capacitor-electron`) for desktop, from the same web build; plugins behind feature services, deep links, secure token storage.
+- [Security](https://app.itkamianets.com/docs/security): no secrets in the front end, guards plus server checks, safe storage, accessibility before release.
+- [Examples](https://app.itkamianets.com/docs/examples): a feature API file, a page that renders it, a translation.
+- [Development](https://app.itkamianets.com/development): the live backlog, with roadmaps, packages and the weekly plan; visitors vote and send requests.
+
+## Catalog
+
+- [Packages](https://app.itkamianets.com/packages)
+- [Constructors](https://app.itkamianets.com/constructors)
+- [Apps](https://app.itkamianets.com/apps)
+
+## Source
+
+- [WebArtWork on GitHub](https://github.com/WebArtWork): one repository per package and constructor.
+- [This site](https://github.com/IT-Kamianets/app.itkamianets.com).
