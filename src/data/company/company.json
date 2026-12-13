@@ -77,6 +77,11 @@
 			"description": "Правила безпеки App ITKP: жодних секретів у фронтенді, гарди і перевірки на сервері, захищене сховище токенів і доступність.",
 			"image": "https://app.itkamianets.com/seo/pages/docs--security.jpg"
 		},
+		"/docs/packages-and-plugins": {
+			"title": "Пакети і плагіни",
+			"description": "Правила пакетів App ITKP: окремі версії, випуски через пул-реквести з довіреною публікацією npm і одне правило залежностей для Angular, React, Vue і Capacitor.",
+			"image": "https://app.itkamianets.com/seo/pages/docs--packages-and-plugins.jpg"
+		},
 		"/docs/examples": {
 			"title": "Приклади",
 			"description": "Приклади коду App ITKP: файл API фічі, сторінка, що відображає дані, і JSON-переклад.",
@@ -267,9 +272,6 @@
 		"type": "Organization",
 		"addressLocality": "Kamianets-Podilskyi",
 		"addressCountry": "UA",
-		"sameAs": [
-			"https://github.com/IT-Kamianets",
-			"https://github.com/WebArtWork"
-		]
+		"sameAs": ["https://github.com/IT-Kamianets", "https://github.com/WebArtWork"]
 	}
 }

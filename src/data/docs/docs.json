@@ -43,6 +43,11 @@
 								"text": "Capacitor for Android and iOS, Capawesome's Electron platform for desktop."
 							},
 							{
+								"label": "Packages and plugins",
+								"path": "/docs/packages-and-plugins",
+								"text": "versions, releases from pull requests and dependencies of every @wawjs package."
+							},
+							{
 								"label": "Security",
 								"path": "/docs/security",
 								"text": "secrets, sign-in, storage and native shells."
@@ -203,11 +208,7 @@
 					},
 					{
 						"type": "install",
-						"packages": [
-							"ngx-core",
-							"ngx-translate",
-							"ngx-ui"
-						]
+						"packages": ["ngx-core", "ngx-translate", "ngx-ui"]
 					}
 				]
 			},
@@ -444,6 +445,98 @@
 							"No secrets, node_modules, dist or local tool settings in the repository.",
 							"The build and the tests pass, and the change is checked in a browser at phone and desktop width.",
 							"WCAG 2.2 AA contrast in both modes, keyboard access with visible focus, labels on every control."
+						]
+					}
+				]
+			}
+		]
+	},
+	"plugins": {
+		"title": "Packages and plugins",
+		"lead": "How every @wawjs package is organized, versioned, released and depends on others, for Angular, React, Vue and Capacitor alike.",
+		"sections": [
+			{
+				"title": "One set of rules",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Every package of the framework is published on npm under **@wawjs**: Angular **ngx-***, React **react-***, Vue **vue-***, **css-prime-*** and Capacitor **capacitor-*** plugins. They all follow the same rules, so a React or Vue package repository starts as a copy of the Angular one. The reference repositories are [ngx-packages](https://github.com/WebArtWork/ngx-packages) for Angular, [capacitor-plugins](https://github.com/WebArtWork/capacitor-plugins) for native plugins and [css-prime](https://github.com/WebArtWork/css-prime) for packages with no framework."
+					}
+				]
+			},
+			{
+				"title": "Where packages live",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"A package repository holds packages only: one monorepo with npm workspaces per framework or plugin family. A fork keeps its own repository, history and license.",
+							"Demos and API docs live in one separate app that installs the published versions and is never published itself, for example [ngx-app.webart.work](https://ngx-app.webart.work).",
+							"Every package has **README.md** for people, **AI.md** for coding agents, **CHANGELOG.md** written by Changesets and **BREAKING.md** with migration notes.",
+							"Packages import each other by package name, never by path. A lower-level package never imports a higher-level one."
+						]
+					}
+				]
+			},
+			{
+				"title": "Versions",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"The major version is the framework major the package supports: Angular 22 gives 22.x, Capacitor 9 gives 9.x, and the same for React and Vue. Packages tied to no framework use plain semver.",
+							"Each package has its own minor and patch numbers. Features are minor, fixes are patch, and a change to only README.md or AI.md is a patch too.",
+							"Breaking changes wait for the next framework major, when every package of the repository is released as a new major together."
+						]
+					}
+				]
+			},
+			{
+				"title": "Releases from pull requests",
+				"blocks": [
+					{
+						"type": "ol",
+						"items": [
+							"A change is a branch and a pull request with a **changeset** for every package whose published files changed. The changeset text becomes the changelog entry.",
+							"CI builds and tests the packages, fails without a changeset, runs a release dry run and publishes a preview build on pkg.pr.new to try in an app.",
+							"After the merge, the release workflow opens a \"chore(release): publish\" pull request with the new versions and changelogs.",
+							"Merging it publishes only the changed packages with npm trusted publishing (signed provenance, no npm token), tags each one and creates its GitHub release."
+						]
+					},
+					{
+						"type": "p",
+						"text": "Nobody publishes or tags by hand. The only exception is the first version of a new package: npm allows trusted publishing only for a package that exists, so its owner publishes it once and then connects the repository."
+					}
+				]
+			},
+			{
+				"title": "Dependencies",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Our own packages are dependencies** with a caret range of the same major. An app installs only the package it uses and npm brings the rest, keeping one copy per major.",
+							"**Framework and host libraries are peer dependencies** with a caret range of the supported major: Angular, React, Vue, Capacitor, rxjs, Firebase and anything else the app sets up once.",
+							"A third-party library that is the whole point of a package is a dependency. A heavy one that only an optional feature needs is an optional peer, so apps that skip the feature do not download it.",
+							"Never a range like >=22 without an upper bound: it lets framework majors mix without a warning.",
+							"When a package needs a newer feature of another one, both change in the same pull request with a changeset each, and the release raises the range by itself."
+						]
+					},
+					{
+						"type": "code",
+						"code": "\"peerDependencies\": {\n\t\"@angular/core\": \"^22.0.0\",\n\t\"rxjs\": \"^7.5.0\"\n},\n\"dependencies\": {\n\t\"@wawjs/ngx-core\": \"^22.0.17\",\n\t\"@wawjs/ngx-ui\": \"^22.0.17\"\n}"
+					}
+				]
+			},
+			{
+				"title": "Native plugins",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"A Capacitor plugin wraps one native feature for Android and iOS and always has a web fallback.",
+							"Its peer is @capacitor/core with a caret range of the supported Capacitor major, and its version follows that major.",
+							"Apps never call a plugin from a page: a feature service wraps it, so the web build keeps working."
 						]
 					}
 				]

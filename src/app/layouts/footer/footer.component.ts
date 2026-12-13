@@ -36,6 +36,7 @@ export class FooterComponent {
 		{ label: 'Installation', path: '/docs/installation' },
 		{ label: 'Architecture', path: '/docs/architecture' },
 		{ label: 'Mobile and desktop', path: '/docs/mobile-and-desktop' },
+		{ label: 'Packages and plugins', path: '/docs/packages-and-plugins' },
 		{ label: 'Security', path: '/docs/security' },
 		{ label: 'Examples', path: '/docs/examples' },
 	];
