@@ -6,7 +6,7 @@ Every package of the IT Kamianets App Framework (also called App ITKP): what it 
 - Source: https://github.com/WebArtWork
 - This file: https://app.itkamianets.com/packages.md (generated from the website catalog on every build)
 
-23 packages: 1 Styles, 18 Angular, 2 React, 2 Vue. 9 constructors, 3 apps.
+28 packages: 1 Styles, 19 Angular, 2 React, 2 Vue, 4 Capacitor. 11 constructors, 3 apps.
 
 ## How the framework is built
 
@@ -58,6 +58,7 @@ Angular libraries (@wawjs/ngx-*): core, HTTP, translations, data, UI and templat
 | [`ngx-ace`](#ngx-ace) | The Ace code editor for Angular: a component with a two-way value, a directive for direct control and lazy loading of modes and themes. | - |
 | [`ngx-fabric`](#ngx-fabric) | Fabric.js canvas for Angular, plus a ready image crop editor in a modal that returns a base64 image. | `ngx-ui` |
 | [`ngx-tinymce`](#ngx-tinymce) | The TinyMCE rich text editor for Angular as a form control, loaded from your own assets only in the browser. | - |
+| [`ngx-feedback`](#ngx-feedback) | Feedback chats on every page of an Angular app: press a key combination and talk about the page you are on. | `ngx-fabric` |
 | [`ngx-prime`](#ngx-prime) | An MIT-licensed Angular 22 UI library with about 90 components, continued from the last open PrimeNG v21 code and styled by css-prime. | `css-prime` |
 | [`ngx-default`](#ngx-default) | The support package of the ngx-default site template: SEO helpers for route meta, canonical URLs and title suffixes. | `ngx-core` |
 | [`ngx-bos`](#ngx-bos) | The support package of the ngx-bos business app template: config, users and roles, guards, file uploads, form field components and admin pages for CRM apps. | `ngx-core`, `ngx-crud`, `ngx-ace`, `ngx-fabric`, `ngx-form`, `ngx-http`, `ngx-tinymce`, `ngx-translate`, `ngx-ui` |
@@ -80,6 +81,17 @@ Vue libraries (@wawjs/vue-*).
 |---|---|---|
 | [`vue-core`](#vue-core) | Planned: the Vue counterpart of ngx-core, ngx-http and ngx-translate, so Vue apps get the same storage, metadata, HTTP and translation helpers as Angular apps. | - |
 | [`vue-prime`](#vue-prime) | An MIT-licensed Vue 3 UI library with 80+ components, continued from the last open PrimeVue 4.5.5 code and styled by css-prime. | `css-prime` |
+
+### Capacitor
+
+Capacitor plugins (@wawjs/capacitor-*) for Android, iOS, the web and Electron, used from any framework.
+
+| Package | What it does | Depends on |
+|---|---|---|
+| [`capacitor-sqlite`](#capacitor-sqlite) | SQLite for Capacitor apps on Android, iOS, the web and Electron, with one API on every platform. | - |
+| [`capacitor-msauth`](#capacitor-msauth) | Microsoft sign-in (MSAL) for Capacitor apps on Android, iOS, the web and Electron. | - |
+| [`capacitor-google-maps`](#capacitor-google-maps) | Google Maps for Capacitor apps on Android, iOS, the web and Electron, built for many custom markers. | - |
+| [`capacitor-llm`](#capacitor-llm) | Language models for Capacitor apps: on the device when it has a model, on a server when it does not. | - |
 
 ## Constructors
 
@@ -152,6 +164,40 @@ A free admin template built with the ngx-prime component library and css-prime t
 | Your project | `<project>-admin` |
 | Starter repository | https://github.com/WebArtWork/ngx-prime-default.webart.work |
 | Page | https://app.itkamianets.com/constructors/ngx-prime-default |
+
+### Sakai admin on ngx-prime
+
+Web Art Work’s fork of the MIT-licensed Sakai admin template, migrated from PrimeNG to ngx-prime and css-prime. Live at ngx-prime-sakai.webart.work. Not yet aligned with the App ITKP project structure.
+
+| | |
+|---|---|
+| Framework | angular |
+| Kind | app: The Sakai admin template, moved to ngx-prime and Angular 22 |
+| Platforms | Web |
+| Status | in progress |
+| Built with it | - |
+| Starts with | [`ngx-prime`](#ngx-prime), [`css-prime`](#css-prime) |
+| Adds when needed | - |
+| Your project | `<project>-admin` |
+| Starter repository | https://github.com/WebArtWork/ngx-prime-sakai.webart.work |
+| Page | https://app.itkamianets.com/constructors/ngx-prime-sakai |
+
+### Butterfly admin on ngx-prime
+
+A business operating system template built on ngx-prime, started from ngx-bos: a CRM app with a component reference and a theme configurator. Not deployed yet and not yet aligned with the App ITKP project structure.
+
+| | |
+|---|---|
+| Framework | angular |
+| Kind | app: A business app template on ngx-prime, in progress |
+| Platforms | Web |
+| Status | in progress |
+| Built with it | - |
+| Starts with | [`ngx-prime`](#ngx-prime), [`css-prime`](#css-prime) |
+| Adds when needed | - |
+| Your project | `<project>-app` |
+| Starter repository | https://github.com/WebArtWork/ngx-prime-butterfly.webart.work |
+| Page | https://app.itkamianets.com/constructors/ngx-prime-butterfly |
 
 ### React app
 
@@ -295,7 +341,7 @@ The framework-neutral styling engine behind ngx-prime and vue-prime: design toke
 | | |
 |---|---|
 | npm | `@wawjs/css-prime-styles` |
-| Status | v1.1.0 |
+| Status | v1.1.1 |
 | Depends on | nothing |
 | Used by | [`ngx-prime`](#ngx-prime), [`vue-prime`](#vue-prime) |
 | Repository | https://github.com/WebArtWork/css-prime |
@@ -366,7 +412,7 @@ The base of every Angular app in the family: SSR-safe storage, page metadata, OS
 | | |
 |---|---|
 | npm | `@wawjs/ngx-core` |
-| Status | v22.0.17 |
+| Status | v22.0.19 |
 | Depends on | nothing |
 | Used by | [`ngx-http`](#ngx-http), [`ngx-translate`](#ngx-translate), [`ngx-translate-firebase`](#ngx-translate-firebase), [`ngx-ui`](#ngx-ui), [`ngx-crud`](#ngx-crud), [`ngx-form`](#ngx-form), [`ngx-datetime`](#ngx-datetime), [`ngx-map`](#ngx-map), [`ngx-default`](#ngx-default), [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -439,7 +485,7 @@ HTTP calls with a shared base URL and headers, signal HTTP resources, and a netw
 | | |
 |---|---|
 | npm | `@wawjs/ngx-http` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core) |
 | Used by | [`ngx-crud`](#ngx-crud), [`ngx-form`](#ngx-form), [`ngx-map`](#ngx-map), [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -514,7 +560,7 @@ Runtime translations and language state on signals: a translate directive, a ser
 | | |
 |---|---|
 | npm | `@wawjs/ngx-translate` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core) |
 | Used by | [`ngx-translate-firebase`](#ngx-translate-firebase), [`ngx-ui`](#ngx-ui), [`ngx-bos`](#ngx-bos), [`ngx-horeca`](#ngx-horeca) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -586,7 +632,7 @@ Custom translations stored in Firestore on top of ngx-translate: a service, a tr
 | | |
 |---|---|
 | npm | `@wawjs/ngx-translate-firebase` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core), [`ngx-translate`](#ngx-translate), [`ngx-ui`](#ngx-ui) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -670,7 +716,7 @@ The Angular component library of the family: about 30 accessible components, mod
 | | |
 |---|---|
 | npm | `@wawjs/ngx-ui` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core), [`ngx-translate`](#ngx-translate) |
 | Used by | [`ngx-translate-firebase`](#ngx-translate-firebase), [`ngx-crud`](#ngx-crud), [`ngx-form`](#ngx-form), [`ngx-map`](#ngx-map), [`ngx-fabric`](#ngx-fabric), [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -749,7 +795,7 @@ Signal-based CRUD collections for API documents with local cache, optimistic upd
 | | |
 |---|---|
 | npm | `@wawjs/ngx-crud` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core), [`ngx-http`](#ngx-http), [`ngx-ui`](#ngx-ui) |
 | Used by | [`ngx-form`](#ngx-form), [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -827,7 +873,7 @@ Schema-driven dynamic forms for Angular: a JSON form schema, a renderer built on
 | | |
 |---|---|
 | npm | `@wawjs/ngx-form` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core), [`ngx-crud`](#ngx-crud), [`ngx-http`](#ngx-http), [`ngx-ui`](#ngx-ui) |
 | Used by | [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -910,7 +956,7 @@ A Socket.IO client service for Angular: one configured connection, event listene
 | | |
 |---|---|
 | npm | `@wawjs/ngx-socket` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | nothing |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -981,7 +1027,7 @@ Date and time helpers for Angular: a TimeService for formatting, time zones and 
 | | |
 |---|---|
 | npm | `@wawjs/ngx-datetime` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -1050,7 +1096,7 @@ Google Maps and address search for Angular: a map component, an address field wi
 | | |
 |---|---|
 | npm | `@wawjs/ngx-map` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | [`ngx-core`](#ngx-core), [`ngx-http`](#ngx-http), [`ngx-ui`](#ngx-ui) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -1125,7 +1171,7 @@ A small WebRTC helper for Angular: one service for the camera and microphone str
 | | |
 |---|---|
 | npm | `@wawjs/ngx-rtc` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | nothing |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -1201,7 +1247,7 @@ The Ace code editor for Angular: a component with a two-way value, a directive f
 | | |
 |---|---|
 | npm | `@wawjs/ngx-ace` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | nothing |
 | Used by | [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -1265,9 +1311,9 @@ Fabric.js canvas for Angular, plus a ready image crop editor in a modal that ret
 | | |
 |---|---|
 | npm | `@wawjs/ngx-fabric` |
-| Status | v22.0.17 |
+| Status | v22.1.0 |
 | Depends on | [`ngx-ui`](#ngx-ui) |
-| Used by | [`ngx-bos`](#ngx-bos) |
+| Used by | [`ngx-feedback`](#ngx-feedback), [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
 | Page | https://app.itkamianets.com/packages/ngx-fabric |
 
@@ -1342,7 +1388,7 @@ The TinyMCE rich text editor for Angular as a form control, loaded from your own
 | | |
 |---|---|
 | npm | `@wawjs/ngx-tinymce` |
-| Status | v22.0.17 |
+| Status | v22.0.18 |
 | Depends on | nothing |
 | Used by | [`ngx-bos`](#ngx-bos) |
 | Repository | https://github.com/WebArtWork/ngx-packages |
@@ -1410,6 +1456,48 @@ Requirements:
 - Angular 22 or later with @angular/forms
 - The TinyMCE files served by the app, by default from ./assets/tinymce/tinymce.min.js
 
+### ngx-feedback
+
+Feedback chats on every page of an Angular app: press a key combination and talk about the page you are on.
+
+| | |
+|---|---|
+| npm | `@wawjs/ngx-feedback` |
+| Status | v22.3.0 |
+| Depends on | [`ngx-fabric`](#ngx-fabric) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/ngx-packages |
+| Page | https://app.itkamianets.com/packages/ngx-feedback |
+
+**Purpose.** People who use an app tell the team what a page should have, right on that page. A panel opens with Alt+Shift+F: tips about the page, sessions of the page and sessions about the whole app. Messages can carry files and a screenshot of a part of the page, edited in a small image editor. The chats live in Firestore of webart-work by default, or in the app’s own Firebase project.
+
+**Usage.** Add provideNgxFeedback({ projectId }) to the providers and place <ngx-feedback /> once in the root component.
+
+**Includes:**
+
+- Published on npm from ngx-packages and running on every page of ngx-app.webart.work.
+
+**Example:**
+
+```js
+import { provideNgxFeedback } from '@wawjs/ngx-feedback';
+
+export const appConfig: ApplicationConfig = {
+	providers: [provideRouter(routes), provideNgxFeedback({ projectId: 'YOUR_PROJECT_ID' })],
+};
+```
+
+**Install:**
+
+```text
+npm install @wawjs/ngx-feedback
+```
+
+Requirements:
+
+- Angular 22 or later
+- firebase, installed by the app
+
 ### ngx-prime
 
 An MIT-licensed Angular 22 UI library with about 90 components, continued from the last open PrimeNG v21 code and styled by css-prime.
@@ -1417,7 +1505,7 @@ An MIT-licensed Angular 22 UI library with about 90 components, continued from t
 | | |
 |---|---|
 | npm | `@wawjs/ngx-prime` |
-| Status | v22.0.6 |
+| Status | v22.0.7 |
 | Depends on | [`css-prime`](#css-prime) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/ngx-prime |
@@ -1912,3 +2000,159 @@ Requirements:
 
 - Vue 3.5 or later
 - A theme preset from @wawjs/css-prime-themes
+
+## Capacitor
+
+Capacitor plugins (@wawjs/capacitor-*) for Android, iOS, the web and Electron, used from any framework.
+
+### capacitor-sqlite
+
+SQLite for Capacitor apps on Android, iOS, the web and Electron, with one API on every platform.
+
+| | |
+|---|---|
+| npm | `@wawjs/capacitor-sqlite` |
+| Status | v9.0.0 |
+| Depends on | nothing |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/capacitor-plugins |
+| Page | https://app.itkamianets.com/packages/capacitor-sqlite |
+
+**Purpose.** Apps that keep structured data on the device need queries, indexes and transactions, not key-value storage. The plugin uses bundled SQLite on Android, SQLCipher on iOS, the official SQLite WebAssembly build with OPFS on the web and node:sqlite in Electron. Migrations, transactions and value conversion are written once in TypeScript, so every platform behaves the same.
+
+**Usage.** Open a database with Sqlite.open({ name, migrations }), then run queries and transactions on it. Migrations run in order by version.
+
+**Includes:**
+
+- Published on npm, built in the capacitor-plugins monorepo and shown in capacitor-app.
+
+**Example:**
+
+```js
+import { Sqlite } from '@wawjs/capacitor-sqlite';
+
+const db = await Sqlite.open({
+  name: 'app.db',
+  migrations: [{ version: 1, statements: ['CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT NOT NULL)'] }],
+});
+```
+
+**Install:**
+
+```text
+npm install @wawjs/capacitor-sqlite
+```
+
+Requirements:
+
+- Capacitor 9
+- Android 8.0 (API 26) or later, iOS 16 or later
+- Electron through @capawesome/capacitor-electron with Node.js 24
+
+### capacitor-msauth
+
+Microsoft sign-in (MSAL) for Capacitor apps on Android, iOS, the web and Electron.
+
+| | |
+|---|---|
+| npm | `@wawjs/capacitor-msauth` |
+| Status | v9.0.0 |
+| Depends on | nothing |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/capacitor-msauth |
+| Page | https://app.itkamianets.com/packages/capacitor-msauth |
+
+**Purpose.** Signs users in with Microsoft Entra ID, Azure AD B2C or Entra External ID and returns access tokens for Microsoft Graph and Entra-protected APIs. On phones it uses the native MSAL, which keeps tokens in the Keychain or Keystore, supports Conditional Access and single sign-on through Authenticator. A fork of the recognizegroup plugin, maintained by Web Art Work.
+
+**Usage.** Call MsAuth.login({ clientId, tenant, scopes }) to get an access token, and logout or logoutAll to sign out. The same calls work on every platform.
+
+**Includes:**
+
+- Published on npm from its own repository, a fork that keeps its upstream history and license.
+
+**Example:**
+
+```js
+import { MsAuth } from '@wawjs/capacitor-msauth';
+
+const result = await MsAuth.login({
+  clientId: '<client id>',
+  tenant: 'common',
+  scopes: ['User.Read'],
+});
+```
+
+**Install:**
+
+```text
+npm install @wawjs/capacitor-msauth
+```
+
+Requirements:
+
+- Capacitor 9
+- An app registration in Microsoft Entra ID
+
+### capacitor-google-maps
+
+Google Maps for Capacitor apps on Android, iOS, the web and Electron, built for many custom markers.
+
+| | |
+|---|---|
+| npm | `@wawjs/capacitor-google-maps` |
+| Status | in progress |
+| Depends on | nothing |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/capacitor-plugins |
+| Page | https://app.itkamianets.com/packages/capacitor-google-maps |
+
+**Purpose.** Shows stores, deliveries, properties or events on a map. On phones the native Google Maps SDK draws under the WebView where the map element is, so it pans at native speed while the page around it stays HTML. Icons, SVG included, are rendered once natively and shared by all markers. The web and Electron use the Maps JavaScript API.
+
+**Usage.** Create a map on an element, add markers with icons and listen to their clicks; the plugin keeps the native map in place as the page scrolls.
+
+**Includes:**
+
+- Built in capacitor-plugins; its first version waits for the owner to publish it on npm.
+
+**Install:**
+
+```text
+npm install @wawjs/capacitor-google-maps
+```
+
+Requirements:
+
+- Capacitor 9
+- Google Maps API keys for Android, iOS and the web
+
+### capacitor-llm
+
+Language models for Capacitor apps: on the device when it has a model, on a server when it does not.
+
+| | |
+|---|---|
+| npm | `@wawjs/capacitor-llm` |
+| Status | in progress |
+| Depends on | nothing |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/capacitor-plugins |
+| Page | https://app.itkamianets.com/packages/capacitor-llm |
+
+**Purpose.** One chat API for summaries, rewriting and other text generation. It uses Gemini Nano on Android, Apple Foundation Models on iOS, the browser model on the web and Ollama in Electron, and falls back to any OpenAI-compatible server. Chats can be streamed and cancelled the same way on every platform.
+
+**Usage.** Configure an optional server, check availability, download the device model if needed, then create a chat and send messages, whole or streamed.
+
+**Includes:**
+
+- Built in capacitor-plugins; its first version waits for the owner to publish it on npm.
+
+**Install:**
+
+```text
+npm install @wawjs/capacitor-llm
+```
+
+Requirements:
+
+- Capacitor 9
+- A device with an on-device model, or an OpenAI-compatible server

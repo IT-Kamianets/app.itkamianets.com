@@ -72,6 +72,7 @@ export const routes: Routes = [
 		{ path: 'docs/mobile-first', page: 'mobile' },
 		{ path: 'docs/mobile-and-desktop', page: 'native' },
 		{ path: 'docs/packages-and-plugins', page: 'plugins' },
+		{ path: 'docs/constructor-rules', page: 'constructorRules' },
 		{ path: 'docs/security', page: 'security' },
 		{ path: 'docs/examples', page: 'examples' },
 	].map(({ path, page }) => ({

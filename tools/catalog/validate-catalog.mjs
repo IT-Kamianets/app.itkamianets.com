@@ -15,8 +15,8 @@ const constructors = await json(path.join(root, 'src/data/catalog/constructors.j
 const apps = await json(path.join(root, 'src/data/catalog/apps.json'));
 const docs = await json(path.join(root, 'src/data/docs/docs.json'));
 const STATUSES = ['planned', 'in-progress', 'released'];
-const GROUPS = ['Styles', 'Angular', 'React', 'Vue'];
-const PREFIX = { Styles: 'css', Angular: 'ngx', React: 'react', Vue: 'vue' };
+const GROUPS = ['Styles', 'Angular', 'React', 'Vue', 'Capacitor'];
+const PREFIX = { Styles: 'css', Angular: 'ngx', React: 'react', Vue: 'vue', Capacitor: 'capacitor' };
 const bySlug = new Map(packages.map((item) => [item.slug, item]));
 
 assert.equal(bySlug.size, packages.length, 'Duplicate package slug');

@@ -16,7 +16,8 @@ export class TrPipe implements PipeTransform {
 
 /**
  * Translates, then renders light inline markup for docs prose:
- * `code` becomes monospace, **bold** becomes strong, [text](https://url) becomes an external link.
+ * `code` becomes monospace, **bold** becomes strong, [text](https://url) becomes an external link and
+ * [text](/path) a link to a page of this site.
  * The input is escaped first and Angular still sanitizes the result.
  */
 @Pipe({ name: 'rich', pure: false })
@@ -38,6 +39,7 @@ export class RichPipe implements PipeTransform {
 			.replace(
 				/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,
 				'<a href="$2" rel="noopener" target="_blank">$1</a>',
-			);
+			)
+			.replace(/\[([^\]]+)\]\((\/[\w\-/]*)\)/g, '<a href="$2">$1</a>');
 	}
 }

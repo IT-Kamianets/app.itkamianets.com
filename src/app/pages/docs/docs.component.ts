@@ -17,6 +17,7 @@ type DocsPage =
 	| 'architecture' | 'mobile'
 	| 'native'
 	| 'plugins'
+	| 'constructorRules'
 	| 'security'
 	| 'examples';
 
@@ -60,6 +61,7 @@ export class DocsComponent {
 		{ label: 'Mobile-first design', path: '/docs/mobile-first' },
 		{ label: 'Mobile and desktop', path: '/docs/mobile-and-desktop' },
 		{ label: 'Packages and plugins', path: '/docs/packages-and-plugins' },
+		{ label: 'Constructor rules', path: '/docs/constructor-rules' },
 		{ label: 'Security', path: '/docs/security' },
 		{ label: 'Examples', path: '/docs/examples' },
 	];

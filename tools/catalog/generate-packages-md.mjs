@@ -28,6 +28,7 @@ const GROUPS = [
 	{ name: 'Angular', text: 'Angular libraries (@wawjs/ngx-*): core, HTTP, translations, data, UI and template support.' },
 	{ name: 'React', text: 'React libraries (@wawjs/react-*).' },
 	{ name: 'Vue', text: 'Vue libraries (@wawjs/vue-*).' },
+	{ name: 'Capacitor', text: 'Capacitor plugins (@wawjs/capacitor-*) for Android, iOS, the web and Electron, used from any framework.' },
 ];
 
 const usedBy = (slug) =>

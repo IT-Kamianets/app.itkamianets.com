@@ -21,19 +21,9 @@
 			"chain.itkamianets.com",
 			"app.itkamianets.com"
 		],
-		"packages": [
-			"ngx-default",
-			"ngx-core",
-			"ngx-translate",
-			"ngx-ui"
-		],
-		"optional": [
-			"ngx-http",
-			"ngx-form"
-		],
-		"platforms": [
-			"Web"
-		],
+		"packages": ["ngx-default", "ngx-core", "ngx-translate", "ngx-ui"],
+		"optional": ["ngx-http", "ngx-form"],
+		"platforms": ["Web"],
 		"features": [
 			"Every route prerendered to static HTML for search engines",
 			"Titles, descriptions, social images, sitemap and robots.txt per page from company.json",
@@ -63,9 +53,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<project>.<domain>"
-		],
+		"generated": ["<project>.<domain>"],
 		"setup": [
 			"Clone WebArtWork/ngx-default under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
@@ -90,20 +78,9 @@
 			"A bar, bakery or spa"
 		],
 		"examples": [],
-		"packages": [
-			"ngx-horeca",
-			"ngx-core",
-			"ngx-http",
-			"ngx-translate",
-			"ngx-ui"
-		],
-		"optional": [
-			"ngx-form",
-			"ngx-map"
-		],
-		"platforms": [
-			"Web"
-		],
+		"packages": ["ngx-horeca", "ngx-core", "ngx-http", "ngx-translate", "ngx-ui"],
+		"optional": ["ngx-form", "ngx-map"],
+		"platforms": ["Web"],
 		"features": [
 			"More than thirty ready pages: menu, dishes, rooms, events, gallery, team, reviews, jobs and more",
 			"Visitor forms sent to an API ITKP back end",
@@ -128,9 +105,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<venue>.<domain>"
-		],
+		"generated": ["<venue>.<domain>"],
 		"setup": [
 			"Clone WebArtWork/ngx-horeca under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
@@ -172,10 +147,7 @@
 			"ngx-tinymce",
 			"ngx-datetime"
 		],
-		"platforms": [
-			"Web",
-			"Android, iOS and desktop: planned"
-		],
+		"platforms": ["Web", "Android, iOS and desktop: planned"],
 		"features": [
 			"Browser-only and zoneless; no SSR",
 			"Sign-in, roles and guarded routes",
@@ -201,9 +173,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<business>-app"
-		],
+		"generated": ["<business>-app"],
 		"setup": [
 			"Clone WebArtWork/ngx-bos under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
@@ -223,19 +193,11 @@
 		"status": "in-progress",
 		"repo": "ngx-prime-default.webart.work",
 		"description": "A free admin template built with the ngx-prime component library and css-prime themes: layout, menu, dashboards and data pages. It shows how an app looks when it uses ngx-prime instead of ngx-ui. Not yet aligned with the App ITKP project structure.",
-		"agentTypes": [
-			"An admin dashboard",
-			"A data-heavy internal app"
-		],
+		"agentTypes": ["An admin dashboard", "A data-heavy internal app"],
 		"examples": [],
-		"packages": [
-			"ngx-prime",
-			"css-prime"
-		],
+		"packages": ["ngx-prime", "css-prime"],
 		"optional": [],
-		"platforms": [
-			"Web"
-		],
+		"platforms": ["Web"],
 		"features": [
 			"Layout with a sidebar, topbar and menu",
 			"Dashboards, tables, forms and charts from ngx-prime",
@@ -251,11 +213,81 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<project>-admin"
-		],
+		"generated": ["<project>-admin"],
 		"setup": [
 			"Clone WebArtWork/ngx-prime-default.webart.work under your project's name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Run npm start and replace the demo pages with your own."
+		]
+	},
+	{
+		"icon": "code",
+		"kind": "angular",
+		"target": "app",
+		"examples": [],
+		"optional": [],
+		"platforms": ["Web"],
+		"slug": "ngx-prime-sakai",
+		"name": "Sakai admin on ngx-prime",
+		"tagline": "The Sakai admin template, moved to ngx-prime and Angular 22",
+		"status": "in-progress",
+		"repo": "ngx-prime-sakai.webart.work",
+		"description": "Web Art Work’s fork of the MIT-licensed Sakai admin template, migrated from PrimeNG to ngx-prime and css-prime. Live at ngx-prime-sakai.webart.work. Not yet aligned with the App ITKP project structure.",
+		"agentTypes": ["An admin dashboard"],
+		"packages": ["ngx-prime", "css-prime"],
+		"features": [
+			"Layout with a sidebar, topbar and menu",
+			"Dashboard, CRUD and sample pages from ngx-prime"
+		],
+		"contents": [
+			{
+				"path": "src/",
+				"text": "the admin app"
+			},
+			{
+				"path": "NOTICE.md",
+				"text": "upstream attribution"
+			}
+		],
+		"generated": ["<project>-admin"],
+		"setup": [
+			"Clone WebArtWork/ngx-prime-sakai.webart.work under your project’s name and point origin at your own repository.",
+			"Install Node.js 24 LTS, then run npm install.",
+			"Run npm start and replace the demo pages with your own."
+		]
+	},
+	{
+		"icon": "code",
+		"kind": "angular",
+		"target": "app",
+		"examples": [],
+		"optional": [],
+		"platforms": ["Web"],
+		"slug": "ngx-prime-butterfly",
+		"name": "Butterfly admin on ngx-prime",
+		"tagline": "A business app template on ngx-prime, in progress",
+		"status": "in-progress",
+		"repo": "ngx-prime-butterfly.webart.work",
+		"description": "A business operating system template built on ngx-prime, started from ngx-bos: a CRM app with a component reference and a theme configurator. Not deployed yet and not yet aligned with the App ITKP project structure.",
+		"agentTypes": ["A CRM or internal business app"],
+		"packages": ["ngx-prime", "css-prime"],
+		"features": [
+			"CRM pages and roles from the ngx-bos model",
+			"A theme configurator for the design tokens"
+		],
+		"contents": [
+			{
+				"path": "src/",
+				"text": "the business app"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent"
+			}
+		],
+		"generated": ["<project>-app"],
+		"setup": [
+			"Clone WebArtWork/ngx-prime-butterfly.webart.work under your project’s name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
 			"Run npm start and replace the demo pages with your own."
 		]
@@ -270,22 +302,11 @@
 		"status": "planned",
 		"repo": "react-default",
 		"description": "The React starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, React Router, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.",
-		"agentTypes": [
-			"A web app behind a sign-in",
-			"A team that prefers React to Angular"
-		],
+		"agentTypes": ["A web app behind a sign-in", "A team that prefers React to Angular"],
 		"examples": [],
-		"packages": [
-			"react-core",
-			"react-prime"
-		],
-		"optional": [
-			"css-prime"
-		],
-		"platforms": [
-			"Web",
-			"Android, iOS and desktop: planned"
-		],
+		"packages": ["react-core", "react-prime"],
+		"optional": ["css-prime"],
+		"platforms": ["Web", "Android, iOS and desktop: planned"],
 		"features": [
 			"The same project structure as the Angular starters",
 			"Theme tokens with light and dark mode",
@@ -302,9 +323,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<project>-app"
-		],
+		"generated": ["<project>-app"],
 		"setup": [
 			"Clone WebArtWork/react-default under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
@@ -321,22 +340,11 @@
 		"status": "planned",
 		"repo": "vue-default",
 		"description": "The Vue starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, Vue Router and Pinia, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.",
-		"agentTypes": [
-			"A web app behind a sign-in",
-			"A team that prefers Vue to Angular"
-		],
+		"agentTypes": ["A web app behind a sign-in", "A team that prefers Vue to Angular"],
 		"examples": [],
-		"packages": [
-			"vue-core",
-			"vue-prime"
-		],
-		"optional": [
-			"css-prime"
-		],
-		"platforms": [
-			"Web",
-			"Android, iOS and desktop: planned"
-		],
+		"packages": ["vue-core", "vue-prime"],
+		"optional": ["css-prime"],
+		"platforms": ["Web", "Android, iOS and desktop: planned"],
 		"features": [
 			"The same project structure as the Angular starters",
 			"Theme tokens with light and dark mode",
@@ -353,9 +361,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<project>-app"
-		],
+		"generated": ["<project>-app"],
 		"setup": [
 			"Clone WebArtWork/vue-default under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
@@ -378,12 +384,7 @@
 			"An app that controls something on the local network, such as an AI agent"
 		],
 		"examples": [],
-		"packages": [
-			"ngx-core",
-			"ngx-http",
-			"ngx-translate",
-			"ngx-ui"
-		],
+		"packages": ["ngx-core", "ngx-http", "ngx-translate", "ngx-ui"],
 		"optional": [],
 		"platforms": [
 			"Web",
@@ -415,9 +416,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<project>-app"
-		],
+		"generated": ["<project>-app"],
 		"setup": [
 			"Clone WebArtWork/ngx-capacitor under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
@@ -442,10 +441,7 @@
 			"An app that controls something on the local network, such as an AI agent"
 		],
 		"examples": [],
-		"packages": [
-			"react-core",
-			"react-prime"
-		],
+		"packages": ["react-core", "react-prime"],
 		"optional": [],
 		"platforms": [
 			"Web",
@@ -477,9 +473,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<project>-app"
-		],
+		"generated": ["<project>-app"],
 		"setup": [
 			"Clone WebArtWork/react-capacitor under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
@@ -504,10 +498,7 @@
 			"An app that controls something on the local network, such as an AI agent"
 		],
 		"examples": [],
-		"packages": [
-			"vue-core",
-			"vue-prime"
-		],
+		"packages": ["vue-core", "vue-prime"],
 		"optional": [],
 		"platforms": [
 			"Web",
@@ -539,9 +530,7 @@
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": [
-			"<project>-app"
-		],
+		"generated": ["<project>-app"],
 		"setup": [
 			"Clone WebArtWork/vue-capacitor under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",

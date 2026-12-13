@@ -48,6 +48,11 @@
 								"text": "versions, releases from pull requests and dependencies of every @wawjs package."
 							},
 							{
+								"label": "Constructor rules",
+								"path": "/docs/constructor-rules",
+								"text": "what every site and app template must do before it is released."
+							},
+							{
 								"label": "Security",
 								"path": "/docs/security",
 								"text": "secrets, sign-in, storage and native shells."
@@ -460,7 +465,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "Every package of the framework is published on npm under **@wawjs**: Angular **ngx-***, React **react-***, Vue **vue-***, **css-prime-*** and Capacitor **capacitor-*** plugins. They all follow the same rules, so a React or Vue package repository starts as a copy of the Angular one. The reference repositories are [ngx-packages](https://github.com/WebArtWork/ngx-packages) for Angular, [capacitor-plugins](https://github.com/WebArtWork/capacitor-plugins) for native plugins and [css-prime](https://github.com/WebArtWork/css-prime) for packages with no framework."
+						"text": "Every package of the framework is published on npm under **@wawjs**: Angular **ngx-***, React **react-***, Vue **vue-***, **css-prime-*** and Capacitor **capacitor-*** plugins. They all must follow the rules on this page, so a React or Vue package repository starts as a copy of the Angular one. The reference repositories are [ngx-packages](https://github.com/WebArtWork/ngx-packages) for Angular, [capacitor-plugins](https://github.com/WebArtWork/capacitor-plugins) for native plugins and [css-prime](https://github.com/WebArtWork/css-prime) for packages with no framework."
 					}
 				]
 			},
@@ -538,6 +543,62 @@
 							"Its peer is @capacitor/core with a caret range of the supported Capacitor major, and its version follows that major.",
 							"Apps never call a plugin from a page: a feature service wraps it, so the web build keeps working."
 						]
+					}
+				]
+			}
+		]
+	},
+	"constructorRules": {
+		"title": "Constructor rules",
+		"lead": "What every constructor (template) must do before it is listed as released, in Angular, React and Vue alike.",
+		"sections": [
+			{
+				"title": "What a constructor is",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "A constructor is a repository you clone under your own project’s name to start a site or an app. It is a working product with a live demo, not a code generator. The [list of constructors](/constructors) shows each one with its status; only a constructor that meets every rule below is marked **released**."
+					}
+				]
+			},
+			{
+				"title": "Rules every constructor follows",
+				"blocks": [
+					{
+						"type": "ol",
+						"items": [
+							"**One kind.** It is a site (prerendered for search engines) or an app (browser-only, ready for Android, iOS and desktop) and says which in its AGENTS.md.",
+							"**The shared structure.** The same folders as every App ITKP project: pages, layouts, feature, shared, data, i18n and environments, with the file names of its framework.",
+							"**Published packages only.** It uses @wawjs packages from npm at exact, current versions, never source paths or unpublished code. A package bug is fixed in src/app/temporary first, then in the package.",
+							"**Reusable code in packages.** What other projects can reuse goes into a package; the constructor keeps only its own pages, branding, data and settings.",
+							"**Text and languages.** Every visible string is translated, with the English text as the key and Ukrainian by default; SEO text is in the default language; no em dash anywhere.",
+							"**Mobile first and accessible.** Designed at 375 px first, no horizontal scroll, 44 px touch targets, WCAG 2.2 AA contrast, keyboard access and a light and dark mode.",
+							"**No secrets.** Only public configuration in environments; tokens and keys with power stay on the server.",
+							"**Delivered by workflows.** CI builds and tests every push, a workflow deploys master to its live demo, and every change waits until those runs pass.",
+							"**Files for people and agents.** AGENTS.md (its rules, for AI agents), CLAUDE.md, README.md, the MIT LICENSE, .editorconfig and .prettierrc, on the master branch."
+						]
+					}
+				]
+			},
+			{
+				"title": "Constructors with their own package",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"A constructor may ship a package with its reusable part (for example @wawjs/ngx-bos). The app and its package share one version number.",
+							"That package follows the [package rules](/docs/packages-and-plugins): its major is the framework major and it is released from a pull request.",
+							"Folders for maintainers only (documentation, source workspace notes) are removed from a business app made from the constructor."
+						]
+					}
+				]
+			},
+			{
+				"title": "Forks and work in progress",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Admin templates on ngx-prime (Sakai, Butterfly and the default admin) are forks of other templates and are listed as **in progress** until they move to the shared structure. React and Vue constructors start from these rules, not from the forks."
 					}
 				]
 			}

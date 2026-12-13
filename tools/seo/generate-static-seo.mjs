@@ -21,6 +21,7 @@ const staticRoutes = [
 	'/docs/architecture',
 	'/docs/mobile-first',
 	'/docs/packages-and-plugins',
+	'/docs/constructor-rules',
 	'/docs/security',
 	'/docs/examples',
 	'/development',

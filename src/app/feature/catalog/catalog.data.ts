@@ -114,8 +114,8 @@ export const catalogPackages = packagesData as CatalogPackage[];
 export const catalogConstructors = constructorsData as CatalogConstructor[];
 export const catalogApps = appsData as CatalogApp[];
 
-/** Shared styles first, then one group per UI framework. */
-const PACKAGE_GROUP_ORDER = ['Styles', 'Angular', 'React', 'Vue'];
+/** Shared styles first, then one group per UI framework, then the native plugins every framework uses. */
+const PACKAGE_GROUP_ORDER = ['Styles', 'Angular', 'React', 'Vue', 'Capacitor'];
 
 export const packageGroups: PackageGroup[] = PACKAGE_GROUP_ORDER.map((name) => ({
 	name,

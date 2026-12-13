@@ -82,6 +82,11 @@
 			"description": "Правила пакетів App ITKP: окремі версії, випуски через пул-реквести з довіреною публікацією npm і одне правило залежностей для Angular, React, Vue і Capacitor.",
 			"image": "https://app.itkamianets.com/seo/pages/docs--packages-and-plugins.jpg"
 		},
+		"/docs/constructor-rules": {
+			"title": "Правила конструкторів",
+			"description": "Правила конструкторів App ITKP: один вид проєкту, спільна структура, лише опубліковані пакети, переклади, мобільний дизайн, доступність і доставка через процеси CI.",
+			"image": "https://app.itkamianets.com/seo/pages/docs--constructor-rules.jpg"
+		},
 		"/docs/examples": {
 			"title": "Приклади",
 			"description": "Приклади коду App ITKP: файл API фічі, сторінка, що відображає дані, і JSON-переклад.",
@@ -266,6 +271,41 @@
 			"title": "vue-prime",
 			"description": "vue-prime: UI-бібліотека для Vue 3 під ліцензією MIT. Понад 80 компонентів зі стилями css-prime, модуль для Nuxt і автоімпорт, продовження PrimeVue 4.5.5.",
 			"image": "https://app.itkamianets.com/seo/pages/packages--vue-prime.jpg"
+		},
+		"/packages/ngx-feedback": {
+			"title": "ngx-feedback",
+			"description": "Чати відгуків на кожній сторінці застосунку на Angular: панель за Alt+Shift+F з порадами сторінки, сесіями, файлами і знімками частини сторінки. Пакет @wawjs/ngx-feedback.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-feedback.jpg"
+		},
+		"/packages/capacitor-sqlite": {
+			"title": "capacitor-sqlite",
+			"description": "SQLite для застосунків на Capacitor на Android, iOS, у вебі та Electron з одним API, міграціями, транзакціями і шифруванням. Пакет @wawjs/capacitor-sqlite.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-sqlite.jpg"
+		},
+		"/packages/capacitor-msauth": {
+			"title": "capacitor-msauth",
+			"description": "Вхід через Microsoft (MSAL) для Capacitor: Entra ID, Azure AD B2C і External ID на Android, iOS, у вебі та Electron. Пакет @wawjs/capacitor-msauth.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-msauth.jpg"
+		},
+		"/packages/capacitor-google-maps": {
+			"title": "capacitor-google-maps",
+			"description": "Google Maps для Capacitor: нативні мапи на Android та iOS, Maps JavaScript API у вебі та Electron, багато маркерів з SVG-іконками. Пакет @wawjs/capacitor-google-maps.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-google-maps.jpg"
+		},
+		"/packages/capacitor-llm": {
+			"title": "capacitor-llm",
+			"description": "Мовні моделі для Capacitor: модель на пристрої на Android, iOS, у вебі та Electron або сервер, сумісний з OpenAI. Пакет @wawjs/capacitor-llm.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-llm.jpg"
+		},
+		"/constructors/ngx-prime-sakai": {
+			"title": "Адмінка Sakai на ngx-prime",
+			"description": "Адмін-шаблон Sakai, перенесений з PrimeNG на ngx-prime і css-prime, на Angular 22: макет, меню, дашборд і сторінки CRUD.",
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-sakai.jpg"
+		},
+		"/constructors/ngx-prime-butterfly": {
+			"title": "Адмінка Butterfly на ngx-prime",
+			"description": "Шаблон бізнес-системи на ngx-prime і Angular 22: CRM-сторінки за моделлю ngx-bos, довідник компонентів і конфігуратор теми.",
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-butterfly.jpg"
 		}
 	},
 	"structuredData": {
