@@ -511,6 +511,10 @@
 					{
 						"type": "p",
 						"text": "Nobody publishes or tags by hand. The only exception is the first version of a new package: npm allows trusted publishing only for a package that exists, so its owner publishes it once and then connects the repository."
+					},
+					{
+						"type": "p",
+						"text": "A private repository (the template constructors `ngx-bos`, `ngx-default` and `ngx-horeca`) also publishes with npm trusted publishing, but npm adds provenance only for public repositories, so its releases carry none."
 					}
 				]
 			},
