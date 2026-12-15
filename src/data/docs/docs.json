@@ -12,7 +12,7 @@
 					},
 					{
 						"type": "p",
-						"text": "App ITKP is a set of architecture rules, not one framework: Angular, React and Vue are options, and the rules stay the same. They stay close to the Angular templates in production (ngx-default, ngx-bos, ngx-horeca); where those disagree, the common best practice wins. ngx-prime and the React and Vue starters move to these rules next."
+						"text": "App ITKP is a set of architecture rules, not one framework: Angular, React and Vue are options, and the rules stay the same. They stay close to the Angular templates in production (ngx-default, ngx-bos, ngx-horeca); where those disagree, the common best practice wins. The React and Vue site constructors (react-default, vue-default) follow them too."
 					},
 					{
 						"type": "links",
@@ -111,7 +111,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The Angular side is in production: the @wawjs/ngx-* packages are on npm and run webart.work, the ITKP framework sites and the ngx templates. The React and Vue UI libraries (react-prime, vue-prime) are published; their core packages and starters are planned. Capacitor and Electron starters are planned for all three frameworks."
+						"text": "The Angular side is in production: the @wawjs/ngx-* packages are on npm and run webart.work, the ITKP framework sites and the ngx templates. React and Vue have the same pieces: core and translation packages (@wawjs/react-core, react-translate, vue-core, vue-translate), the UI libraries react-prime and vue-prime, demo sites (react-app.webart.work, vue-app.webart.work) and pre-rendered site constructors on react.<site> and vue.<site>. Capacitor and Electron starters are planned for all three frameworks."
 					}
 				]
 			}
@@ -465,7 +465,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "Every package of the framework is published on npm under **@wawjs**: Angular **ngx-***, React **react-***, Vue **vue-***, **css-prime-*** and Capacitor **capacitor-*** plugins. They all must follow the rules on this page, so a React or Vue package repository starts as a copy of the Angular one. The reference repositories are [ngx-packages](https://github.com/WebArtWork/ngx-packages) for Angular, [capacitor-plugins](https://github.com/WebArtWork/capacitor-plugins) for native plugins and [css-prime](https://github.com/WebArtWork/css-prime) for packages with no framework."
+						"text": "Every package of the framework is published on npm under **@wawjs**: Angular **ngx-***, React **react-***, Vue **vue-***, **css-prime-*** and Capacitor **capacitor-*** plugins. They all must follow the rules on this page. The package repositories are [ngx-packages](https://github.com/WebArtWork/ngx-packages) for Angular, [react-packages](https://github.com/WebArtWork/react-packages) for React, [vue-packages](https://github.com/WebArtWork/vue-packages) for Vue, [capacitor-plugins](https://github.com/WebArtWork/capacitor-plugins) for native plugins and [css-prime](https://github.com/WebArtWork/css-prime) for packages with no framework."
 					}
 				]
 			},
@@ -476,7 +476,7 @@
 						"type": "ul",
 						"items": [
 							"A package repository holds packages only: one monorepo with npm workspaces per framework or plugin family. A fork keeps its own repository, history and license.",
-							"Demos and API docs live in one separate app that installs the published versions and is never published itself, for example [ngx-app.webart.work](https://ngx-app.webart.work).",
+							"Demos and API docs live in one separate app that installs the published versions and is never published itself: [ngx-app.webart.work](https://ngx-app.webart.work), [react-app.webart.work](https://react-app.webart.work) and [vue-app.webart.work](https://vue-app.webart.work).",
 							"Every package has **README.md** for people, **AI.md** for coding agents, **CHANGELOG.md** written by Changesets and **BREAKING.md** with migration notes.",
 							"Packages import each other by package name, never by path. A lower-level package never imports a higher-level one."
 						]
@@ -489,7 +489,7 @@
 					{
 						"type": "ul",
 						"items": [
-							"The major version is the framework major the package supports: Angular 22 gives 22.x, Capacitor 9 gives 9.x, and the same for React and Vue. Packages tied to no framework use plain semver.",
+							"The major version is the framework major the package supports: Angular 22 gives 22.x, React 19 gives 19.x, Vue 3 gives 3.x and Capacitor 9 gives 9.x. Packages tied to no framework use plain semver.",
 							"Each package has its own minor and patch numbers. Features are minor, fixes are patch, and a change to only README.md or AI.md is a patch too.",
 							"Breaking changes wait for the next framework major, when every package of the repository is released as a new major together."
 						]
@@ -514,7 +514,7 @@
 					},
 					{
 						"type": "p",
-						"text": "A private repository (the template constructors `ngx-bos`, `ngx-default` and `ngx-horeca`) also publishes with npm trusted publishing, but npm adds provenance only for public repositories, so its releases carry none."
+						"text": "A private repository (the template constructors `ngx-bos`, `ngx-default`, `ngx-horeca`, `react-default` and `vue-default`) also publishes with npm trusted publishing, but npm adds provenance only for public repositories, so its releases carry none."
 					}
 				]
 			},
@@ -590,7 +590,7 @@
 					{
 						"type": "ul",
 						"items": [
-							"A constructor may ship a package with its reusable part (for example @wawjs/ngx-bos). The app and its package share one version number.",
+							"A constructor may ship a package with its reusable part (for example @wawjs/ngx-bos, @wawjs/react-default or @wawjs/vue-default). The app and its package share one version number.",
 							"That package follows the [package rules](/docs/packages-and-plugins): its major is the framework major and it is released from a pull request.",
 							"Folders for maintainers only (documentation, source workspace notes) are removed from a business app made from the constructor."
 						]

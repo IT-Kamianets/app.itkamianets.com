@@ -118,13 +118,13 @@
 			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-default.jpg"
 		},
 		"/constructors/react-default": {
-			"title": "Застосунок на React",
-			"description": "Односторінковий застосунок на React, Vite і TypeScript. Стартер на React, який буде перебудовано за правилами App ITKP: Vite, TypeScript, React Router, спільні теки (pages, layouts, feature, shared), токени теми, JSON-переклади, приклад фічі зі специфікацією Vitest, CI і розгортання на GitHub Pages.",
+			"title": "Сайт на React",
+			"description": "Попередньо згенерований бізнес-сайт на React 19, Vite і React Router: кожна сторінка зі своїми метаданими та JSON-LD, українська й англійська, світлий і темний режим, GitHub Pages.",
 			"image": "https://app.itkamianets.com/seo/pages/constructors--react-default.jpg"
 		},
 		"/constructors/vue-default": {
-			"title": "Застосунок на Vue",
-			"description": "Односторінковий застосунок на Vue, Vite і TypeScript. Стартер на Vue, який буде перебудовано за правилами App ITKP: Vite, TypeScript, Vue Router and Pinia, спільні теки (pages, layouts, feature, shared), токени теми, JSON-переклади, приклад фічі зі специфікацією Vitest, CI і розгортання на GitHub Pages.",
+			"title": "Сайт на Vue",
+			"description": "Попередньо згенерований бізнес-сайт на Vue 3, Vite, Vue Router і vite-ssg: кожна сторінка зі своїми метаданими та JSON-LD, українська й англійська, світлий і темний режим, GitHub Pages.",
 			"image": "https://app.itkamianets.com/seo/pages/constructors--vue-default.jpg"
 		},
 		"/constructors/ngx-capacitor": {
@@ -254,7 +254,7 @@
 		},
 		"/packages/react-core": {
 			"title": "react-core",
-			"description": "react-core: запланований пакет App ITKP для React. Сховище, метадані сторінок, API-клієнт і переклади, як у ngx-core, ngx-http і ngx-translate для Angular.",
+			"description": "Пакет @wawjs/react-core для React 19: безпечне для SSR сховище, метатеги сторінок і JSON-LD, визначення ОС, шина подій, світлий і темний режим та екран запуску.",
 			"image": "https://app.itkamianets.com/seo/pages/packages--react-core.jpg"
 		},
 		"/packages/react-prime": {
@@ -264,7 +264,7 @@
 		},
 		"/packages/vue-core": {
 			"title": "vue-core",
-			"description": "vue-core: запланований пакет App ITKP для Vue. Сховище, метадані сторінок, API-клієнт і переклади на composables, як у ngx-core, ngx-http і ngx-translate.",
+			"description": "Пакет @wawjs/vue-core для Vue 3: безпечне для SSR сховище, метатеги сторінок і JSON-LD через @unhead/vue, визначення ОС, світлий і темний режим та екран запуску.",
 			"image": "https://app.itkamianets.com/seo/pages/packages--vue-core.jpg"
 		},
 		"/packages/vue-prime": {
@@ -306,6 +306,26 @@
 			"title": "Адмінка Butterfly на ngx-prime",
 			"description": "Шаблон бізнес-системи на ngx-prime і Angular 22: CRM-сторінки за моделлю ngx-bos, довідник компонентів і конфігуратор теми.",
 			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-butterfly.jpg"
+		},
+		"/packages/react-translate": {
+			"title": "react-translate",
+			"description": "Пакет @wawjs/react-translate для React 19: переклади з англійським текстом як ключем, типова мова в попередньо згенерованому HTML і збережена мова після гідратації.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--react-translate.jpg"
+		},
+		"/packages/react-default": {
+			"title": "react-default",
+			"description": "Пакет @wawjs/react-default: SEO-помічники, блок schema.org для бізнесу та попередній рендеринг сторінок, sitemap, robots.txt і llms.txt для сайтів на React.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--react-default.jpg"
+		},
+		"/packages/vue-translate": {
+			"title": "vue-translate",
+			"description": "Пакет @wawjs/vue-translate для Vue 3: переклади з англійським текстом як ключем, типова мова в попередньо згенерованому HTML і збережена мова після гідратації.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--vue-translate.jpg"
+		},
+		"/packages/vue-default": {
+			"title": "vue-default",
+			"description": "Пакет @wawjs/vue-default: SEO-помічники, блок schema.org для бізнесу та налаштування vite-ssg для сторінок, 404.html, sitemap, robots.txt і llms.txt.",
+			"image": "https://app.itkamianets.com/seo/pages/packages--vue-default.jpg"
 		}
 	},
 	"structuredData": {

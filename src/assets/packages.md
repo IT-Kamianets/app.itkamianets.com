@@ -6,7 +6,7 @@ Every package of the IT Kamianets App Framework (also called App ITKP): what it 
 - Source: https://github.com/WebArtWork
 - This file: https://app.itkamianets.com/packages.md (generated from the website catalog on every build)
 
-28 packages: 1 Styles, 19 Angular, 2 React, 2 Vue, 4 Capacitor. 11 constructors, 3 apps.
+32 packages: 1 Styles, 19 Angular, 4 React, 4 Vue, 4 Capacitor. 11 constructors, 3 apps.
 
 ## How the framework is built
 
@@ -70,7 +70,9 @@ React libraries (@wawjs/react-*).
 
 | Package | What it does | Depends on |
 |---|---|---|
-| [`react-core`](#react-core) | Planned: the React counterpart of ngx-core, ngx-http and ngx-translate, so React apps get the same storage, metadata, HTTP and translation helpers as Angular apps. | - |
+| [`react-core`](#react-core) | The base of every React app in the family: SSR-safe storage, page meta and JSON-LD, OS detection, an event emitter, light and dark mode and the startup screen. | - |
+| [`react-translate`](#react-translate) | Translations for React apps and pre-rendered sites, with the English text as the key and the saved language applied after hydration. | `react-core` |
+| [`react-default`](#react-default) | The package of the React site constructor: SEO helpers, the schema.org block of a business and the pre-render step that writes every page, the sitemap, robots.txt and llms.txt. | `react-core` |
 | [`react-prime`](#react-prime) | An MIT-licensed React UI library with about 90 components, continued from the last open PrimeReact 10.9.9 code. | - |
 
 ### Vue
@@ -79,7 +81,9 @@ Vue libraries (@wawjs/vue-*).
 
 | Package | What it does | Depends on |
 |---|---|---|
-| [`vue-core`](#vue-core) | Planned: the Vue counterpart of ngx-core, ngx-http and ngx-translate, so Vue apps get the same storage, metadata, HTTP and translation helpers as Angular apps. | - |
+| [`vue-core`](#vue-core) | The base of every Vue app in the family: SSR-safe storage, page meta and JSON-LD through @unhead/vue, OS detection, an event emitter, light and dark mode and the startup screen. | - |
+| [`vue-translate`](#vue-translate) | Translations for Vue apps and pre-rendered sites, with the English text as the key and the saved language applied after hydration. | `vue-core` |
+| [`vue-default`](#vue-default) | The package of the Vue site constructor: SEO helpers, the schema.org block of a business and the vite-ssg options that write every page, 404.html, the sitemap, robots.txt and llms.txt. | `vue-core` |
 | [`vue-prime`](#vue-prime) | An MIT-licensed Vue 3 UI library with 80+ components, continued from the last open PrimeVue 4.5.5 code and styled by css-prime. | `css-prime` |
 
 ### Capacitor
@@ -199,37 +203,37 @@ A business operating system template built on ngx-prime, started from ngx-bos: a
 | Starter repository | https://github.com/WebArtWork/ngx-prime-butterfly.webart.work |
 | Page | https://app.itkamianets.com/constructors/ngx-prime-butterfly |
 
-### React app
+### React site
 
-The React starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, React Router, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.
+The React counterpart of the Angular site: React 19, Vite and React Router with every page pre-rendered to static HTML and hydrated, Tailwind CSS 4, a flag language menu, light and dark mode, and the company profile in one JSON file. Shared behavior comes from the @wawjs/react-default package.
 
 | | |
 |---|---|
 | Framework | react |
-| Kind | app: A React single-page app on Vite and TypeScript |
-| Platforms | Web, Android, iOS and desktop: planned |
-| Status | planned |
-| Built with it | - |
-| Starts with | [`react-core`](#react-core), [`react-prime`](#react-prime) |
-| Adds when needed | [`css-prime`](#css-prime) |
-| Your project | `<project>-app` |
+| Kind | site: A pre-rendered business site on React 19 |
+| Platforms | Web |
+| Status | released |
+| Built with it | react.webart.work, react.itkamianets.com, react.ternopil.space |
+| Starts with | [`react-default`](#react-default), [`react-core`](#react-core), [`react-translate`](#react-translate), [`react-prime`](#react-prime) |
+| Adds when needed | - |
+| Your project | `<project>.<domain>` |
 | Starter repository | https://github.com/WebArtWork/react-default |
 | Page | https://app.itkamianets.com/constructors/react-default |
 
-### Vue app
+### Vue site
 
-The Vue starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, Vue Router and Pinia, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.
+The Vue counterpart of the Angular site: Vue 3 single-file components, Vite, Vue Router and vite-ssg with every page pre-rendered to static HTML and hydrated, Tailwind CSS 4, a flag language menu, light and dark mode, and the company profile in one JSON file. Shared behavior comes from the @wawjs/vue-default package.
 
 | | |
 |---|---|
 | Framework | vue |
-| Kind | app: A Vue single-page app on Vite and TypeScript |
-| Platforms | Web, Android, iOS and desktop: planned |
-| Status | planned |
-| Built with it | - |
-| Starts with | [`vue-core`](#vue-core), [`vue-prime`](#vue-prime) |
-| Adds when needed | [`css-prime`](#css-prime) |
-| Your project | `<project>-app` |
+| Kind | site: A pre-rendered business site on Vue 3 |
+| Platforms | Web |
+| Status | released |
+| Built with it | vue.webart.work, vue.itkamianets.com, vue.ternopil.space |
+| Starts with | [`vue-default`](#vue-default), [`vue-core`](#vue-core), [`vue-translate`](#vue-translate), [`vue-prime`](#vue-prime) |
+| Adds when needed | - |
+| Your project | `<project>.<domain>` |
 | Starter repository | https://github.com/WebArtWork/vue-default |
 | Page | https://app.itkamianets.com/constructors/vue-default |
 
@@ -1798,34 +1802,171 @@ React libraries (@wawjs/react-*).
 
 ### react-core
 
-Planned: the React counterpart of ngx-core, ngx-http and ngx-translate, so React apps get the same storage, metadata, HTTP and translation helpers as Angular apps.
+The base of every React app in the family: SSR-safe storage, page meta and JSON-LD, OS detection, an event emitter, light and dark mode and the startup screen.
 
 | | |
 |---|---|
-| npm | not on npm |
-| Status | planned |
+| npm | `@wawjs/react-core` |
+| Status | v19.0.0 |
 | Depends on | nothing |
-| Used by | nothing in the framework |
-| Repository | https://github.com/WebArtWork/react-core |
+| Used by | [`react-translate`](#react-translate), [`react-default`](#react-default) |
+| Repository | https://github.com/WebArtWork/react-packages |
 | Page | https://app.itkamianets.com/packages/react-core |
 
-**Purpose.** The App ITKP rules give React apps shared @wawjs/react-* packages, the way Angular apps have @wawjs/ngx-*. react-core is the planned first one. It would bring the ideas of ngx-core, ngx-http and ngx-translate to hooks: a guarded storage wrapper, page metadata for prerendered sites, an API client with a base URL from the environment, and translations keyed by the English text. No code exists yet; the repository name WebArtWork/react-core is planned.
+**Purpose.** react-core is the React counterpart of ngx-core. Every helper is safe during pre-rendering and hydration: storage returns its fallback on the server and when the browser blocks it, page meta is rendered by React 19 into the head of the static HTML, and values that only the browser knows (the OS, the saved theme) appear after hydration, so the first render always matches the pre-rendered page.
 
-**Usage.** Not available yet. Until it exists, React apps keep these helpers in their own feature folders, as the App ITKP rules describe.
+**Usage.** Wrap the app in MetaProvider with the site defaults, render PageMeta and JsonLd on each page, read and save values through store, and add themeModeScript() and startupScript() to index.html.
 
-**Will include:**
+**Includes:**
 
-- Storage helpers wrapped in try/catch, safe in private windows and webviews.
-- Page title, description and social tags for prerendered sites.
-- An API client that reads its base URL from the environment and wraps waw CRUD endpoints.
-- Translations from src/i18n/<lang>.json, keyed by the English text.
+- Published on npm as @wawjs/react-core 19.0.0 from the react-packages monorepo.
+- Used by react-default, react-translate and the demo site react-app.webart.work.
+- Vitest specs cover storage, meta, OS detection, the emitter and the theme.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `store, createStore({ prefix })` | Key-value storage over localStorage, safe on the server. |
+| `<MetaProvider value>` | Site defaults for every PageMeta: site URL, title suffix, image, robots. |
+| `<PageMeta title description canonical />` | The meta tags of one page. |
+| `<JsonLd data />` | A schema.org JSON-LD block. |
+| `useHydrated(), useOs(), useThemeMode()` | Hooks for values that only the browser knows. |
+| `useEmitter(name, handler)` | Listens to an app event while the component is mounted. |
+
+**Example:**
+
+```js
+import { JsonLd, MetaProvider, PageMeta } from '@wawjs/react-core';
+
+export function AboutPage() {
+	return (
+		<MetaProvider value={{ siteUrl: 'https://acme.example', titleSuffix: ' | Acme' }}>
+			<PageMeta title="About us" description="Who we are" canonical="/about" />
+			<JsonLd data={{ '@context': 'https://schema.org', '@type': 'Organization', name: 'Acme' }} />
+			<h1>About us</h1>
+		</MetaProvider>
+	);
+}
+```
 
 **Install:**
 
+```text
+npm install @wawjs/react-core
+```
+
 Requirements:
 
-- React 19 and TypeScript
-- Vite, as in the App ITKP React stack
+- React 19 and react-dom
+- Node.js 24 and npm 11 or later
+
+### react-translate
+
+Translations for React apps and pre-rendered sites, with the English text as the key and the saved language applied after hydration.
+
+| | |
+|---|---|
+| npm | `@wawjs/react-translate` |
+| Status | v19.0.0 |
+| Depends on | [`react-core`](#react-core) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/react-packages |
+| Page | https://app.itkamianets.com/packages/react-translate |
+
+**Purpose.** react-translate is the React counterpart of ngx-translate. Each language is a JSON object map keyed by the English text, the first render uses the default language so hydration matches the pre-rendered HTML, and the visitor’s saved language is applied right after, while the startup screen covers the page.
+
+**Usage.** Wrap the app in TranslateProvider with the languages, the default language and the bundled dictionaries, then call t() from useTranslate() or wrap text in <T>.
+
+**Includes:**
+
+- Published on npm as @wawjs/react-translate 19.0.0 from the react-packages monorepo.
+- Used by react-default and react-app.webart.work.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `<TranslateProvider config>` | Languages, the default language, bundled dictionaries and an optional loader. |
+| `useTranslate()` | t, language, languages, setLanguage and ready. |
+| `<T>Save</T>` | Translates its text. |
+
+**Example:**
+
+```js
+import { T, useTranslate } from '@wawjs/react-translate';
+
+export function SaveButton() {
+	const { t } = useTranslate();
+
+	return (
+		<button aria-label={t('Save the form')}>
+			<T>Save</T>
+		</button>
+	);
+}
+```
+
+**Install:**
+
+```text
+npm install @wawjs/react-translate
+```
+
+Requirements:
+
+- React 19 and react-dom
+
+### react-default
+
+The package of the React site constructor: SEO helpers, the schema.org block of a business and the pre-render step that writes every page, the sitemap, robots.txt and llms.txt.
+
+| | |
+|---|---|
+| npm | `@wawjs/react-default` |
+| Status | v19.0.0 |
+| Depends on | [`react-core`](#react-core) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/react-default |
+| Page | https://app.itkamianets.com/packages/react-default |
+
+**Purpose.** react-default holds what every site made from the React constructor shares, so a fix reaches all of them through npm: the meta of each route from the company profile, the organization JSON-LD, and a pre-render step for React Router apps built with Vite. It also ships the guides that coding agents read before they change a site.
+
+**Usage.** Pass buildRouteMeta(profile, path) to PageMeta on each page and buildOrganizationJsonLd() to JsonLd once; run prerenderSite() from @wawjs/react-default/prerender after the client and server builds.
+
+**Includes:**
+
+- Published on npm as @wawjs/react-default 19.0.0; the constructor and the package share one version.
+- Runs the 10 organization sites on react.<site>.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `buildRouteMeta(profile, path)` | The page meta of a route: its override, the defaults on the home page, the canonical path. |
+| `buildOrganizationJsonLd(info)` | The schema.org object of a business. |
+| `prerenderSite(options)` | Writes the static site after the Vite builds. |
+
+**Example:**
+
+```js
+import { PageMeta } from '@wawjs/react-core';
+import { buildRouteMeta } from '@wawjs/react-default';
+
+export function AboutPage({ profile }) {
+	return <PageMeta {...buildRouteMeta(profile, '/about')} />;
+}
+```
+
+**Install:**
+
+```text
+npm install @wawjs/react-default
+```
+
+Requirements:
+
+- React 19, React Router 8 and Vite
 
 ### react-prime
 
@@ -1847,9 +1988,9 @@ An MIT-licensed React UI library with about 90 components, continued from the la
 **Includes:**
 
 - Published on npm as @wawjs/react-prime 1.0.2.
-- One entry point per component plus api and hooks; 56 theme CSS files under resources/themes.
-- The documentation site still shows primereact import paths; replace them with @wawjs/react-prime.
-- No App ITKP template uses it yet, and it has no roadmap file.
+- Version 19.0.0 (React 19 only, versions follow the React major, releases from pull requests) is in a pull request; the owner merges and releases it.
+- react-default and react-app.webart.work use its unstyled Menu with Tailwind pass-through.
+- Unlike ngx-prime and vue-prime, it still uses the PrimeReact 10 CSS themes, not css-prime.
 
 **API:**
 
@@ -1894,7 +2035,7 @@ npm install @wawjs/react-prime
 
 Requirements:
 
-- React 17, 18 or 19 and react-dom
+- React 17, 18 or 19 and react-dom (19.0.0 needs React 19)
 - react-transition-group (installed with it)
 
 ## Vue
@@ -1903,34 +2044,173 @@ Vue libraries (@wawjs/vue-*).
 
 ### vue-core
 
-Planned: the Vue counterpart of ngx-core, ngx-http and ngx-translate, so Vue apps get the same storage, metadata, HTTP and translation helpers as Angular apps.
+The base of every Vue app in the family: SSR-safe storage, page meta and JSON-LD through @unhead/vue, OS detection, an event emitter, light and dark mode and the startup screen.
 
 | | |
 |---|---|
-| npm | not on npm |
-| Status | planned |
+| npm | `@wawjs/vue-core` |
+| Status | v3.0.0 |
 | Depends on | nothing |
-| Used by | nothing in the framework |
-| Repository | https://github.com/WebArtWork/vue-core |
+| Used by | [`vue-translate`](#vue-translate), [`vue-default`](#vue-default) |
+| Repository | https://github.com/WebArtWork/vue-packages |
 | Page | https://app.itkamianets.com/packages/vue-core |
 
-**Purpose.** The App ITKP rules give Vue apps shared @wawjs/vue-* packages, the way Angular apps have @wawjs/ngx-*. vue-core is the planned first one. It would bring the ideas of ngx-core, ngx-http and ngx-translate to composables and Pinia: a guarded storage wrapper, page metadata for prerendered sites, an API client with a base URL from the environment, and translations keyed by the English text. No code exists yet; the repository name WebArtWork/vue-core is planned.
+**Purpose.** vue-core is the Vue counterpart of ngx-core, written as composables. Page meta goes through @unhead/vue, so vite-ssg writes it into the pre-rendered HTML, and every helper renders the same on the server and in the first browser render: values that only the browser knows appear once the app is mounted.
 
-**Usage.** Not available yet. Until it exists, Vue apps keep these helpers in their own feature folders, as the App ITKP rules describe.
+**Usage.** Call provideMetaDefaults() once in the root component, usePageMeta() and useJsonLd() on each page with a getter that follows the language, and add themeModeScript() and startupScript() to index.html.
 
-**Will include:**
+**Includes:**
 
-- Storage helpers wrapped in try/catch, safe in private windows and webviews.
-- Page title, description and social tags for prerendered sites.
-- An API client that reads its base URL from the environment and wraps waw CRUD endpoints.
-- Translations from src/i18n/<lang>.json, keyed by the English text.
+- Published on npm as @wawjs/vue-core 3.0.0 from the vue-packages monorepo.
+- Used by vue-default, vue-translate and the demo site vue-app.webart.work.
+- Vitest specs render pages on the server and check the head tags.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `provideMetaDefaults(defaults)` | Site defaults for every page: site URL, title suffix, image, robots. |
+| `usePageMeta(page)` | The meta tags of one page. |
+| `useJsonLd(data, id)` | A schema.org JSON-LD block. |
+| `store, createStore({ prefix })` | Key-value storage over localStorage, safe on the server. |
+| `useHydrated(), useOs(), useThemeMode()` | Composables for values that only the browser knows. |
+
+**Example:**
+
+```js
+<script setup lang="ts">
+import { useJsonLd, usePageMeta } from '@wawjs/vue-core';
+
+usePageMeta({ title: 'About us', description: 'Who we are', canonical: '/about' });
+useJsonLd({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Acme' });
+</script>
+
+<template>
+	<h1>About us</h1>
+</template>
+```
 
 **Install:**
 
+```text
+npm install @wawjs/vue-core
+```
+
 Requirements:
 
-- Vue 3 and TypeScript
-- Vite and Pinia, as in the App ITKP Vue stack
+- Vue 3.5 or later and @unhead/vue 3
+- Node.js 24 and npm 11 or later
+
+### vue-translate
+
+Translations for Vue apps and pre-rendered sites, with the English text as the key and the saved language applied after hydration.
+
+| | |
+|---|---|
+| npm | `@wawjs/vue-translate` |
+| Status | v3.0.0 |
+| Depends on | [`vue-core`](#vue-core) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/vue-packages |
+| Page | https://app.itkamianets.com/packages/vue-translate |
+
+**Purpose.** vue-translate is the Vue counterpart of ngx-translate, installed as a Vue plugin. The first render uses the default language, so hydration matches the pre-rendered HTML; the visitor’s saved language is applied once the app is mounted, and html lang follows the language.
+
+**Usage.** Install translatePlugin(config) with the languages, the default language and the bundled dictionaries, then call t() from useTranslate() or use the <T text> component.
+
+**Includes:**
+
+- Published on npm as @wawjs/vue-translate 3.0.0 from the vue-packages monorepo.
+- Used by vue-default and vue-app.webart.work.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `translatePlugin(config)` | Languages, the default language, bundled dictionaries and an optional loader. |
+| `useTranslate()` | t, language, languages, setLanguage and ready. |
+| `<T text="Save" />` | Translates its text. |
+
+**Example:**
+
+```js
+<script setup lang="ts">
+import { T, useTranslate } from '@wawjs/vue-translate';
+
+const { t } = useTranslate();
+</script>
+
+<template>
+	<button type="button" :aria-label="t('Save the form')"><T text="Save" /></button>
+</template>
+```
+
+**Install:**
+
+```text
+npm install @wawjs/vue-translate
+```
+
+Requirements:
+
+- Vue 3.5 or later
+
+### vue-default
+
+The package of the Vue site constructor: SEO helpers, the schema.org block of a business and the vite-ssg options that write every page, 404.html, the sitemap, robots.txt and llms.txt.
+
+| | |
+|---|---|
+| npm | `@wawjs/vue-default` |
+| Status | v3.0.0 |
+| Depends on | [`vue-core`](#vue-core) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/WebArtWork/vue-default |
+| Page | https://app.itkamianets.com/packages/vue-default |
+
+**Purpose.** vue-default holds what every site made from the Vue constructor shares, so a fix reaches all of them through npm: the meta of each route from the company profile, the organization JSON-LD, and defaultSsgOptions() for vite-ssg, which sets html lang to the default language and writes the files search engines and language models read. It also ships the guides for coding agents.
+
+**Usage.** Call usePageMeta(() => buildRouteMeta(profile, path)) on each page and useJsonLd() with buildOrganizationJsonLd() once; spread defaultSsgOptions(site) from @wawjs/vue-default/ssg into ssgOptions in vite.config.ts.
+
+**Includes:**
+
+- Published on npm as @wawjs/vue-default 3.0.0; the constructor and the package share one version.
+- Runs the 10 organization sites on vue.<site>.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `buildRouteMeta(profile, path)` | The page meta of a route: its override, the defaults on the home page, the canonical path. |
+| `buildOrganizationJsonLd(info)` | The schema.org object of a business. |
+| `defaultSsgOptions(site, options)` | The vite-ssg options of a pre-rendered site. |
+
+**Example:**
+
+```js
+// vite.config.ts
+import { defaultSsgOptions } from '@wawjs/vue-default/ssg';
+
+export default defineConfig({
+	ssgOptions: defaultSsgOptions({
+		url: 'https://acme.example',
+		name: 'Acme',
+		description: 'We build sites.',
+		language: 'ua',
+		htmlLang: 'uk',
+	}),
+});
+```
+
+**Install:**
+
+```text
+npm install @wawjs/vue-default
+```
+
+Requirements:
+
+- Vue 3.5 or later, Vue Router and vite-ssg
 
 ### vue-prime
 
@@ -1951,10 +2231,9 @@ An MIT-licensed Vue 3 UI library with 80+ components, continued from the last op
 
 **Includes:**
 
-- Published on npm as @wawjs/vue-prime 4.5.5, with core, icons, forms, metadata, mcp, nuxt-module and auto-import-resolver packages at the same version.
-- Depends on css-prime-styled, css-prime-styles and css-prime-utils 1.1.
-- Documentation site at webartwork.github.io/vue-prime.
-- No App ITKP template uses it yet. The repository still has .claude/settings.local.json committed.
+- Published on npm as @wawjs/vue-prime 4.5.5, the version number of the PrimeVue code it continues.
+- Version 3.0.0 of all 8 packages (versions follow the Vue major, releases from pull requests) is in a pull request; after the release 4.5.5 is deprecated.
+- vue-default and vue-app.webart.work use it with css-prime themes and pre-rendered theme styles.
 
 **API:**
 

@@ -294,78 +294,110 @@
 	},
 	{
 		"slug": "react-default",
-		"name": "React app",
-		"icon": "code",
+		"name": "React site",
+		"icon": "layers",
 		"kind": "react",
-		"target": "app",
-		"tagline": "A React single-page app on Vite and TypeScript",
-		"status": "planned",
+		"target": "site",
+		"status": "released",
 		"repo": "react-default",
-		"description": "The React starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, React Router, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.",
-		"agentTypes": ["A web app behind a sign-in", "A team that prefers React to Angular"],
-		"examples": [],
-		"packages": ["react-core", "react-prime"],
-		"optional": ["css-prime"],
-		"platforms": ["Web", "Android, iOS and desktop: planned"],
-		"features": [
-			"The same project structure as the Angular starters",
-			"Theme tokens with light and dark mode",
-			"JSON translations with the English text as the key",
-			"Sign-in and calls to an API ITKP back end"
+		"agentTypes": [
+			"A company or product landing site",
+			"A personal or portfolio site",
+			"A team that prefers React to Angular"
 		],
+		"examples": ["react.webart.work", "react.itkamianets.com", "react.ternopil.space"],
+		"packages": ["react-default", "react-core", "react-translate", "react-prime"],
+		"optional": [],
+		"platforms": ["Web"],
 		"contents": [
 			{
-				"path": "src/app/",
-				"text": "pages, layouts, features and shared UI"
+				"path": "src/app/pages/",
+				"text": "the landing page and a not-found page to start from"
+			},
+			{
+				"path": "src/data/company/company.json",
+				"text": "the company profile and its texts in each language"
+			},
+			{
+				"path": "src/i18n/",
+				"text": "translations"
 			},
 			{
 				"path": "AGENTS.md",
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": ["<project>-app"],
+		"generated": ["<project>.<domain>"],
+		"tagline": "A pre-rendered business site on React 19",
+		"description": "The React counterpart of the Angular site: React 19, Vite and React Router with every page pre-rendered to static HTML and hydrated, Tailwind CSS 4, a flag language menu, light and dark mode, and the company profile in one JSON file. Shared behavior comes from the @wawjs/react-default package.",
+		"features": [
+			"Every page pre-rendered with its title, description, canonical link, social tags and JSON-LD",
+			"sitemap.xml, robots.txt and llms.txt written at build time",
+			"Light and dark mode set before first paint",
+			"Ukrainian and English through JSON translations",
+			"Deployed to GitHub Pages; no server needed",
+			"Ready for Capacitor: the build is the whole app"
+		],
 		"setup": [
 			"Clone WebArtWork/react-default under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
-			"Run npm run dev and build your pages in src/app/pages/."
+			"Fill src/data/company/company.json: name, site URL, logo and the texts in each language.",
+			"Build your pages in src/app/pages/ and run npm start.",
+			"Run npm run build, then publish dist/client to GitHub Pages with a CNAME."
 		]
 	},
 	{
 		"slug": "vue-default",
-		"name": "Vue app",
-		"icon": "code",
+		"name": "Vue site",
+		"icon": "layers",
 		"kind": "vue",
-		"target": "app",
-		"tagline": "A Vue single-page app on Vite and TypeScript",
-		"status": "planned",
+		"target": "site",
+		"status": "released",
 		"repo": "vue-default",
-		"description": "The Vue starter, to be rebuilt on the App ITKP rules: Vite, TypeScript, Vue Router and Pinia, the shared folders (pages, layouts, feature, shared), theme tokens, JSON translations, an example feature with a Vitest spec, CI and a GitHub Pages deploy. The repository exists from 2024 but predates the rules.",
-		"agentTypes": ["A web app behind a sign-in", "A team that prefers Vue to Angular"],
-		"examples": [],
-		"packages": ["vue-core", "vue-prime"],
-		"optional": ["css-prime"],
-		"platforms": ["Web", "Android, iOS and desktop: planned"],
-		"features": [
-			"The same project structure as the Angular starters",
-			"Theme tokens with light and dark mode",
-			"JSON translations with the English text as the key",
-			"Sign-in and calls to an API ITKP back end"
+		"agentTypes": [
+			"A company or product landing site",
+			"A personal or portfolio site",
+			"A team that prefers Vue to Angular"
 		],
+		"examples": ["vue.webart.work", "vue.itkamianets.com", "vue.ternopil.space"],
+		"packages": ["vue-default", "vue-core", "vue-translate", "vue-prime"],
+		"optional": [],
+		"platforms": ["Web"],
 		"contents": [
 			{
-				"path": "src/app/",
-				"text": "pages, layouts, features and shared UI"
+				"path": "src/app/pages/",
+				"text": "the landing page and a not-found page to start from"
+			},
+			{
+				"path": "src/data/company/company.json",
+				"text": "the company profile and its texts in each language"
+			},
+			{
+				"path": "src/i18n/",
+				"text": "translations"
 			},
 			{
 				"path": "AGENTS.md",
 				"text": "the guide for you and your AI agent"
 			}
 		],
-		"generated": ["<project>-app"],
+		"generated": ["<project>.<domain>"],
+		"tagline": "A pre-rendered business site on Vue 3",
+		"description": "The Vue counterpart of the Angular site: Vue 3 single-file components, Vite, Vue Router and vite-ssg with every page pre-rendered to static HTML and hydrated, Tailwind CSS 4, a flag language menu, light and dark mode, and the company profile in one JSON file. Shared behavior comes from the @wawjs/vue-default package.",
+		"features": [
+			"Every page pre-rendered with its title, description, canonical link, social tags and JSON-LD",
+			"sitemap.xml, robots.txt and llms.txt written at build time",
+			"Light and dark mode set before first paint",
+			"Ukrainian and English through JSON translations",
+			"Deployed to GitHub Pages; no server needed",
+			"Ready for Capacitor: the build is the whole app"
+		],
 		"setup": [
 			"Clone WebArtWork/vue-default under your project's name and point origin at your own repository.",
 			"Install Node.js 24 LTS, then run npm install.",
-			"Run npm run dev and build your pages in src/app/pages/."
+			"Fill src/data/company/company.json: name, site URL, logo and the texts in each language.",
+			"Build your pages in src/app/pages/ and run npm start.",
+			"Run npm run build, then publish dist to GitHub Pages with a CNAME."
 		]
 	},
 	{
