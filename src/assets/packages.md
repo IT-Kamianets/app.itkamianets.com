@@ -1975,7 +1975,7 @@ An MIT-licensed React UI library with about 90 components, continued from the la
 | | |
 |---|---|
 | npm | `@wawjs/react-prime` |
-| Status | v1.0.2 |
+| Status | v19.0.0 |
 | Depends on | nothing |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/react-prime |
@@ -1987,8 +1987,7 @@ An MIT-licensed React UI library with about 90 components, continued from the la
 
 **Includes:**
 
-- Published on npm as @wawjs/react-prime 1.0.2.
-- Version 19.0.0 (React 19 only, versions follow the React major, releases from pull requests) is in a pull request; the owner merges and releases it.
+- Published on npm as @wawjs/react-prime 19.0.0: versions follow the React major, releases come from pull requests with npm trusted publishing.
 - react-default and react-app.webart.work use its unstyled Menu with Tailwind pass-through.
 - Unlike ngx-prime and vue-prime, it still uses the PrimeReact 10 CSS themes, not css-prime.
 
@@ -2035,7 +2034,7 @@ npm install @wawjs/react-prime
 
 Requirements:
 
-- React 17, 18 or 19 and react-dom (19.0.0 needs React 19)
+- React 19 and react-dom 19
 - react-transition-group (installed with it)
 
 ## Vue
@@ -2219,7 +2218,7 @@ An MIT-licensed Vue 3 UI library with 80+ components, continued from the last op
 | | |
 |---|---|
 | npm | `@wawjs/vue-prime` |
-| Status | v4.5.5 |
+| Status | v3.0.0 |
 | Depends on | [`css-prime`](#css-prime) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/WebArtWork/vue-prime |
@@ -2231,8 +2230,7 @@ An MIT-licensed Vue 3 UI library with 80+ components, continued from the last op
 
 **Includes:**
 
-- Published on npm as @wawjs/vue-prime 4.5.5, the version number of the PrimeVue code it continues.
-- Version 3.0.0 of all 8 packages (versions follow the Vue major, releases from pull requests) is in a pull request; after the release 4.5.5 is deprecated.
+- Published on npm as @wawjs/vue-prime 3.0.0 with its 7 companion packages: versions follow the Vue major (4.5.5 was the PrimeVue version), releases come from pull requests with npm trusted publishing.
 - vue-default and vue-app.webart.work use it with css-prime themes and pre-rendered theme styles.
 
 **API:**

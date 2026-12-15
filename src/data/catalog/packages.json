@@ -1580,23 +1580,19 @@
 		"slug": "react-prime",
 		"name": "react-prime",
 		"group": "React",
-		"status": "in-progress",
+		"status": "released",
 		"summary": "An MIT-licensed React UI library with about 90 components, continued from the last open PrimeReact 10.9.9 code.",
 		"purpose": "react-prime keeps the MIT-licensed PrimeReact 10.9.9 code alive after upstream changed direction. It is the UI library the App ITKP rules name for React apps. Unlike ngx-prime and vue-prime, it still uses the PrimeReact 10 CSS themes, not css-prime.",
 		"dependencies": [],
-		"version": "1.0.2",
+		"version": "19.0.0",
 		"license": "MIT",
 		"repo": "https://github.com/WebArtWork/react-prime",
 		"packageId": "@wawjs/react-prime",
 		"install": "npm install @wawjs/react-prime",
-		"requirements": [
-			"React 17, 18 or 19 and react-dom (19.0.0 needs React 19)",
-			"react-transition-group (installed with it)"
-		],
+		"requirements": ["React 19 and react-dom 19", "react-transition-group (installed with it)"],
 		"usage": "Import a theme CSS file once, wrap the app in PrimeReactProvider, then import each component from its own path, for example @wawjs/react-prime/button.",
 		"current": [
-			"Published on npm as @wawjs/react-prime 1.0.2.",
-			"Version 19.0.0 (React 19 only, versions follow the React major, releases from pull requests) is in a pull request; the owner merges and releases it.",
+			"Published on npm as @wawjs/react-prime 19.0.0: versions follow the React major, releases come from pull requests with npm trusted publishing.",
 			"react-default and react-app.webart.work use its unstyled Menu with Tailwind pass-through.",
 			"Unlike ngx-prime and vue-prime, it still uses the PrimeReact 10 CSS themes, not css-prime."
 		],
@@ -1609,7 +1605,6 @@
 		],
 		"examples": ["A React admin page with a data table and a toast after saving."],
 		"roadmap": [
-			"Release 19.0.0 from its pull request, then move react-app and react-default to it.",
 			"Decide whether to move to css-prime themes so React, Angular and Vue share one theme."
 		],
 		"related": ["react-core", "react-default", "ngx-prime", "vue-prime", "css-prime"],
@@ -1795,11 +1790,11 @@
 		"slug": "vue-prime",
 		"name": "vue-prime",
 		"group": "Vue",
-		"status": "in-progress",
+		"status": "released",
 		"summary": "An MIT-licensed Vue 3 UI library with 80+ components, continued from the last open PrimeVue 4.5.5 code and styled by css-prime.",
 		"purpose": "vue-prime keeps the MIT-licensed PrimeVue 4.5.5 code alive after upstream changed direction. It is the UI library the App ITKP rules name for Vue apps. It shares css-prime with ngx-prime, so Angular and Vue apps can use the same theme presets.",
 		"dependencies": ["css-prime"],
-		"version": "4.5.5",
+		"version": "3.0.0",
 		"license": "MIT",
 		"repo": "https://github.com/WebArtWork/vue-prime",
 		"packageId": "@wawjs/vue-prime",
@@ -1807,8 +1802,7 @@
 		"requirements": ["Vue 3.5 or later", "A theme preset from @wawjs/css-prime-themes"],
 		"usage": "Install the plugin from @wawjs/vue-prime/config with a theme preset, then import each component from its own path, for example @wawjs/vue-prime/button.",
 		"current": [
-			"Published on npm as @wawjs/vue-prime 4.5.5, the version number of the PrimeVue code it continues.",
-			"Version 3.0.0 of all 8 packages (versions follow the Vue major, releases from pull requests) is in a pull request; after the release 4.5.5 is deprecated.",
+			"Published on npm as @wawjs/vue-prime 3.0.0 with its 7 companion packages: versions follow the Vue major (4.5.5 was the PrimeVue version), releases come from pull requests with npm trusted publishing.",
 			"vue-default and vue-app.webart.work use it with css-prime themes and pre-rendered theme styles."
 		],
 		"features": [
@@ -1823,7 +1817,7 @@
 			"A Nuxt site that loads only the components it uses."
 		],
 		"roadmap": [
-			"Release 3.0.0 from its pull request, then move vue-app and vue-default to it."
+			"Keep every package in step with Vue 3 minor releases; a new major waits for Vue 4."
 		],
 		"related": ["vue-core", "vue-default", "css-prime", "ngx-prime", "react-prime"],
 		"optional": [
