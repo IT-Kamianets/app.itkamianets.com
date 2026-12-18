@@ -417,7 +417,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The mobile and desktop constructors for Angular, React and Vue are planned and come after the Angular templates are aligned with the rules. The Agent App ran on Android and Electron in its first version and returns to them with the Angular constructor."
+						"text": "There is no separate mobile or desktop constructor: an app adds Capacitor (Android, iOS) and Capawesome Electron (desktop) when it needs them, and uses the @wawjs Capacitor plugins for native features. The Agent App ran on Android and Electron in its first version."
 					}
 				]
 			}
