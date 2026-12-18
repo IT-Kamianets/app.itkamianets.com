@@ -6,7 +6,7 @@ Every package of the IT Kamianets App Framework (also called App ITKP): what it 
 - Source: https://github.com/WebArtWork
 - This file: https://app.itkamianets.com/packages.md (generated from the website catalog on every build)
 
-32 packages: 1 Styles, 19 Angular, 4 React, 4 Vue, 4 Capacitor. 11 constructors, 3 apps.
+32 packages: 1 Styles, 19 Angular, 4 React, 4 Vue, 4 Capacitor. 8 constructors, 3 apps.
 
 ## How the framework is built
 
@@ -236,57 +236,6 @@ The Vue counterpart of the Angular site: Vue 3 single-file components, Vite, Vue
 | Your project | `<project>.<domain>` |
 | Starter repository | https://github.com/WebArtWork/vue-default |
 | Page | https://app.itkamianets.com/constructors/vue-default |
-
-### Angular mobile and desktop app
-
-A planned starter for Angular apps that ship to phones and computers: the Angular app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.
-
-| | |
-|---|---|
-| Framework | angular |
-| Kind | app: One Angular build for the web, Android, iOS and desktop |
-| Platforms | Web, Android (Capacitor), iOS (Capacitor), Windows, macOS and Linux (Electron) |
-| Status | planned |
-| Built with it | - |
-| Starts with | [`ngx-core`](#ngx-core), [`ngx-http`](#ngx-http), [`ngx-translate`](#ngx-translate), [`ngx-ui`](#ngx-ui) |
-| Adds when needed | - |
-| Your project | `<project>-app` |
-| Starter repository | https://github.com/WebArtWork/ngx-capacitor |
-| Page | https://app.itkamianets.com/constructors/ngx-capacitor |
-
-### React mobile and desktop app
-
-A planned starter for React apps that ship to phones and computers: the React app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.
-
-| | |
-|---|---|
-| Framework | react |
-| Kind | app: One React build for the web, Android, iOS and desktop |
-| Platforms | Web, Android (Capacitor), iOS (Capacitor), Windows, macOS and Linux (Electron) |
-| Status | planned |
-| Built with it | - |
-| Starts with | [`react-core`](#react-core), [`react-prime`](#react-prime) |
-| Adds when needed | - |
-| Your project | `<project>-app` |
-| Starter repository | https://github.com/WebArtWork/react-capacitor |
-| Page | https://app.itkamianets.com/constructors/react-capacitor |
-
-### Vue mobile and desktop app
-
-A planned starter for Vue apps that ship to phones and computers: the Vue app starter plus Capacitor projects for Android and iOS and the Capacitor Electron platform from Capawesome for Windows, macOS and Linux, all from the same web build. On desktop the sandbox, context isolation, a strict Content Security Policy and validated IPC are always on.
-
-| | |
-|---|---|
-| Framework | vue |
-| Kind | app: One Vue build for the web, Android, iOS and desktop |
-| Platforms | Web, Android (Capacitor), iOS (Capacitor), Windows, macOS and Linux (Electron) |
-| Status | planned |
-| Built with it | - |
-| Starts with | [`vue-core`](#vue-core), [`vue-prime`](#vue-prime) |
-| Adds when needed | - |
-| Your project | `<project>-app` |
-| Starter repository | https://github.com/WebArtWork/vue-capacitor |
-| Page | https://app.itkamianets.com/constructors/vue-capacitor |
 
 ## Apps
 

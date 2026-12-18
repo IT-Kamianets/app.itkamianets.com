@@ -131,7 +131,7 @@
 		],
 		"features": [
 			"Specs for the agent client, the stream parser and the transcript model",
-			"Capacitor and Electron were removed in version 0.2 and come back with the mobile and desktop constructor"
+			"Capacitor and Electron were removed in version 0.2"
 		],
 		"roadmap": [
 			"Ship to Android, iOS and desktop from the same build"
