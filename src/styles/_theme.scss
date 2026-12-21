@@ -1,5 +1,5 @@
 /*
- * Design tokens: Voltage (dark first) with a derived light mode.
+ * Design tokens: Voltage with the App ITKP chameleon palette.
  * Components read semantic tokens only. The action color (--primary) marks buttons,
  * selection, active navigation, and focus. It is never used for headings.
  */
@@ -13,8 +13,8 @@ html[data-mode='dark'] {
   --card: oklch(0.215 0.024 264);
   --card-foreground: oklch(0.97 0.006 250);
   --popover: oklch(0.222 0.025 264);
-  --primary: oklch(0.905 0.196 110);
-  --primary-foreground: oklch(0.2 0.02 110);
+  --primary: oklch(0.72 0.19 310);
+  --primary-foreground: oklch(0.17 0.035 280);
   --secondary: oklch(0.262 0.026 264);
   --secondary-foreground: oklch(0.86 0.012 250);
   --muted: oklch(0.238 0.022 264);
@@ -24,10 +24,9 @@ html[data-mode='dark'] {
   --destructive: oklch(0.62 0.21 24);
   --border: oklch(0.305 0.026 264);
   --input: oklch(0.245 0.024 264);
-  --ring: oklch(0.905 0.196 110);
+  --ring: var(--primary);
   --selected: color-mix(in oklch, var(--primary) 11%, var(--background));
-  /* Line color of the room figure: the action yellow on dark, a deeper gold on light. */
-  --figure: oklch(0.905 0.196 110);
+  --figure: var(--primary);
 
   --shadow-xs: 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.5), 0 0 0 0.0625rem oklch(1 0 0 / 0.03);
   --shadow-sm: 0 0.0625rem 0.1875rem 0 oklch(0 0 0 / 0.5), 0 0.0625rem 0.125rem -0.0625rem oklch(0 0 0 / 0.4), 0 0 0 0.0625rem oklch(1 0 0 / 0.03);
@@ -36,27 +35,29 @@ html[data-mode='dark'] {
   --shadow-inset: inset 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.35);
 }
 
-/* Derived from the Voltage structure: same action color, light surfaces. */
+/* Light surfaces with a deeper violet for readable controls and links. */
 html[data-mode='light'] {
   color-scheme: light;
 
-  --background: oklch(0.982 0.004 105);
-  --panel: oklch(0.955 0.009 105);
+  --background: oklch(0.982 0.004 310);
+  --panel: oklch(0.955 0.009 310);
   --foreground: oklch(0.2 0.025 264);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.025 264);
   --popover: oklch(1 0 0);
-  --secondary: oklch(0.944 0.009 105);
+  --primary: oklch(0.49 0.23 310);
+  --primary-foreground: oklch(0.99 0.005 310);
+  --secondary: oklch(0.944 0.009 310);
   --secondary-foreground: oklch(0.3 0.02 264);
-  --muted: oklch(0.96 0.006 105);
+  --muted: oklch(0.96 0.006 310);
   --muted-foreground: oklch(0.45 0.02 262);
-  --accent: oklch(0.93 0.01 250);
+  --accent: oklch(0.93 0.01 310);
   --accent-foreground: oklch(0.2 0.025 264);
-  --border: oklch(0.87 0.012 108);
+  --border: oklch(0.87 0.012 310);
   --input: oklch(1 0 0);
-  --ring: oklch(0.55 0.15 105);
-  --selected: color-mix(in oklch, var(--primary) 32%, var(--background));
-  --figure: oklch(0.55 0.13 100);
+  --ring: var(--primary);
+  --selected: color-mix(in oklch, var(--primary) 13%, var(--background));
+  --figure: var(--primary);
 
   --shadow-xs: 0 0.0625rem 0.125rem 0 oklch(0.2 0.03 264 / 0.08);
   --shadow-sm: 0 0.0625rem 0.1875rem 0 oklch(0.2 0.03 264 / 0.1), 0 0.0625rem 0.125rem -0.0625rem oklch(0.2 0.03 264 / 0.08);
