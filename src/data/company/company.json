@@ -3,7 +3,7 @@
 	"name": "IT Kamianets App Framework",
 	"title": "IT Kamianets App Framework: фреймворк для сайтів і застосунків",
 	"description": "Фреймворк для фронтенду на Angular, React і Vue: сайти, SPA, мобільні та десктопні застосунки з Capacitor, спільні пакети @wawjs, єдина структура проєкту та стартові репозиторії.",
-	"image": "https://app.itkamianets.com/seo/pages/home.jpg",
+	"image": "https://app.itkamianets.com/seo/pages/home.jpg?v=chameleon-2",
 	"siteUrl": "https://app.itkamianets.com",
 	"lang": "uk",
 	"locale": "uk_UA",
@@ -24,293 +24,293 @@
 			"IT Kamianets"
 		],
 		"author": "IT Kamianets",
-		"image": "https://app.itkamianets.com/seo/pages/home.jpg"
+		"image": "https://app.itkamianets.com/seo/pages/home.jpg?v=chameleon-2"
 	},
 	"pageSeo": {
 		"/packages": {
 			"title": "Пакети",
 			"description": "Каталог пакетів @wawjs для Angular, React і Vue: ядро, HTTP, переклади, дані, UI-бібліотеки prime та стилі css-prime.",
-			"image": "https://app.itkamianets.com/seo/pages/packages.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages.jpg?v=chameleon-2"
 		},
 		"/constructors": {
 			"title": "Конструктори",
 			"description": "Стартові репозиторії App ITKP: сайти і застосунки на Angular, React і Vue, зокрема мобільні та десктопні з Capacitor і Electron.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors.jpg?v=chameleon-2"
 		},
 		"/apps": {
 			"title": "Застосунки",
 			"description": "Сайти і застосунки, створені на IT Kamianets App Framework: webart.work, сайти фреймворків ITKP та Agent App.",
-			"image": "https://app.itkamianets.com/seo/pages/apps.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/apps.jpg?v=chameleon-2"
 		},
 		"/docs": {
 			"title": "Документація",
 			"description": "Документація IT Kamianets App Framework: огляд, створення застосунку, встановлення, архітектура, мобільні та десктоп, безпека і приклади.",
-			"image": "https://app.itkamianets.com/seo/pages/docs.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs.jpg?v=chameleon-2"
 		},
 		"/docs/build-an-app": {
 			"title": "Створити застосунок",
 			"description": "Як створити сайт чи застосунок на App ITKP: оберіть конструктор, склонуйте його, додайте сторінки, фічі та переклади і розгорніть.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--build-an-app.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--build-an-app.jpg?v=chameleon-2"
 		},
 		"/docs/installation": {
 			"title": "Встановлення",
 			"description": "Що потрібно проєкту App ITKP: Node.js 24, Angular, React або Vue, пакети @wawjs з npm, Android Studio і Xcode для нативних збирань.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--installation.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--installation.jpg?v=chameleon-2"
 		},
 		"/docs/architecture": {
 			"title": "Архітектура",
 			"description": "Єдина структура проєкту App ITKP для Angular, React і Vue: сторінки, макети, фічі, спільний UI, токени теми і переклади.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--architecture.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--architecture.jpg?v=chameleon-2"
 		},
 		"/docs/mobile-first": {
 			"title": "Дизайн від мобільного",
 			"description": "Правила мобільного дизайну App ITKP: спершу телефон, мінімум прокручування в застосунках, дії під великим пальцем, безпечні зони і форми для телефона.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--mobile-first.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--mobile-first.jpg?v=chameleon-2"
 		},
 		"/docs/mobile-and-desktop": {
 			"title": "Мобільні та десктоп",
 			"description": "Як застосунок App ITKP виходить на Android та iOS через Capacitor і на Windows, macOS та Linux через Electron з одного вебзбирання.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--mobile-and-desktop.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--mobile-and-desktop.jpg?v=chameleon-2"
 		},
 		"/docs/security": {
 			"title": "Безпека",
 			"description": "Правила безпеки App ITKP: жодних секретів у фронтенді, гарди і перевірки на сервері, захищене сховище токенів і доступність.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--security.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--security.jpg?v=chameleon-2"
 		},
 		"/docs/packages-and-plugins": {
 			"title": "Пакети і плагіни",
 			"description": "Правила пакетів App ITKP: окремі версії, випуски через пул-реквести з довіреною публікацією npm і одне правило залежностей для Angular, React, Vue і Capacitor.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--packages-and-plugins.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--packages-and-plugins.jpg?v=chameleon-2"
 		},
 		"/docs/constructor-rules": {
 			"title": "Правила конструкторів",
 			"description": "Правила конструкторів App ITKP: один вид проєкту, спільна структура, лише опубліковані пакети, переклади, мобільний дизайн, доступність і доставка через процеси CI.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--constructor-rules.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--constructor-rules.jpg?v=chameleon-2"
 		},
 		"/docs/examples": {
 			"title": "Приклади",
 			"description": "Приклади коду App ITKP: файл API фічі, сторінка, що відображає дані, і JSON-переклад.",
-			"image": "https://app.itkamianets.com/seo/pages/docs--examples.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/docs--examples.jpg?v=chameleon-2"
 		},
 		"/development": {
 			"title": "Відкрита розробка",
 			"description": "Дорожні карти, пакети та тижневий план розробки IT Kamianets App Framework: голосуйте, коментуйте та пропонуйте свої ідеї.",
-			"image": "https://app.itkamianets.com/seo/pages/development.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/development.jpg?v=chameleon-2"
 		},
 		"/constructors/ngx-default": {
 			"title": "Сайт на Angular",
 			"description": "Передрендерений сайт-лендинг на Angular 22. Стартер для маркетингових і бізнесових сайтів: Angular 22 з SSR-передрендерингом, Tailwind CSS 4 і Material Icons.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-default.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-default.jpg?v=chameleon-2"
 		},
 		"/constructors/ngx-horeca": {
 			"title": "Сайт HoReCa",
 			"description": "Сайт для ресторанів, кафе і готелів. Стартер для закладів гостинності: теплий передрендерений сайт на Angular 22 з меню, номерами, подіями, бронюваннями і відгуками.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-horeca.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-horeca.jpg?v=chameleon-2"
 		},
 		"/constructors/ngx-bos": {
 			"title": "Бізнес-застосунок",
 			"description": "CRM і бізнес-операційна система на Angular 22. Стартер для браузерних застосунків за входом: зони гостя, користувача й адміністратора, клієнти, замовлення, товари та задачі, на сервісах WAW і бекенді API ITKP.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-bos.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-bos.jpg?v=chameleon-2"
 		},
 		"/constructors/ngx-prime-default": {
 			"title": "Адмін-застосунок на ngx-prime",
 			"description": "Шаблон адмінки на Angular 22 і ngx-prime. Безкоштовний шаблон адмінки на бібліотеці компонентів ngx-prime і темах css-prime: макет, меню, дашборди і сторінки даних.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-default.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-default.jpg?v=chameleon-2"
 		},
 		"/constructors/react-default": {
 			"title": "Сайт на React",
 			"description": "Попередньо згенерований бізнес-сайт на React 19, Vite і React Router: кожна сторінка зі своїми метаданими та JSON-LD, українська й англійська, світлий і темний режим, GitHub Pages.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--react-default.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--react-default.jpg?v=chameleon-2"
 		},
 		"/constructors/vue-default": {
 			"title": "Сайт на Vue",
 			"description": "Попередньо згенерований бізнес-сайт на Vue 3, Vite, Vue Router і vite-ssg: кожна сторінка зі своїми метаданими та JSON-LD, українська й англійська, світлий і темний режим, GitHub Pages.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--vue-default.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--vue-default.jpg?v=chameleon-2"
 		},
 		"/apps/webart-work": {
 			"title": "webart.work",
 			"description": "Сайт компанії Web Art Work: послуги, рішення, ціни, стартапи і партнери, передрендерений на Angular 22 з пакетами @wawjs, українською та.",
-			"image": "https://app.itkamianets.com/seo/pages/apps--webart-work.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/apps--webart-work.jpg?v=chameleon-2"
 		},
 		"/apps/itkp-sites": {
 			"title": "Сайти фреймворків ITKP",
 			"description": "По одному сайту на Angular для кожного фреймворку, кожен склоновано з попереднього: каталог пакетів, конструкторів і продуктів, документація, згенерований packages.md.",
-			"image": "https://app.itkamianets.com/seo/pages/apps--itkp-sites.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/apps--itkp-sites.jpg?v=chameleon-2"
 		},
 		"/apps/agent-app": {
 			"title": "Agent App",
 			"description": "Браузерний застосунок на шаблоні ngx-default: вхід через Google, проєкти, збережені в акаунті, і потоковий чат з AI-агентом, його викликами інструментів і.",
-			"image": "https://app.itkamianets.com/seo/pages/apps--agent-app.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/apps--agent-app.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-core": {
 			"title": "ngx-core",
 			"description": "Пакет @wawjs/ngx-core для Angular: безпечне для SSR сховище, метатеги сторінок, визначення ОС, емітер подій, сигнальні ресурси та поширені пайпи.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-core.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-core.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-http": {
 			"title": "ngx-http",
 			"description": "Пакет @wawjs/ngx-http для Angular: HTTP-запити зі спільною адресою API та заголовками, сигнальні HTTP-ресурси й стеження за станом мережі.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-http.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-http.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-translate": {
 			"title": "ngx-translate",
 			"description": "Пакет @wawjs/ngx-translate для Angular: переклади на сигналах, директива translate, підстановка змінних, визначення та збереження мови.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-translate.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-translate.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-translate-firebase": {
 			"title": "ngx-translate-firebase",
 			"description": "Пакет @wawjs/ngx-translate-firebase: власні переклади у Firestore поверх ngx-translate, вибір ключа та готова сторінка адміністрування.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-translate-firebase.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-translate-firebase.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-ui": {
 			"title": "ngx-ui",
 			"description": "Пакет @wawjs/ngx-ui: доступні компоненти Angular, модальні вікна, сповіщення, тема з дизайн-токенами, темний режим і стартовий екран.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-ui.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-ui.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-crud": {
 			"title": "ngx-crud",
 			"description": "Пакет @wawjs/ngx-crud для Angular: CRUD-колекції на сигналах із кешем, оптимістичними оновленнями, офлайн-чергою змін і CRUD-таблицею.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-crud.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-crud.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-socket": {
 			"title": "ngx-socket",
 			"description": "Пакет @wawjs/ngx-socket для Angular: сервіс Socket.IO з одним з'єднанням, слухачами, що переживають перепідключення, і чергою повідомлень.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-socket.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-socket.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-datetime": {
 			"title": "ngx-datetime",
 			"description": "Пакет @wawjs/ngx-datetime для Angular: TimeService для форматування дат, часових поясів і обчислень, доступні календар і вибір дати.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-datetime.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-datetime.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-form": {
 			"title": "ngx-form",
 			"description": "Динамічні форми Angular зі схеми: рендерер на Signal Forms, шаблони полів і модальні вікна з Promise. Пакет @wawjs/ngx-form для адмін-панелей.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-form.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-form.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-map": {
 			"title": "ngx-map",
 			"description": "Google Maps і пошук адрес для Angular: компонент карти з маркерами, поле адреси з автодоповненням і геокодування через Photon. Пакет @wawjs/ngx-map.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-map.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-map.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-rtc": {
 			"title": "ngx-rtc",
 			"description": "Помічник WebRTC для Angular: локальний потік камери й мікрофона, peer-з'єднання, offer, answer і ICE-кандидати в одному сервісі. Пакет @wawjs/ngx-rtc.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-rtc.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-rtc.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-ace": {
 			"title": "ngx-ace",
 			"description": "Редактор коду Ace для Angular: компонент з [(value)], директива й ліниве завантаження режимів і тем, безпечне для SSR. Пакет @wawjs/ngx-ace.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-ace.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-ace.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-fabric": {
 			"title": "ngx-fabric",
 			"description": "Полотно Fabric.js для Angular і редактор обрізки зображень з поворотом, нахилом, undo та результатом у base64. Пакет @wawjs/ngx-fabric.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-fabric.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-fabric.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-tinymce": {
 			"title": "ngx-tinymce",
 			"description": "Редактор форматованого тексту TinyMCE для Angular як елемент форми, що вантажиться з ваших assets лише в браузері. Пакет @wawjs/ngx-tinymce.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-tinymce.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-tinymce.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-default": {
 			"title": "ngx-default",
 			"description": "Пакет підтримки шаблону сайту ngx-default: meta маршрутів з профілю компанії, канонічні URL і суфікси заголовків для SEO в Angular.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-default.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-default.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-bos": {
 			"title": "ngx-bos",
 			"description": "Пакет підтримки шаблону ngx-bos для CRM на Angular: користувачі й ролі, guards, файли з обрізкою, поля форм і готові адмін-сторінки.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-bos.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-bos.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-horeca": {
 			"title": "ngx-horeca",
 			"description": "Пакет підтримки шаблону ngx-horeca: типізовані сервіси меню, страв, подій, номерів, відгуків і пропозицій для сайтів ресторанів і готелів.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-horeca.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-horeca.jpg?v=chameleon-2"
 		},
 		"/packages/css-prime": {
 			"title": "css-prime",
 			"description": "css-prime: рушій стилів для ngx-prime і vue-prime. Дизайн-токени, пресети Aura, Lara, Material і Nora та стилі компонентів у пакетах @wawjs/css-prime-*.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--css-prime.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--css-prime.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-prime": {
 			"title": "ngx-prime",
 			"description": "ngx-prime: UI-бібліотека для Angular 22 під ліцензією MIT. Близько 90 компонентів (таблиці, форми, діалоги, меню) зі стилями css-prime, продовження PrimeNG v21.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-prime.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-prime.jpg?v=chameleon-2"
 		},
 		"/packages/react-core": {
 			"title": "react-core",
 			"description": "Пакет @wawjs/react-core для React 19: безпечне для SSR сховище, метатеги сторінок і JSON-LD, визначення ОС, шина подій, світлий і темний режим та екран запуску.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--react-core.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--react-core.jpg?v=chameleon-2"
 		},
 		"/packages/react-prime": {
 			"title": "react-prime",
 			"description": "react-prime: UI-бібліотека для React під ліцензією MIT. Близько 90 компонентів (таблиці, форми, діалоги, повідомлення), продовження коду PrimeReact 10.9.9.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--react-prime.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--react-prime.jpg?v=chameleon-2"
 		},
 		"/packages/vue-core": {
 			"title": "vue-core",
 			"description": "Пакет @wawjs/vue-core для Vue 3: безпечне для SSR сховище, метатеги сторінок і JSON-LD через @unhead/vue, визначення ОС, світлий і темний режим та екран запуску.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--vue-core.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--vue-core.jpg?v=chameleon-2"
 		},
 		"/packages/vue-prime": {
 			"title": "vue-prime",
 			"description": "vue-prime: UI-бібліотека для Vue 3 під ліцензією MIT. Понад 80 компонентів зі стилями css-prime, модуль для Nuxt і автоімпорт, продовження PrimeVue 4.5.5.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--vue-prime.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--vue-prime.jpg?v=chameleon-2"
 		},
 		"/packages/ngx-feedback": {
 			"title": "ngx-feedback",
 			"description": "Чати відгуків на кожній сторінці застосунку на Angular: панель за Alt+Shift+F з порадами сторінки, сесіями, файлами і знімками частини сторінки. Пакет @wawjs/ngx-feedback.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-feedback.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--ngx-feedback.jpg?v=chameleon-2"
 		},
 		"/packages/capacitor-sqlite": {
 			"title": "capacitor-sqlite",
 			"description": "SQLite для застосунків на Capacitor на Android, iOS, у вебі та Electron з одним API, міграціями, транзакціями і шифруванням. Пакет @wawjs/capacitor-sqlite.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-sqlite.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-sqlite.jpg?v=chameleon-2"
 		},
 		"/packages/capacitor-msauth": {
 			"title": "capacitor-msauth",
 			"description": "Вхід через Microsoft (MSAL) для Capacitor: Entra ID, Azure AD B2C і External ID на Android, iOS, у вебі та Electron. Пакет @wawjs/capacitor-msauth.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-msauth.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-msauth.jpg?v=chameleon-2"
 		},
 		"/packages/capacitor-google-maps": {
 			"title": "capacitor-google-maps",
 			"description": "Google Maps для Capacitor: нативні мапи на Android та iOS, Maps JavaScript API у вебі та Electron, багато маркерів з SVG-іконками. Пакет @wawjs/capacitor-google-maps.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-google-maps.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-google-maps.jpg?v=chameleon-2"
 		},
 		"/packages/capacitor-llm": {
 			"title": "capacitor-llm",
 			"description": "Мовні моделі для Capacitor: модель на пристрої на Android, iOS, у вебі та Electron або сервер, сумісний з OpenAI. Пакет @wawjs/capacitor-llm.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-llm.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--capacitor-llm.jpg?v=chameleon-2"
 		},
 		"/constructors/ngx-prime-sakai": {
 			"title": "Адмінка Sakai на ngx-prime",
 			"description": "Адмін-шаблон Sakai, перенесений з PrimeNG на ngx-prime і css-prime, на Angular 22: макет, меню, дашборд і сторінки CRUD.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-sakai.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-sakai.jpg?v=chameleon-2"
 		},
 		"/constructors/ngx-prime-butterfly": {
 			"title": "Адмінка Butterfly на ngx-prime",
 			"description": "Шаблон бізнес-системи на ngx-prime і Angular 22: CRM-сторінки за моделлю ngx-bos, довідник компонентів і конфігуратор теми.",
-			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-butterfly.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/constructors--ngx-prime-butterfly.jpg?v=chameleon-2"
 		},
 		"/packages/react-translate": {
 			"title": "react-translate",
 			"description": "Пакет @wawjs/react-translate для React 19: переклади з англійським текстом як ключем, типова мова в попередньо згенерованому HTML і збережена мова після гідратації.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--react-translate.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--react-translate.jpg?v=chameleon-2"
 		},
 		"/packages/react-default": {
 			"title": "react-default",
 			"description": "Пакет @wawjs/react-default: SEO-помічники, блок schema.org для бізнесу та попередній рендеринг сторінок, sitemap, robots.txt і llms.txt для сайтів на React.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--react-default.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--react-default.jpg?v=chameleon-2"
 		},
 		"/packages/vue-translate": {
 			"title": "vue-translate",
 			"description": "Пакет @wawjs/vue-translate для Vue 3: переклади з англійським текстом як ключем, типова мова в попередньо згенерованому HTML і збережена мова після гідратації.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--vue-translate.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--vue-translate.jpg?v=chameleon-2"
 		},
 		"/packages/vue-default": {
 			"title": "vue-default",
 			"description": "Пакет @wawjs/vue-default: SEO-помічники, блок schema.org для бізнесу та налаштування vite-ssg для сторінок, 404.html, sitemap, robots.txt і llms.txt.",
-			"image": "https://app.itkamianets.com/seo/pages/packages--vue-default.jpg"
+			"image": "https://app.itkamianets.com/seo/pages/packages--vue-default.jpg?v=chameleon-2"
 		}
 	},
 	"structuredData": {
